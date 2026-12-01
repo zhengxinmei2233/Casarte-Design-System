@@ -3,16 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 头像" data-i18n-en="Casarte Design | Avatar">Casarte Design | 头像</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
+            --solid-surface: #141417;
             --border-gray: rgba(255, 255, 255, 0.1);
             --text-gold: #E9BD85;
+            --avatar-brown: rgba(128, 114, 98, 0.6);
+            --avatar-ochre: #A87843;
+            --avatar-white: #F6F6F6;
         }
 
         body {
@@ -37,6 +41,72 @@
             border-radius: 0;
         }
 
+        .casarte-avatar-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .casarte-avatar-core {
+            width: 100%;
+            height: 100%;
+            background-color: var(--avatar-brown);
+            color: var(--avatar-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* 用不透明底色隔离叠加时的“穿透”视觉 */
+        .casarte-avatar-opaque-bg {
+            background-color: var(--solid-surface);
+        }
+
+        .casarte-avatar-circle,
+        .casarte-avatar-circle .casarte-avatar-core {
+            border-radius: 9999px;
+        }
+
+        .casarte-avatar-rounded,
+        .casarte-avatar-rounded .casarte-avatar-core {
+            border-radius: 6px;
+        }
+
+        .casarte-avatar-selected.casarte-avatar-circle .casarte-avatar-core,
+        .casarte-avatar-selected.casarte-avatar-rounded .casarte-avatar-core {
+            border: 1.5px solid var(--avatar-ochre);
+            box-shadow: inset 0 0 0 2px var(--solid-surface);
+        }
+
+        .casarte-avatar-badge {
+            position: absolute;
+            right: -3px;
+            bottom: -3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background-color: var(--solid-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4;
+        }
+
+        .casarte-avatar-badge-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background-color: var(--avatar-ochre);
+            color: var(--avatar-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -50,47 +120,459 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="头像" data-i18n-en="AVATAR">头像</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <!-- 侧边栏导航 -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与说明 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="头像" data-i18n-en="AVATAR">头像</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="头像用于识别用户、家庭与设备。用作头像显示，可以为图片、图标或字符形式展示。" data-i18n-en="Avatars identify users, households, and devices, displayed as images, icons, or characters.">
+                        头像用于识别用户、家庭与设备。用作头像显示，可以为图片、图标或字符形式展示。
                     </p>
-                </div>
+                </section>
+
+                <!-- 头像组件内容容器 -->
+                <div id="component_avatar_content"></div>
 
             </div>
 
-            <!-- 页脚 -->
             <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
                 <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
             </footer>
         </main>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('component_avatar_content');
+            if (!container) return;
+
+            // 无衬线/直角端点（butt & miter），精对齐截图 1 与截图 2 的比例与线宽
+            const iconUser = `<svg class="w-[56%] h-[56%]" viewBox="0 0 36 36" fill="none" stroke="#F6F6F6" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><circle cx="18" cy="11.5" r="5"/><path d="M7.5 28c0-5.2 4.7-8.8 10.5-8.8s10.5 3.6 10.5 8.8"/></svg>`;
+            const iconWasher = `<svg class="w-[56%] h-[56%]" viewBox="0 0 36 36" fill="none" stroke="#F6F6F6" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter"><rect x="10.5" y="6.5" width="15" height="23"/><line x1="10.5" y1="11.5" x2="25.5" y2="11.5"/><circle cx="18" cy="21" r="4.5"/></svg>`;
+            const iconHome = `<svg class="w-[56%] h-[56%]" viewBox="0 0 36 36" fill="none" stroke="#F6F6F6" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter"><path d="M6.5 16.5L18 8l11.5 8.5"/><path d="M10.5 13.8V27.5h15V13.8"/><line x1="14.5" y1="22.5" x2="21.5" y2="22.5"/></svg>`;
+            const iconCheck = `<svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" stroke="#F6F6F6" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M3.5 8.5l2.8 2.8 6.2-6.4"/></svg>`;
+
+            const renderAvatar = ({
+                shape = 'circle', // 'circle' | 'rounded'
+                sizeClass = 'w-14 h-14',
+                content = '',
+                textClass = 'text-xl font-medium tracking-normal',
+                selected = false,
+                opaque = false,
+                extraWrapClass = '',
+                extraStyle = ''
+            }) => {
+                const shapeClass = shape === 'rounded' ? 'casarte-avatar-rounded' : 'casarte-avatar-circle';
+                const selectedClass = selected ? 'casarte-avatar-selected' : '';
+                const opaqueClass = opaque ? 'casarte-avatar-opaque-bg' : '';
+                const badgeHtml = selected
+                    ? `<span class="casarte-avatar-badge"><span class="casarte-avatar-badge-inner">${iconCheck}</span></span>`
+                    : '';
+
+                return `
+                    <div class="casarte-avatar-wrap ${shapeClass} ${selectedClass} ${opaqueClass} ${sizeClass} ${extraWrapClass}" style="${extraStyle}">
+                        <div class="casarte-avatar-core ${textClass}" style="color:#F6F6F6;">
+                            ${content}
+                        </div>
+                        ${badgeHtml}
+                    </div>
+                `;
+            };
+
+            container.innerHTML = `
+                <div class="space-y-20">
+
+                    <!-- ================= 01 概览 ================= -->
+                    <section id="module-overview" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览" data-i18n-en="Overview">概览</h2>
+                            </div>
+                        </div>
+
+                        <div class="w-full aspect-[1364/511] bg-black/30 flex items-center justify-center p-8 overflow-hidden">
+                            <img src="assets/component_avatar/Avatar-1.png" alt="Avatar-1" class="w-full h-full object-contain">
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 02 类型与结构 ================= -->
+                    <section id="module-types-structure" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="类型与结构" data-i18n-en="Types & Structure">类型与结构</h2>
+                                <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="保留一个识别主体。用户使用圆形，家庭与设备使用圆角方形；同类对象的形状与尺寸保持一致。" data-i18n-en="Keep a single identifiable subject. Use circles for users and rounded squares for households and devices; maintain consistent shape and size for similar objects.">保留一个识别主体。用户使用圆形，家庭与设备使用圆角方形；同类对象的形状与尺寸保持一致。</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- 图标头像 -->
+                            <div class="gallery-panel p-6 space-y-5">
+                                <div class="text-sm text-gray-300 font-medium" data-i18n-zh="图标头像" data-i18n-en="Icon Avatar">图标头像</div>
+                                <div class="flex items-center gap-4">
+                                    ${renderAvatar({ shape: 'circle', sizeClass: 'w-14 h-14', content: iconUser })}
+                                    <div>
+                                        <div class="text-base font-semibold text-white" data-i18n-zh="小林" data-i18n-en="Lin">小林</div>
+                                        <div class="text-xs text-gray-400 mt-0.5" data-i18n-zh="当前用户" data-i18n-en="Current User">当前用户</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 字符头像 -->
+                            <div class="gallery-panel p-6 space-y-5">
+                                <div class="text-sm text-gray-300 font-medium" data-i18n-zh="字符头像" data-i18n-en="Text Avatar">字符头像</div>
+                                <div class="flex items-center gap-4">
+                                    ${renderAvatar({
+                                        shape: 'circle',
+                                        sizeClass: 'w-14 h-14',
+                                        content: `<span data-i18n-zh="林" data-i18n-en="L">林</span>`
+                                    })}
+                                    <div>
+                                        <div class="text-base font-semibold text-white" data-i18n-zh="小林" data-i18n-en="Lin">小林</div>
+                                        <div class="text-xs text-gray-400 mt-0.5" data-i18n-zh="家庭成员" data-i18n-en="Family Member">家庭成员</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 图片头像 -->
+                            <div class="gallery-panel p-6 space-y-5">
+                                <div class="text-sm text-gray-300 font-medium" data-i18n-zh="图片头像" data-i18n-en="Image Avatar">图片头像</div>
+                                <div class="flex items-center gap-4">
+                                    ${renderAvatar({ shape: 'rounded', sizeClass: 'w-14 h-14', content: iconWasher })}
+                                    <div>
+                                        <div class="text-base font-semibold text-white" data-i18n-zh="阳台洗衣机" data-i18n-en="Balcony Washer">阳台洗衣机</div>
+                                        <div class="text-xs text-gray-400 mt-0.5" data-i18n-zh="设备标识" data-i18n-en="Device Identifier">设备标识</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 家庭头像 -->
+                            <div class="gallery-panel p-6 space-y-5">
+                                <div class="text-sm text-gray-300 font-medium" data-i18n-zh="家庭头像" data-i18n-en="Household Avatar">家庭头像</div>
+                                <div class="flex items-center gap-4">
+                                    ${renderAvatar({ shape: 'rounded', sizeClass: 'w-14 h-14', content: iconHome })}
+                                    <div>
+                                        <div class="text-base font-semibold text-white" data-i18n-zh="我的家" data-i18n-en="My Home">我的家</div>
+                                        <div class="text-xs text-gray-400 mt-0.5" data-i18n-zh="4 位成员 · 家庭管理" data-i18n-en="4 Members · Home Management">4 位成员 · 家庭管理</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 03 样式与尺寸 ================= -->
+                    <section id="module-styles-sizes" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="样式与尺寸" data-i18n-en="Styles & Sizes">样式与尺寸</h2>
+                                <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="家电 TFT 显示可结合实际分辨率与观看距离调整。" data-i18n-en="Appliance TFT displays can be adjusted according to actual resolution and viewing distance.">家电 TFT 显示可结合实际分辨率与观看距离调整。</p>
+                            </div>
+                        </div>
+
+                        <!-- 尺寸预览展示区 -->
+                        <div class="gallery-panel p-8 md:p-12">
+                            <div class="flex flex-wrap items-end justify-center gap-12 md:gap-20 py-4">
+                                <div class="flex flex-col items-center gap-3">
+                                    ${renderAvatar({ shape: 'circle', sizeClass: 'w-10 h-10', content: iconUser })}
+                                    <span class="text-xs text-gray-300" data-i18n-zh="小号 · 64 dp" data-i18n-en="Small · 64 dp">小号 · 64 dp</span>
+                                </div>
+
+                                <div class="flex flex-col items-center gap-3">
+                                    ${renderAvatar({ shape: 'circle', sizeClass: 'w-14 h-14', content: iconUser })}
+                                    <span class="text-xs text-gray-300" data-i18n-zh="常规 · 96 dp" data-i18n-en="Regular · 96 dp">常规 · 96 dp</span>
+                                </div>
+
+                                <div class="flex flex-col items-center gap-3">
+                                    ${renderAvatar({ shape: 'circle', sizeClass: 'w-20 h-20', content: iconUser })}
+                                    <span class="text-xs text-gray-300" data-i18n-zh="大号 · 128 dp" data-i18n-en="Large · 128 dp">大号 · 128 dp</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 尺寸规格表 -->
+                        <div class="gallery-panel p-8 overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm text-gray-300">
+                                <thead>
+                                    <tr class="border-b border-gray-800 text-white bg-white/5">
+                                        <th class="p-4 w-1/5" data-i18n-zh="规格" data-i18n-en="Size">规格</th>
+                                        <th class="p-4 w-1/5" data-i18n-zh="头像尺寸" data-i18n-en="Avatar Size">头像尺寸</th>
+                                        <th class="p-4 w-1/4" data-i18n-zh="字符字号 / 图标尺寸" data-i18n-en="Character Font / Icon Size">字符字号 / 图标尺寸</th>
+                                        <th class="p-4" data-i18n-zh="适用场景" data-i18n-en="Use Cases">适用场景</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800/50">
+                                    <tr>
+                                        <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="小号" data-i18n-en="Small">小号</td>
+                                        <td class="p-4">64 dp</td>
+                                        <td class="p-4">30 / 44 dp</td>
+                                        <td class="p-4" data-i18n-zh="紧凑成员概览与辅助展示" data-i18n-en="Compact member overview and auxiliary display">紧凑成员概览与辅助展示</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="常规" data-i18n-en="Regular">常规</td>
+                                        <td class="p-4">96 dp</td>
+                                        <td class="p-4">44 / 64 dp</td>
+                                        <td class="p-4" data-i18n-zh="App 与常规家电 TFT 用户入口" data-i18n-en="App and standard appliance TFT user entry">App 与常规家电 TFT 用户入口</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="大号" data-i18n-en="Large">大号</td>
+                                        <td class="p-4">128 dp</td>
+                                        <td class="p-4">60 / 86 dp</td>
+                                        <td class="p-4" data-i18n-zh="个人详情、头像编辑与远距展示" data-i18n-en="Profile details, avatar editing, and distant viewing">个人详情、头像编辑与远距展示</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 04 头像组与布局 ================= -->
+                    <section id="module-avatar-group" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="头像组与布局" data-i18n-en="Avatar Group & Layout">头像组与布局</h2>
+                                <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="头像组用于概览家庭成员；需要选择用户时，使用头像与名称完整呈现的独立列表。" data-i18n-en="Avatar groups are used for household member overviews; when selecting a user, use a standalone list with full avatars and names.">头像组用于概览家庭成员；需要选择用户时，使用头像与名称完整呈现的独立列表。</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-10">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                                <!-- 左侧头像组预览：实心不透明遮挡，无穿透叠影 -->
+                                <div class="lg:col-span-5 flex flex-col items-center justify-center py-8 px-6 bg-[#141417] border border-white/10">
+                                    <div class="flex items-center">
+                                        ${renderAvatar({
+                                            shape: 'circle',
+                                            sizeClass: 'w-12 h-12',
+                                            opaque: true,
+                                            textClass: 'text-base font-medium',
+                                            extraWrapClass: 'z-10',
+                                            content: `<span data-i18n-zh="林" data-i18n-en="L">林</span>`
+                                        })}
+                                        ${renderAvatar({
+                                            shape: 'circle',
+                                            sizeClass: 'w-12 h-12',
+                                            opaque: true,
+                                            textClass: 'text-base font-medium',
+                                            extraWrapClass: '-ml-3 z-20 ring-2 ring-[#141417]',
+                                            content: `<span data-i18n-zh="陈" data-i18n-en="C">陈</span>`
+                                        })}
+                                        ${renderAvatar({
+                                            shape: 'circle',
+                                            sizeClass: 'w-12 h-12',
+                                            opaque: true,
+                                            textClass: 'text-sm font-medium',
+                                            extraWrapClass: '-ml-3 z-30 ring-2 ring-[#141417]',
+                                            content: `+2`
+                                        })}
+                                    </div>
+                                    <div class="text-sm text-gray-300 mt-4" data-i18n-zh="我的家 · 4 位成员" data-i18n-en="My Home · 4 Members">我的家 · 4 位成员</div>
+                                </div>
+
+                                <!-- 右侧规则说明 -->
+                                <div class="lg:col-span-7 space-y-6">
+                                    <div class="space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="有限展示，清楚计数" data-i18n-en="Limited Display, Clear Count">有限展示，清楚计数</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="默认最多展示 3 个成员，超出后追加 +N；+N 表示未展示人数。排序按固定成员顺序，不随在线状态跳动。" data-i18n-en="Display up to 3 members by default, appending +N for additional members where +N indicates unshown count. Order follows a fixed member sequence without jumping by online status.">默认最多展示 3 个成员，超出后追加 +N；+N 表示未展示人数。排序按固定成员顺序，不随在线状态跳动。</p>
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="叠放只用于概览" data-i18n-en="Overlap for Overview Only">叠放只用于概览</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="重叠量为头像边长的 1/4，增加 2 dp 页面底色描边；触控选择时改为分离条目，避免重叠热区。" data-i18n-en="Overlap equals 1/4 of avatar width with a 2 dp page-background stroke; switch to separated items for touch selection to avoid overlapping touch targets.">重叠量为头像边长的 1/4，增加 2 dp 页面底色描边；触控选择时改为分离条目，避免重叠热区。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 05 状态 ================= -->
+                    <section id="module-states" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="状态" data-i18n-en="States">状态</h2>
+                                <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="图片加载与网络异常不改变头像占位；保留身份可读性，将结果反馈放在对应区域。" data-i18n-en="Image loading and network errors do not alter avatar footprint; preserve identity readability and place feedback in the corresponding region.">图片加载与网络异常不改变头像占位；保留身份可读性，将结果反馈放在对应区域。</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- 加载 / 未设置 -->
+                            <div class="space-y-4">
+                                <div class="gallery-panel h-40 flex items-center justify-center">
+                                    ${renderAvatar({ shape: 'circle', sizeClass: 'w-14 h-14', content: iconUser })}
+                                </div>
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="加载 / 未设置" data-i18n-en="Loading / Unset">加载 / 未设置</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="先显示中性占位，图片成功后替换；不使用持续闪烁的加载动画。" data-i18n-en="Show a neutral placeholder first and replace once the image loads; avoid continuously flashing loading animations.">先显示中性占位，图片成功后替换；不使用持续闪烁的加载动画。</p>
+                            </div>
+
+                            <!-- 加载失败 -->
+                            <div class="space-y-4">
+                                <div class="gallery-panel h-40 flex items-center justify-center">
+                                    ${renderAvatar({
+                                        shape: 'circle',
+                                        sizeClass: 'w-14 h-14',
+                                        content: `<span data-i18n-zh="林" data-i18n-en="L">林</span>`
+                                    })}
+                                </div>
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="加载失败" data-i18n-en="Load Failed">加载失败</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="依次回退至昵称字符、人物图标；设备回退至品类图标，不显示破图。" data-i18n-en="Fall back in order to nickname character and person icon; devices fall back to category icon without broken image icons.">依次回退至昵称字符、人物图标；设备回退至品类图标，不显示破图。</p>
+                            </div>
+
+                            <!-- 当前选中 -->
+                            <div class="space-y-4">
+                                <div class="gallery-panel h-40 flex items-center justify-center">
+                                    ${renderAvatar({
+                                        shape: 'circle',
+                                        sizeClass: 'w-14 h-14',
+                                        selected: true,
+                                        content: `<span data-i18n-zh="林" data-i18n-en="L">林</span>`
+                                    })}
+                                </div>
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="当前选中" data-i18n-en="Selected">当前选中</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="描边与勾选配合“当前用户”文字表达，切换成功后再更新选中状态。" data-i18n-en="Combine stroke and checkmark with the 'Current User' label, and update the selected state only after switching succeeds.">描边与勾选配合“当前用户”文字表达，切换成功后再更新选中状态。</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 06 家电场景与交互 ================= -->
+                    <section id="module-appliance-scenarios" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="家电场景与交互" data-i18n-en="Appliance Scenarios & Interaction">家电场景与交互</h2>
+                                <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="共享设备上的头像帮助确认使用者，同时尊重家庭成员的隐私与操作边界。" data-i18n-en="Avatars on shared devices help identify users while respecting household privacy and interaction boundaries.">共享设备上的头像帮助确认使用者，同时尊重家庭成员的隐私与操作边界。</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-10">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                                <!-- 左侧场景示例 -->
+                                <div class="lg:col-span-5 bg-black/25 border border-white/10 divide-y divide-white/10">
+                                    <div class="p-5 flex items-center gap-4">
+                                        ${renderAvatar({ shape: 'circle', sizeClass: 'w-12 h-12', content: iconUser })}
+                                        <div>
+                                            <div class="text-sm font-semibold text-white" data-i18n-zh="访客" data-i18n-en="Guest">访客</div>
+                                            <div class="text-xs text-gray-400 mt-0.5" data-i18n-zh="使用默认偏好" data-i18n-en="Using Default Preferences">使用默认偏好</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-5 flex items-center gap-4">
+                                        ${renderAvatar({
+                                            shape: 'circle',
+                                            sizeClass: 'w-12 h-12',
+                                            selected: true,
+                                            textClass: 'text-base font-medium',
+                                            content: `<span data-i18n-zh="林" data-i18n-en="L">林</span>`
+                                        })}
+                                        <div>
+                                            <div class="text-sm font-semibold text-white" data-i18n-zh="小林 · 当前用户" data-i18n-en="Lin · Current User">小林 · 当前用户</div>
+                                            <div class="text-xs text-gray-400 mt-0.5" data-i18n-zh="仅影响偏好设置" data-i18n-en="Affects Preferences Only">仅影响偏好设置</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 右侧场景与交互说明 -->
+                                <div class="lg:col-span-7 space-y-6">
+                                    <div class="space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="公共屏幕默认低暴露" data-i18n-en="Low Privacy Exposure on Shared Screens">公共屏幕默认低暴露</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="待机与锁屏优先显示中性图标或昵称，不默认展示真实照片、手机号与完整姓名；照片由用户主动选择开启。" data-i18n-en="Standby and lock screens prioritize neutral icons or nicknames without showing real photos, phone numbers, or full names by default; photos are enabled by explicit user choice.">待机与锁屏优先显示中性图标或昵称，不默认展示真实照片、手机号与完整姓名；照片由用户主动选择开启。</p>
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="触控与键盘" data-i18n-en="Touch & Keyboard">触控与键盘</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="可点击热区至少 48 × 48 dp，小头像向外扩展热区；相邻目标间保留至少 8 dp。支持 Tab 聚焦、Enter / Space 激活，并显示清晰焦点环。" data-i18n-en="Interactive touch target is at least 48 × 48 dp, expanding outward for small avatars, with at least 8 dp between adjacent targets. Supports Tab focus, Enter / Space activation, and a clear focus ring.">可点击热区至少 48 × 48 dp，小头像向外扩展热区；相邻目标间保留至少 8 dp。支持 Tab 聚焦、Enter / Space 激活，并显示清晰焦点环。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 07 使用与验收 ================= -->
+                    <section id="module-best-practices" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">07</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-12 space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                                <div class="space-y-4">
+                                    <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                    <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="头像始终与可识别的名称关联" data-i18n-en="Always associate avatars with recognizable names">头像始终与可识别的名称关联</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="同一对象在各页面保持一致的图形与回退结果" data-i18n-en="Keep consistent graphics and fallback results for the same entity across pages">同一对象在各页面保持一致的图形与回退结果</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="共享屏幕默认使用低隐私暴露的展示方式" data-i18n-en="Use low-privacy-exposure display by default on shared screens">共享屏幕默认使用低隐私暴露的展示方式</span></li>
+                                    </ul>
+                                </div>
+                                <div class="space-y-4">
+                                    <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                    <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用红绿头像底色表达设备在线或故障" data-i18n-en="Use red or green avatar backgrounds to indicate device online status or faults">用红绿头像底色表达设备在线或故障</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="将叠放头像直接作为密集的切换按钮" data-i18n-en="Use overlapping avatars directly as dense switching buttons">将叠放头像直接作为密集的切换按钮</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="把选中头像等同于身份验证或操作授权" data-i18n-en="Treat selecting an avatar as identity verification or operation authorization">把选中头像等同于身份验证或操作授权</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            `;
+
+            const applyLang = () => {
+                const lang = localStorage.getItem('haier-guideline-language') || 'zh';
+                container.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach((el) => {
+                    el.textContent = el.dataset[lang === 'zh' ? 'i18nZh' : 'i18nEn'];
+                });
+            };
+
+            applyLang();
+
+            window.addEventListener('storage', applyLang);
+            const toggleBtn = document.getElementById('language-switcher');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    setTimeout(applyLang, 50);
+                });
+            }
+        });
+    </script>
 
     <!-- 引入统一导航脚本 -->
     <script src="haier-nav.js"></script>

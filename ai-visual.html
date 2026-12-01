@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-zh="Casarte Design | AI 视觉标准" data-i18n-en="Casarte Design | AI Visual Standards">Casarte Design | AI 视觉标准</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #0D0D0F;
+            --panel-bg: rgba(22, 22, 26, 0.75);
+            --border-gray: rgba(255, 255, 255, 0.1);
+            --text-gold: #E9BD85;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-deep);
+            color: #F5F5F7;
+            overflow-x: hidden;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 0%, #1E1812 0%, #0D0D0F 70%);
+        }
+
+        .gallery-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--border-gray);
+            border-radius: 0;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #2A2A30; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-gold); }
+    </style>
+</head>
+
+<body class="antialiased">
+    <div class="ambient-bg"></div>
+
+    <!-- 移动端 Header -->
+    <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
+        <div class="flex items-center">
+            <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="AI 视觉标准" data-i18n-en="AI VISUAL">AI 视觉标准</h1>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white" aria-label="打开目录" data-i18n-aria-label-zh="打开目录" data-i18n-aria-label-en="Open navigation">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <div class="flex h-screen pt-16 md:pt-0">
+        <!-- 侧边栏导航（内容由 haier-nav.js 注入，结构未改动） -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮（结构与键盘页一致，导航脚本会复用它） -->
+                <div class="hidden md:flex items-center mb-8">
+                    <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
+                        <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
+                    </a>
+                </div>
+
+                <!-- 大标题与导语 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="AI 视觉标准" data-i18n-en="AI Visual Standards">AI 视觉标准</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed"
+                       data-i18n-zh="依据产品是否形成完整 AI 场景，选择 AI 专属标识或智慧功能图标。视觉表达必须与真实能力等级一致，不将 AI 专属标识作为通用装饰。"
+                       data-i18n-en="Choose the AI-exclusive mark or the smart-feature icon based on whether the product forms a complete AI scenario. Visual expression must match the actual capability level; never use the AI-exclusive mark as generic decoration.">
+                        依据产品是否形成完整 AI 场景，选择 AI 专属标识或智慧功能图标。视觉表达必须与真实能力等级一致，不将 AI 专属标识作为通用装饰。
+                    </p>
+                </section>
+
+                               <!-- ================= 01 何时使用 ================= -->
+                <section id="module-when-to-use" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10 space-y-4">
+                        <p class="text-base md:text-lg text-gray-200 leading-relaxed"
+                           data-i18n-zh="先按《AI 使用标准》完成产品能力与场景判定。具备主动视觉感知或完整 AI 场景的高阶 AI，可使用 AI 专属标识；仅具备智能辅助、自适应判断或固定程序调节能力时，使用智慧功能图标和“AI + 功能名称”。"
+                           data-i18n-en="First complete the capability and scenario assessment in AI Usage Guidelines. Advanced AI with proactive visual perception or a complete AI scenario may use the AI-exclusive mark; if the product only provides smart assistance, adaptive judgment, or fixed-program adjustment, use the smart-feature icon with “AI + feature name”.">
+                            先按《AI 使用标准》完成产品能力与场景判定。具备主动视觉感知或完整 AI 场景的高阶 AI，可使用 AI 专属标识；仅具备智能辅助、自适应判断或固定程序调节能力时，使用智慧功能图标和“AI + 功能名称”。
+                        </p>
+                    </div>
+                </section>
+
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 视觉类型与适用场景 ================= -->
+                <section id="module-visual-types" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="视觉类型与适用场景" data-i18n-en="Visual Types & Applicable Scenarios">视觉类型与适用场景</h2>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- 01 AI 专属标识 -->
+                        <div class="gallery-panel p-8 space-y-5">
+                            <div class="space-y-2">
+                                <span class="block text-sm font-semibold text-[#E9BD85] tracking-wider">01</span>
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="AI 专属标识" data-i18n-en="AI-Exclusive Mark">AI 专属标识</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="用于高阶 AI 与明确的 AI 场景。产品需具备主动感知、自主思考、自主决策及持续进化能力。"
+                                   data-i18n-en="For advanced AI and clearly defined AI scenarios. The product must have proactive perception, autonomous reasoning, autonomous decision-making, and continuous evolution capabilities.">
+                                    用于高阶 AI 与明确的 AI 场景。产品需具备主动感知、自主思考、自主决策及持续进化能力。
+                                </p>
+                            </div>
+                                                      <div class="space-y-3">
+                                <div class="w-full aspect-[16/9] bg-black/30 border border-white/5 flex items-center justify-center p-8">
+                                    <img src="assets/ai-visual/casarte-AILogo.svg"
+                                         alt="AI 专属标识"
+                                         class="h-[160px] w-auto max-w-full object-contain">
+                                </div>
+                                <p class="text-xs text-gray-400 text-center" data-i18n-zh="AI 专属标识示意" data-i18n-en="AI-exclusive mark example">AI 专属标识示意</p>
+                            </div>
+
+
+                        </div>
+
+                        <!-- 02 智慧功能图标 -->
+                        <div class="gallery-panel p-8 space-y-5">
+                            <div class="space-y-2">
+                                <span class="block text-sm font-semibold text-[#E9BD85] tracking-wider">02</span>
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="智慧功能图标" data-i18n-en="Smart Feature Icon">智慧功能图标</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="用于辅助 AI 或尚未形成 AI 场景的智慧功能。保留原功能图标，通过文字说明 AI 能力。"
+                                   data-i18n-en="For assistive AI or smart features that have not yet formed an AI scenario. Keep the original feature icon and explain the AI capability in text.">
+                                    用于辅助 AI 或尚未形成 AI 场景的智慧功能。保留原功能图标，通过文字说明 AI 能力。
+                                </p>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="w-full aspect-[16/9] bg-black/30 border border-white/5 flex flex-col items-center justify-center gap-3">
+                                    <div class="w-20 h-20 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-sm text-white" data-i18n-zh="功能" data-i18n-en="Feature">功能</div>
+                                    <p class="text-sm text-white" data-i18n-zh="AI + 功能名称" data-i18n-en="AI + feature name">AI + 功能名称</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 展示形式 ================= -->
+                <section id="module-display-forms" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="展示形式" data-i18n-en="Display Forms">展示形式</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="根据触点层级选择展示形式。核心 AI 状态优先独立展示，具体功能入口使用角标，一般智慧功能只在名称中说明 AI。"
+                               data-i18n-en="Choose the display form by touchpoint hierarchy. Core AI status is shown standalone first, specific feature entries use a corner badge, and general smart features mention AI only in the name.">
+                                根据触点层级选择展示形式。核心 AI 状态优先独立展示，具体功能入口使用角标，一般智慧功能只在名称中说明 AI。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4 w-1/5" data-i18n-zh="形式" data-i18n-en="Form">形式</th>
+                                    <th class="p-4 w-2/5" data-i18n-zh="适用位置" data-i18n-en="Where to Use">适用位置</th>
+                                    <th class="p-4" data-i18n-zh="规则" data-i18n-en="Rules">规则</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="独立显示" data-i18n-en="Standalone">独立显示</td>
+                                    <td class="p-4" data-i18n-zh="核心状态栏、顶部 / 底部 Bar、主屏首页" data-i18n-en="Core status bar, top / bottom bar, home screen">核心状态栏、顶部 / 底部 Bar、主屏首页</td>
+                                    <td class="p-4" data-i18n-zh="完整呈现 AI 专属标识及对应文字" data-i18n-en="Present the AI-exclusive mark and its accompanying text in full">完整呈现 AI 专属标识及对应文字</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="角标显示" data-i18n-en="Corner Badge">角标显示</td>
+                                    <td class="p-4" data-i18n-zh="具体 AI 场景的功能入口" data-i18n-en="Feature entries for specific AI scenarios">具体 AI 场景的功能入口</td>
+                                    <td class="p-4" data-i18n-zh="置于功能图标右下角，保持标识结构完整" data-i18n-en="Place at the bottom-right of the feature icon and keep the mark structure intact">置于功能图标右下角，保持标识结构完整</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="结合图标显示" data-i18n-en="Combined with Icon">结合图标显示</td>
+                                    <td class="p-4" data-i18n-zh="未形成 AI 场景的智慧功能" data-i18n-en="Smart features that have not formed an AI scenario">未形成 AI 场景的智慧功能</td>
+                                    <td class="p-4" data-i18n-zh="沿用原功能图标，以“AI + 功能名称”命名" data-i18n-en="Keep the original feature icon and name it “AI + feature name”">沿用原功能图标，以“AI + 功能名称”命名</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 04 结构与使用规则 ================= -->
+                <section id="module-rules" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="结构与使用规则" data-i18n-en="Structure & Usage Rules">结构与使用规则</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-4">
+                        <ul class="space-y-3 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                            <li data-i18n-zh="任何场景下均不得改变 AI 专属标识的结构、轮廓、比例或组合关系。" data-i18n-en="Never alter the structure, outline, proportions, or combination relationships of the AI-exclusive mark in any scenario.">任何场景下均不得改变 AI 专属标识的结构、轮廓、比例或组合关系。</li>
+                            <li data-i18n-zh="AI 专属标识须保持足够留白，不与功能图标、文字、状态标记发生遮挡或拼接。" data-i18n-en="The AI-exclusive mark must keep sufficient clear space and must not overlap or merge with feature icons, text, or status indicators.">AI 专属标识须保持足够留白，不与功能图标、文字、状态标记发生遮挡或拼接。</li>
+                            <li data-i18n-zh="在 Casarte、Haier、Leader 不同品牌中使用对应的正式标识资产，不自行改色或重绘。" data-i18n-en="Use the corresponding official mark assets for Casarte, Haier, and Leader; do not recolor or redraw them yourself.">在 Casarte、Haier、Leader 不同品牌中使用对应的正式标识资产，不自行改色或重绘。</li>
+                            <li data-i18n-zh="彩色智慧功能图标内禁止使用“AI”文字、字母变形或仿造的 AI 图形。" data-i18n-en="Colorful smart-feature icons must not contain the word “AI”, letter distortions, or imitated AI graphics.">彩色智慧功能图标内禁止使用“AI”文字、字母变形或仿造的 AI 图形。</li>
+                            <li data-i18n-zh="标识仅表达已审核通过的 AI 能力；功能下线或能力降级时同步移除标识。" data-i18n-en="The mark expresses only approved AI capabilities; remove it when the feature is retired or the capability is downgraded.">标识仅表达已审核通过的 AI 能力；功能下线或能力降级时同步移除标识。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 05 审核节点 ================= -->
+                <section id="module-review" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="审核节点" data-i18n-en="Review Checkpoints">审核节点</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed"
+                               data-i18n-zh="标识资产进入设计稿和开发实现前，按能力类型完成审核。"
+                               data-i18n-en="Before mark assets enter design files or development, complete the review according to the capability type.">
+                                标识资产进入设计稿和开发实现前，按能力类型完成审核。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4 w-1/4" data-i18n-zh="视觉类型" data-i18n-en="Visual Type">视觉类型</th>
+                                    <th class="p-4 w-1/3" data-i18n-zh="审核方" data-i18n-en="Reviewer">审核方</th>
+                                    <th class="p-4" data-i18n-zh="提交内容" data-i18n-en="Submission">提交内容</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="AI 专属标识" data-i18n-en="AI-Exclusive Mark">AI 专属标识</td>
+                                    <td class="p-4" data-i18n-zh="智慧场景负责人、UX Lab · YOON BYUNGUN" data-i18n-en="Smart Scenario Owner, UX Lab · YOON BYUNGUN">智慧场景负责人、UX Lab · YOON BYUNGUN</td>
+                                    <td class="p-4" data-i18n-zh="场景定义、能力证明、应用位置与效果稿" data-i18n-en="Scenario definition, capability proof, placement, and visual mockups">场景定义、能力证明、应用位置与效果稿</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="智慧功能图标" data-i18n-en="Smart Feature Icon">智慧功能图标</td>
+                                    <td class="p-4" data-i18n-zh="UX Lab · YOON BYUNGUN" data-i18n-en="UX Lab · YOON BYUNGUN">UX Lab · YOON BYUNGUN</td>
+                                    <td class="p-4" data-i18n-zh="功能定义、命名与图标应用效果稿" data-i18n-en="Feature definition, naming, and icon application mockups">功能定义、命名与图标应用效果稿</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 使用与验收 ================= -->
+                <section id="module-best-practices" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="先判定能力等级，再选择标识类型" data-i18n-en="Determine the capability level first, then choose the mark type">先判定能力等级，再选择标识类型</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="按信息层级选择独立、角标或文字形式" data-i18n-en="Choose standalone, corner badge, or text form based on information hierarchy">按信息层级选择独立、角标或文字形式</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="使用审核通过的正式品牌资产" data-i18n-en="Use approved official brand assets">使用审核通过的正式品牌资产</span></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="把 AI 专属标识用于一般程序功能" data-i18n-en="Using the AI-exclusive mark for ordinary program features">把 AI 专属标识用于一般程序功能</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="变形、重组或仿造 AI 专属标识" data-i18n-en="Distorting, recomposing, or imitating the AI-exclusive mark">变形、重组或仿造 AI 专属标识</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="在彩色功能图标内部加入 AI 字样" data-i18n-en="Adding “AI” lettering inside colorful feature icons">在彩色功能图标内部加入 AI 字样</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
+                <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- 导航脚本负责：侧边栏注入、返回主页、语言切换、主题覆盖 -->
+    <script src="haier-nav.js"></script>
+</body>
+</html>

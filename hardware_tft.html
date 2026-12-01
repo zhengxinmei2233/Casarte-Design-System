@@ -3,16 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | TFT 屏幕" data-i18n-en="Casarte Design | TFT Screen">Casarte Design | TFT 屏幕</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
             --border-gray: rgba(255, 255, 255, 0.1);
             --text-gold: #E9BD85;
+        }
+
+        @font-face {
+            font-family: 'HIDC-Numeral-Regular';
+            src: url('assets/fonts/HIDC-Numeral-Regular.woff2') format('woff2'),
+                 url('assets/fonts/HIDC-Numeral-Regular.ttf') format('truetype'),
+                 url('assets/fonts/HIDC-Numeral-Regular.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'FZFangJHJW_Zhun';
+            src: url('assets/fonts/FZFangJHJW_Zhun.woff2') format('woff2'),
+                 url('assets/fonts/FZFangJHJW_Zhun.ttf') format('truetype'),
+                 url('assets/fonts/FZFangJHJW_Zhun.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
         }
 
         body {
@@ -37,6 +57,133 @@
             border-radius: 0;
         }
 
+        /* 05 设计原则 正反面案例样式 */
+        #module-design-principles .dp-stage {
+            position: relative;
+            height: 280px;
+            background:
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                rgba(10, 10, 13, 0.72);
+            background-size: 20px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+
+        #module-design-principles .dp-stage--good {
+            border-bottom: 3px solid #10B981;
+        }
+
+        #module-design-principles .dp-stage--bad {
+            border-bottom: 3px solid #F43F5E;
+        }
+
+        #module-design-principles .dp-frame {
+            background: rgba(24, 24, 29, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        #module-design-principles .dp-mini-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+
+        #module-design-principles .dp-temp-group {
+            display: inline-flex;
+            align-items: flex-start;
+            color: #FFFFFF;
+            line-height: 1;
+        }
+
+        #module-design-principles .dp-num-26 {
+            font-family: 'HIDC-Numeral-Regular', 'Inter', sans-serif;
+            font-size: 64px;
+            font-weight: 400;
+            line-height: 0.92;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #module-design-principles .dp-unit-c {
+            font-family: 'FZFangJHJW_Zhun', 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.1;
+            color: rgba(255, 255, 255, 0.9);
+            margin-left: 4px;
+            margin-top: 2px;
+        }
+
+        #module-design-principles .dp-temp-group--compact .dp-num-26 {
+            font-size: 46px;
+        }
+
+        #module-design-principles .dp-temp-group--compact .dp-unit-c {
+            font-size: 15px;
+            margin-left: 3px;
+            margin-top: 1px;
+        }
+
+        /* 等比放大 1.5 倍：38px -> 57px，54px -> 81px */
+        #module-design-principles .dp-icon-box {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 57px;
+            height: 57px;
+            border-radius: 2px;
+            background-color: rgba(128, 114, 98, 0.6);
+            border: 1px solid transparent;
+            flex-shrink: 0;
+        }
+
+        #module-design-principles .dp-icon-box--lg {
+            width: 81px;
+            height: 81px;
+        }
+
+        #module-design-principles .dp-icon-box--active {
+            background-color: rgba(128, 114, 98, 0.6);
+            border: 1px solid #FFDAAA;
+            box-shadow: inset 0 0 0 1px rgba(255, 218, 170, 0.25);
+        }
+
+        #module-design-principles .dp-icon-box--active::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 2px;
+            background-color: rgba(255, 218, 170, 0.16);
+            pointer-events: none;
+        }
+
+        #module-design-principles .dp-svg-img {
+            display: block;
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        #module-design-principles .dp-icon-box--lg .dp-svg-img {
+            width: 42px;
+            height: 42px;
+        }
+
+        #module-design-principles .dp-arc {
+            position: absolute;
+            left: 50%;
+            bottom: -116px;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 224px;
+            border-radius: 9999px;
+            border: 1.5px dashed rgba(233, 189, 133, 0.45);
+            pointer-events: none;
+        }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -44,55 +191,898 @@
     </style>
 </head>
 
+
 <body class="antialiased">
     <div class="ambient-bg"></div>
 
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="TFT 屏幕" data-i18n-en="TFT SCREEN">TFT 屏幕</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white" aria-label="打开目录" data-i18n-aria-label-zh="打开目录" data-i18n-aria-label-en="Open navigation">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <!-- 侧边栏导航（内容由 haier-nav.js 注入，结构未改动） -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与导语 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="TFT 屏幕" data-i18n-en="TFT Screen">TFT 屏幕</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed"
+                       data-i18n-zh="面向家电全彩图形显示与触控界面的设计规范。以真实硬件环境中的清晰、直接、稳定和可恢复为首要标准。"
+                       data-i18n-en="Design guidelines for full-color graphical and touch interfaces on home appliances. Clarity, directness, stability, and recoverability in real hardware conditions are the primary standards.">
+                        面向家电全彩图形显示与触控界面的设计规范。以真实硬件环境中的清晰、直接、稳定和可恢复为首要标准。
                     </p>
-                </div>
+                </section>
+
+                <!-- ================= 01 设备特征 ================= -->
+                <section id="module-device-characteristics" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="设备特征" data-i18n-en="Device Characteristics">设备特征</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="开始设计前，先以产品形态、安装方式和主要任务定义界面，而不是直接套用移动端页面。"
+                               data-i18n-en="Before starting design, define the interface by product form, installation method, and primary tasks — never by copying a mobile page.">
+                                开始设计前，先以产品形态、安装方式和主要任务定义界面，而不是直接套用移动端页面。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-9">
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="显示" data-i18n-en="Display">显示</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="TFT 能承载图形、文字、色彩与动态状态，但可用面积、亮度、可视角度和表面反射受硬件限制。内容密度必须以量产屏幕为准。"
+                                   data-i18n-en="TFT supports graphics, text, color, and dynamic states, but usable area, brightness, viewing angle, and surface reflection are limited by hardware. Content density must follow the mass-production screen.">
+                                    TFT 能承载图形、文字、色彩与动态状态，但可用面积、亮度、可视角度和表面反射受硬件限制。内容密度必须以量产屏幕为准。
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="使用姿态" data-i18n-en="Posture">使用姿态</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="屏幕通常固定在产品上，用户可能站立、俯视或侧视，并在移动中快速操作。界面需适应不同身高、视距和环境光。"
+                                   data-i18n-en="The screen is usually fixed to the product; users may stand, look down or sideways, and operate quickly while moving. Interfaces must adapt to different heights, distances, and ambient light.">
+                                    屏幕通常固定在产品上，用户可能站立、俯视或侧视，并在移动中快速操作。界面需适应不同身高、视距和环境光。
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="输入" data-i18n-en="Input">输入</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="产品可使用触控、实体按键、旋钮或语音，也可能组合使用。所有输入方式需指向同一套状态和操作结果。"
+                                   data-i18n-en="Products may use touch, physical buttons, knobs, or voice, possibly combined. All input methods must lead to the same states and outcomes.">
+                                    产品可使用触控、实体按键、旋钮或语音，也可能组合使用。所有输入方式需指向同一套状态和操作结果。
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="交互任务" data-i18n-en="Interaction Tasks">交互任务</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="家电任务既包含开机、启动等快速操作，也包含模式配置和运行监控。离开后返回界面，应能继续理解当前状态。"
+                                   data-i18n-en="Appliance tasks include quick actions such as powering on and starting, as well as mode configuration and runtime monitoring. Returning to the interface must allow users to understand the current state.">
+                                    家电任务既包含开机、启动等快速操作，也包含模式配置和运行监控。离开后返回界面，应能继续理解当前状态。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 TFT 尺寸优选库 ================= -->
+                <section id="module-size-library" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="TFT 尺寸优选库" data-i18n-en="TFT Size Library">TFT 尺寸优选库</h2>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                        <!-- 10.11" -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="h-[130px] flex items-center justify-center">
+                                <div class="border border-[#E9BD85]/40 bg-[#E9BD85]/10" style="aspect-ratio: 1920 / 440; width: 112px;"></div>
+                            </div>
+                            <div class="space-y-3">
+                                <p class="text-lg font-bold text-white">10.11&Prime;</p>
+                                <div>
+                                    <p class="text-xs text-gray-400" data-i18n-zh="分辨率" data-i18n-en="Resolution">分辨率</p>
+                                    <p class="text-sm text-white">1920 × 440 px</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400" data-i18n-zh="AA 尺寸" data-i18n-en="Active Area">AA 尺寸</p>
+                                    <p class="text-sm text-white">252.86 × 57.95 mm</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 8" -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="h-[130px] flex items-center justify-center">
+                                <div class="border border-[#E9BD85]/40 bg-[#E9BD85]/10" style="aspect-ratio: 800 / 1280; width: 56px;"></div>
+                            </div>
+                            <div class="space-y-3">
+                                <p class="text-lg font-bold text-white">8&Prime;</p>
+                                <div>
+                                    <p class="text-xs text-gray-400" data-i18n-zh="分辨率" data-i18n-en="Resolution">分辨率</p>
+                                    <p class="text-sm text-white">800 × 1280 px</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400" data-i18n-zh="AA 尺寸" data-i18n-en="Active Area">AA 尺寸</p>
+                                    <p class="text-sm text-white">107.6 × 172.2 mm</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6.86" -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="h-[130px] flex items-center justify-center">
+                                <div class="border border-[#E9BD85]/40 bg-[#E9BD85]/10" style="aspect-ratio: 1280 / 480; width: 112px;"></div>
+                            </div>
+                            <div class="space-y-3">
+                                <p class="text-lg font-bold text-white">6.86&Prime;</p>
+                                <div>
+                                    <p class="text-xs text-gray-400" data-i18n-zh="分辨率" data-i18n-en="Resolution">分辨率</p>
+                                    <p class="text-sm text-white">1280 × 480 px</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400" data-i18n-zh="AA 尺寸" data-i18n-en="Active Area">AA 尺寸</p>
+                                    <p class="text-sm text-white">160.60 × 60.22 mm</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3.97" -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="h-[130px] flex items-center justify-center">
+                                <div class="border border-[#E9BD85]/40 bg-[#E9BD85]/10" style="aspect-ratio: 800 / 480; width: 88px;"></div>
+                            </div>
+                            <div class="space-y-3">
+                                <p class="text-lg font-bold text-white">3.97&Prime;</p>
+                                <div>
+                                    <p class="text-xs text-gray-400" data-i18n-zh="分辨率" data-i18n-en="Resolution">分辨率</p>
+                                    <p class="text-sm text-white">800 × 480 px</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400" data-i18n-zh="AA 尺寸" data-i18n-en="Active Area">AA 尺寸</p>
+                                    <p class="text-sm text-white">86.40 × 51.84 mm</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 屏幕像素密度 ================= -->
+                <section id="module-pixel-density" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="屏幕像素密度" data-i18n-en="Pixel Density">屏幕像素密度</h2>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="gallery-panel p-8 space-y-6">
+                            <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="10.11″ 以下中小尺寸" data-i18n-en="Small & Medium Sizes (up to 10.11″)">10.11″ 以下中小尺寸</h3>
+
+                            <div class="space-y-2">
+                                <p class="text-xs font-semibold text-[#E9BD85] tracking-wider" data-i18n-zh="底线" data-i18n-en="Baseline">底线</p>
+                                <p class="text-2xl font-bold text-white">≥ 150 PPI</p>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="文字边缘可辨，图标无明显锯齿。低于此值，近距离可见像素颗粒。"
+                                   data-i18n-en="Text edges remain legible and icons show no obvious aliasing. Below this value, pixel grain is visible at close distance.">
+                                    文字边缘可辨，图标无明显锯齿。低于此值，近距离可见像素颗粒。
+                                </p>
+                            </div>
+
+                            <div class="space-y-2 border-t border-white/10 pt-6">
+                                <p class="text-xs font-semibold text-[#E9BD85] tracking-wider" data-i18n-zh="体验保障" data-i18n-en="Experience Target">体验保障</p>
+                                <p class="text-2xl font-bold text-white">≥ 180 PPI</p>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="正常操作距离下接近看不出像素点，界面质感明显提升。"
+                                   data-i18n-en="At normal operating distance, individual pixels are nearly invisible, noticeably improving interface quality.">
+                                    正常操作距离下接近看不出像素点，界面质感明显提升。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 space-y-6">
+                            <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="21.5″ 以上大尺寸" data-i18n-en="Large Sizes (21.5″ and above)">21.5″ 以上大尺寸</h3>
+
+                            <div class="space-y-2">
+                                <p class="text-xs font-semibold text-[#E9BD85] tracking-wider" data-i18n-zh="底线" data-i18n-en="Baseline">底线</p>
+                                <p class="text-2xl font-bold text-white">≥ 90 PPI</p>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="高于 32″ Full HD 的 69 PPI。21.5″ Full HD 的 102 PPI 可作为参照。"
+                                   data-i18n-en="Higher than the 69 PPI of a 32″ Full HD panel. The 102 PPI of a 21.5″ Full HD panel can serve as a reference.">
+                                    高于 32″ Full HD 的 69 PPI。21.5″ Full HD 的 102 PPI 可作为参照。
+                                </p>
+                            </div>
+
+                            <div class="space-y-2 border-t border-white/10 pt-6">
+                                <p class="text-xs font-semibold text-[#E9BD85] tracking-wider" data-i18n-zh="体验保障" data-i18n-en="Experience Target">体验保障</p>
+                                <p class="text-2xl font-bold text-white">≥ 100 PPI</p>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="约为 21.5″、1080p 屏幕的水平。"
+                                   data-i18n-en="Roughly the level of a 21.5″ 1080p screen.">
+                                    约为 21.5″、1080p 屏幕的水平。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 04 色彩标准补充 ================= -->
+                <section id="module-color-standard" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="色彩标准补充" data-i18n-en="Color Standard Supplement">色彩标准补充</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-6 md:p-8 overflow-x-auto">
+                        <table class="w-full min-w-[1080px] text-left border-collapse text-xs text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4 w-[110px]" data-i18n-zh="指标" data-i18n-en="Metric">指标</th>
+                                    <th class="p-4 w-[24%]" data-i18n-zh="含义（体验视角）" data-i18n-en="Meaning (Experience)">含义（体验视角）</th>
+                                    <th class="p-4 w-[30%]" data-i18n-zh="现行国际 / 行业标准" data-i18n-en="Current International / Industry Standard">现行国际 / 行业标准</th>
+                                    <th class="p-4" data-i18n-zh="执行标准" data-i18n-en="Execution Standard">执行标准</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr class="align-top">
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="色域" data-i18n-en="Color Gamut">色域</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="屏幕能呈现的颜色范围，影响食材、织物和影像的色彩是否丰富。" data-i18n-en="The range of colors the screen can display, affecting how rich food, fabric, and imagery appear.">屏幕能呈现的颜色范围，影响食材、织物和影像的色彩是否丰富。</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="GB/T 18910.61—2021 第 5.10 节规定色域覆盖率的测试方法。无统一强制百分比。sRGB 是互联网和家电界面的常用基准。原资料以 100% sRGB 约对应 72% NTSC 作为选型参考。DCI-P3 可呈现更鲜艳的色彩。" data-i18n-en="GB/T 18910.61—2021 clause 5.10 defines the gamut coverage test method. No unified mandatory percentage exists. sRGB is the common baseline for internet and appliance interfaces. The original material treats 100% sRGB as roughly equivalent to 72% NTSC for selection reference. DCI-P3 renders more vivid colors.">GB/T 18910.61—2021 第 5.10 节规定色域覆盖率的测试方法。无统一强制百分比。sRGB 是互联网和家电界面的常用基准。原资料以 100% sRGB 约对应 72% NTSC 作为选型参考。DCI-P3 可呈现更鲜艳的色彩。</td>
+                                    <td class="p-4 leading-relaxed space-y-2">
+                                        <p><span class="font-semibold text-[#E9BD85]">MUST</span> <span data-i18n-zh="≥ 100% sRGB 或等效 ≥ 72% NTSC 覆盖率。" data-i18n-en="≥ 100% sRGB or ≥ 72% NTSC equivalent coverage.">≥ 100% sRGB 或等效 ≥ 72% NTSC 覆盖率。</span></p>
+                                        <p><span class="font-semibold text-[#E9BD85]">TARGET</span> <span data-i18n-zh="≥ 90% DCI-P3 须标注覆盖率、测试标准和色域空间，色域容积不能代替覆盖率。" data-i18n-en="≥ 90% DCI-P3; coverage, test standard, and color space must be stated. Gamut volume cannot replace coverage.">≥ 90% DCI-P3 须标注覆盖率、测试标准和色域空间，色域容积不能代替覆盖率。</span></p>
+                                    </td>
+                                </tr>
+
+                                <tr class="align-top">
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="色深" data-i18n-en="Color Depth">色深</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="颜色过渡的细腻程度，影响渐变背景和暗部是否出现色带。" data-i18n-en="How smooth color transitions are, affecting whether banding appears in gradient backgrounds and dark areas.">颜色过渡的细腻程度，影响渐变背景和暗部是否出现色带。</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="无强制国际限值。行业常见分级为 6-bit（262K 色，渐变色阶）、8-bit（16.7M 色，家电界面基准）和 10-bit（约 10.7 亿色，过渡更细腻）。6-bit 加 FRC 抖动可模拟 8-bit 观感。" data-i18n-en="No mandatory international limit. Common industry tiers are 6-bit (262K colors, visible gradient banding), 8-bit (16.7M colors, the appliance UI baseline), and 10-bit (~1.07 billion colors, smoother transitions). 6-bit with FRC dithering can approximate 8-bit.">无强制国际限值。行业常见分级为 6-bit（262K 色，渐变色阶）、8-bit（16.7M 色，家电界面基准）和 10-bit（约 10.7 亿色，过渡更细腻）。6-bit 加 FRC 抖动可模拟 8-bit 观感。</td>
+                                    <td class="p-4 leading-relaxed space-y-2">
+                                        <p><span class="font-semibold text-[#E9BD85]">MUST</span> <span data-i18n-zh="原生 8-bit（16.7M 色）" data-i18n-en="Native 8-bit (16.7M colors)">原生 8-bit（16.7M 色）</span></p>
+                                        <p><span class="font-semibold text-[#E9BD85]">TARGET</span> <span data-i18n-zh="10-bit 采用 FRC 时，规格书须注明原生位数与 FRC 后位数，并验证静态渐变无明显色带。仅标注 256K 或 262K 色不满足体验基准。" data-i18n-en="10-bit; when FRC is used, the datasheet must state native and post-FRC bit depth and verify no visible banding in static gradients. 256K or 262K colors alone do not meet the experience baseline.">10-bit 采用 FRC 时，规格书须注明原生位数与 FRC 后位数，并验证静态渐变无明显色带。仅标注 256K 或 262K 色不满足体验基准。</span></p>
+                                    </td>
+                                </tr>
+
+                                <tr class="align-top">
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="色准（ΔE）" data-i18n-en="Color Accuracy (ΔE)">色准（ΔE）</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="屏幕显示颜色与参考颜色的偏差，影响正红色和肤色等颜色的还原。" data-i18n-en="Deviation between displayed and reference colors, affecting reproduction of pure red, skin tones, and similar hues.">屏幕显示颜色与参考颜色的偏差，影响正红色和肤色等颜色的还原。</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="无统一强制限值。消费级参考为 ΔE ≤ 3（如 TÜV/TAF 246—2024），部分采购规范要求 ΔE ≤ 1–2。测试须注明色块数量、标准光源和色差公式（如 CIEDE2000）。" data-i18n-en="No unified mandatory limit. Consumer references use ΔE ≤ 3 (e.g. TÜV/TAF 246—2024); some procurement specs require ΔE ≤ 1–2. Testing must state patch count, standard illuminant, and color-difference formula (e.g. CIEDE2000).">无统一强制限值。消费级参考为 ΔE ≤ 3（如 TÜV/TAF 246—2024），部分采购规范要求 ΔE ≤ 1–2。测试须注明色块数量、标准光源和色差公式（如 CIEDE2000）。</td>
+                                    <td class="p-4 leading-relaxed space-y-2">
+                                        <p><span class="font-semibold text-[#E9BD85]">MUST</span> <span data-i18n-zh="平均 ΔE ≤ 3" data-i18n-en="Average ΔE ≤ 3">平均 ΔE ≤ 3</span></p>
+                                        <p><span class="font-semibold text-[#E9BD85]">TARGET</span> <span data-i18n-zh="平均 ΔE ≤ 2 适用于中高端。报告应纳入最大 ΔE，供应商须提供基于标准色卡（如 ColorChecker）的实测报告。" data-i18n-en="Average ΔE ≤ 2 for mid-to-high-end products. Reports should include maximum ΔE; suppliers must provide measurements based on a standard chart such as ColorChecker.">平均 ΔE ≤ 2 适用于中高端。报告应纳入最大 ΔE，供应商须提供基于标准色卡（如 ColorChecker）的实测报告。</span></p>
+                                    </td>
+                                </tr>
+
+                                <tr class="align-top">
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="色度均匀性" data-i18n-en="Chromatic Uniformity">色度均匀性</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="屏幕不同区域的颜色一致程度，影响大面积纯色背景是否出现四角偏黄或偏蓝。" data-i18n-en="How consistent color is across screen areas, affecting whether large solid backgrounds show yellow or blue tinting at the corners.">屏幕不同区域的颜色一致程度，影响大面积纯色背景是否出现四角偏黄或偏蓝。</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="ISO 9241-307 包含色度不均匀性的人因评估框架，相关研究常以 Δu′v′ ≤ 0.02 为参考。LED 显示屏采购中常见 Cx、Cy 偏差要求在 ±0.002–0.003 量级，TFT 领域无统一限值。" data-i18n-en="ISO 9241-307 provides a human-factors framework for chromatic non-uniformity; related studies often use Δu′v′ ≤ 0.02 as a reference. LED display procurement commonly requires Cx / Cy deviation within ±0.002–0.003; TFT has no unified limit.">ISO 9241-307 包含色度不均匀性的人因评估框架，相关研究常以 Δu′v′ ≤ 0.02 为参考。LED 显示屏采购中常见 Cx、Cy 偏差要求在 ±0.002–0.003 量级，TFT 领域无统一限值。</td>
+                                    <td class="p-4 leading-relaxed space-y-2">
+                                        <p><span class="font-semibold text-[#E9BD85]">MUST</span> <span data-i18n-zh="ΔCx、ΔCy ≤ 0.010 采用 9 点或 13 点白场测量。等效 Δu′v′ 限值为 ≤ 0.010–0.015。" data-i18n-en="ΔCx / ΔCy ≤ 0.010 measured at 9 or 13 white-field points; equivalent to Δu′v′ ≤ 0.010–0.015.">ΔCx、ΔCy ≤ 0.010 采用 9 点或 13 点白场测量。等效 Δu′v′ 限值为 ≤ 0.010–0.015。</span></p>
+                                        <p><span class="font-semibold text-[#E9BD85]">TARGET</span> <span data-i18n-zh="ΔCx、ΔCy ≤ 0.005 或 Δu′v′ ≤ 0.005。测试须注明画面（白场或灰场）和点位。" data-i18n-en="ΔCx / ΔCy ≤ 0.005 or Δu′v′ ≤ 0.005. Tests must state the field (white or gray) and measurement points.">ΔCx、ΔCy ≤ 0.005 或 Δu′v′ ≤ 0.005。测试须注明画面（白场或灰场）和点位。</span></p>
+                                    </td>
+                                </tr>
+
+                                <tr class="align-top">
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="对比度（静态）" data-i18n-en="Contrast (Static)">对比度（静态）</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="同一画面内最亮白与最暗黑的亮度比，影响暗部层次是否发灰。" data-i18n-en="Luminance ratio between the brightest white and darkest black in one image, affecting whether shadow detail looks muddy.">同一画面内最亮白与最暗黑的亮度比，影响暗部层次是否发灰。</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="GB/T 18910.61—2021 第 5.5 节规定测试方法，要求关闭局部调光，未设统一最低限值。行业采购可见 ≥ 3000:1、≥ 5000:1 等参考要求。动态对比度（如 1000000:1）不能作为静态对比度的体验依据。" data-i18n-en="GB/T 18910.61—2021 clause 5.5 defines the test method, requiring local dimming to be turned off, with no unified minimum. Industry procurement cites ≥ 3000:1 or ≥ 5000:1 references. Dynamic contrast (e.g. 1000000:1) cannot be used as a basis for static contrast experience.">GB/T 18910.61—2021 第 5.5 节规定测试方法，要求关闭局部调光，未设统一最低限值。行业采购可见 ≥ 3000:1、≥ 5000:1 等参考要求。动态对比度（如 1000000:1）不能作为静态对比度的体验依据。</td>
+                                    <td class="p-4 leading-relaxed space-y-2">
+                                        <p><span class="font-semibold text-[#E9BD85]">MUST</span> <span data-i18n-zh="暗室静态对比度 ≥ 1000:1 基础可读要求。中高端须达到 ≥ 1500:1。" data-i18n-en="Dark-room static contrast ≥ 1000:1 as a basic legibility requirement; mid-to-high-end must reach ≥ 1500:1.">暗室静态对比度 ≥ 1000:1 基础可读要求。中高端须达到 ≥ 1500:1。</span></p>
+                                        <p><span class="font-semibold text-[#E9BD85]">TARGET</span> <span data-i18n-zh="≥ 3000:1 验收与规格书须注明数值为关闭局部调光后测得的静态对比度。" data-i18n-en="≥ 3000:1; acceptance and datasheets must state that the value is static contrast measured with local dimming turned off.">≥ 3000:1 验收与规格书须注明数值为关闭局部调光后测得的静态对比度。</span></p>
+                                    </td>
+                                </tr>
+
+                                <tr class="align-top">
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="视角色偏" data-i18n-en="Viewing-Angle Color Shift">视角色偏</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="视线偏离屏幕法线时的颜色变化，影响侧视或弯腰操作时的显示效果。" data-i18n-en="Color change as the viewing direction deviates from the screen normal, affecting side or bent-over viewing.">视线偏离屏幕法线时的颜色变化，影响侧视或弯腰操作时的显示效果。</td>
+                                    <td class="p-4 leading-relaxed" data-i18n-zh="GB/T 18910.61—2021 第 5.6 节规定视角色偏的测试方法，未设限值。ISO 9241-307 相关研究以 0.02 作为色度一致性的参考量级。EBU 的灰阶跟踪以 Δu*v* 表示色差，1.0 为可见性参考，0.5 为使差异不可见的容差。本卡的执行阈值采用 Δu′v′ 色度差（EBU Tech 3320）。" data-i18n-en="GB/T 18910.61—2021 clause 5.6 defines the viewing-angle color-shift test method without limits. ISO 9241-307 related work uses 0.02 as the reference magnitude for chromatic consistency. EBU grayscale tracking uses Δu*v* for color difference, where 1.0 is the visibility reference and 0.5 is the tolerance at which the difference becomes invisible. This card's threshold uses Δu′v′ chromaticity difference (EBU Tech 3320).">GB/T 18910.61—2021 第 5.6 节规定视角色偏的测试方法，未设限值。ISO 9241-307 相关研究以 0.02 作为色度一致性的参考量级。EBU 的灰阶跟踪以 Δu*v* 表示色差，1.0 为可见性参考，0.5 为使差异不可见的容差。本卡的执行阈值采用 Δu′v′ 色度差（EBU Tech 3320）。</td>
+                                    <td class="p-4 leading-relaxed space-y-2">
+                                        <p><span class="font-semibold text-[#E9BD85]">MUST</span> <span data-i18n-zh="Δu′v′ ≤ 0.02 在水平和垂直 45° 视角下，相对于法线白点测量。" data-i18n-en="Δu′v′ ≤ 0.02 at 45° horizontal and vertical viewing angles, measured relative to the normal white point.">Δu′v′ ≤ 0.02 在水平和垂直 45° 视角下，相对于法线白点测量。</span></p>
+                                        <p><span class="font-semibold text-[#E9BD85]">TARGET</span> <span data-i18n-zh="Δu′v′ ≤ 0.010 或在 60° 视角下仍满足 Δu′v′ ≤ 0.02。供应商须提供指定角度的色偏数据。仅标注 178° 可视角度无法验收。" data-i18n-en="Δu′v′ ≤ 0.010, or Δu′v′ ≤ 0.02 still met at 60°. Suppliers must provide color-shift data at specified angles; a 178° viewing-angle claim alone cannot pass acceptance.">Δu′v′ ≤ 0.010 或在 60° 视角下仍满足 Δu′v′ ≤ 0.02。供应商须提供指定角度的色偏数据。仅标注 178° 可视角度无法验收。</span></p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 05 设计原则 ================= -->
+                <section id="module-design-principles" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="设计原则" data-i18n-en="Design Principles">设计原则</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="通过正反案例对照，快速判断 TFT 界面是否满足核心任务、触控与认知一致性的要求。"
+                               data-i18n-en="Use paired positive and negative examples to quickly assess whether a TFT interface meets core-task, touch, and cognitive-consistency requirements.">
+                                通过正反案例对照，快速判断 TFT 界面是否满足核心任务、触控与认知一致性的要求。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10 space-y-14">
+
+                        <!-- 1 内容优先 -->
+                        <div class="space-y-5">
+                            <div>
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="内容优先" data-i18n-en="Content First">内容优先</h3>
+                                <p class="text-sm text-gray-300 mt-2 leading-relaxed" data-i18n-zh="突出当前状态、核心任务和下一步操作，减少遮挡与不必要的全屏跳转，让用户始终知道设备正在做什么。" data-i18n-en="Highlight current status, the core task, and the next step; reduce occlusion and unnecessary full-screen jumps so users always know what the appliance is doing.">突出当前状态、核心任务和下一步操作，减少遮挡与不必要的全屏跳转，让用户始终知道设备正在做什么。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- 正面案例：内容优先 -->
+                                <div class="space-y-3">
+                                    <p class="flex items-center gap-2 text-xs text-emerald-400"><span class="w-1.5 h-1.5 bg-emerald-400"></span><span data-i18n-zh="正面案例：保持核心信息优先展示" data-i18n-en="Good: core information shown first">正面案例：保持核心信息优先展示</span></p>
+                                    <div class="dp-stage dp-stage--good p-4 flex items-center justify-center">
+                                        <div class="dp-frame w-full max-w-[380px] h-full px-5 py-4 flex flex-col items-center justify-between">
+                                            <div class="flex-1 flex items-center justify-center">
+                                                <div class="dp-temp-group">
+                                                    <span class="dp-num-26">26</span>
+                                                    <span class="dp-unit-c">℃</span>
+                                                </div>
+                                            </div>
+                                            <div class="px-3 py-2 border border-white/10 bg-black/25 flex items-center justify-center gap-3">
+                                                <span class="dp-icon-box dp-icon-box--active">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 反面案例：弹层与卡片争夺焦点 -->
+                                <div class="space-y-3">
+                                    <p class="flex items-center gap-2 text-xs text-rose-400"><span class="w-1.5 h-1.5 bg-rose-400"></span><span data-i18n-zh="反面案例：弹层与卡片争夺焦点" data-i18n-en="Bad: dialog competes with cards">反面案例：弹层与卡片争夺焦点</span></p>
+                                    <div class="dp-stage dp-stage--bad p-4">
+                                        <div class="dp-frame w-full h-full p-2.5 grid grid-cols-4 grid-rows-2 gap-2">
+                                            <div class="dp-mini-card flex items-center justify-center">
+                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-4.svg" alt="hardware_tft-4"></span>
+                                            </div>
+                                            <div class="dp-mini-card flex items-center justify-center">
+                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-5.svg" alt="hardware_tft-5"></span>
+                                            </div>
+                                            <div class="dp-mini-card flex items-center justify-center">
+                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-6.svg" alt="hardware_tft-6"></span>
+                                            </div>
+                                            <div class="dp-mini-card flex items-center justify-center">
+                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-7.svg" alt="hardware_tft-7"></span>
+                                            </div>
+                                            <div class="dp-mini-card flex items-center justify-center">
+                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-8.svg" alt="hardware_tft-8"></span>
+                                            </div>
+                                            <div class="dp-mini-card flex items-center justify-center">
+                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-9.svg" alt="hardware_tft-9"></span>
+                                            </div>
+                                            <div class="dp-mini-card flex items-center justify-center">
+                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-10.svg" alt="hardware_tft-10"></span>
+                                            </div>
+                                            <div class="dp-mini-card flex items-center justify-center">
+                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-11.svg" alt="hardware_tft-11"></span>
+                                            </div>
+                                        </div>
+                                        <div class="absolute inset-0 flex items-center justify-center bg-black/35">
+                                            <div class="w-56 h-32 bg-[#1B1A1E] border border-[#E9BD85]/35 shadow-2xl flex flex-col items-center justify-center">
+                                                <span class="dp-icon-box dp-icon-box--lg dp-icon-box--active">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-4.svg" alt="hardware_tft-4">
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2 触手可及 -->
+                        <div class="space-y-5">
+                            <div>
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="触手可及" data-i18n-en="Within Reach">触手可及</h3>
+                                <p class="text-sm text-gray-300 mt-2 leading-relaxed" data-i18n-zh="高频与关键操作放在自然可达区域，避开屏幕边缘和易误触位置；危险操作与高频操作保持距离。" data-i18n-en="Place frequent and critical actions in naturally reachable areas, away from screen edges and mis-touch zones; keep dangerous actions away from frequent ones.">高频与关键操作放在自然可达区域，避开屏幕边缘和易误触位置；危险操作与高频操作保持距离。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- 正面案例：触手可及 -->
+                                <div class="space-y-3">
+                                    <p class="flex items-center gap-2 text-xs text-emerald-400"><span class="w-1.5 h-1.5 bg-emerald-400"></span><span data-i18n-zh="正面案例：高频操作位于舒适热区" data-i18n-en="Good: frequent actions in the comfort zone">正面案例：高频操作位于舒适热区</span></p>
+                                    <div class="dp-stage dp-stage--good p-4">
+                                        <div class="dp-frame relative w-full h-full overflow-hidden">
+                                            <div class="dp-arc"></div>
+                                            <div class="absolute left-1/2 -translate-x-1/2 bottom-5 px-4 py-2 border border-white/10 bg-[#141418]/90 flex items-center gap-3.5">
+                                                <span class="dp-icon-box dp-icon-box--lg dp-icon-box--active">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                </span>
+                                                <span class="dp-icon-box dp-icon-box--lg">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                </span>
+                                                <span class="dp-icon-box dp-icon-box--lg">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 反面案例：控件贴近边角且不同类型操作混放 -->
+                                <div class="space-y-3">
+                                    <p class="flex items-center gap-2 text-xs text-rose-400"><span class="w-1.5 h-1.5 bg-rose-400"></span><span data-i18n-zh="反面案例：控件贴近边角且不同类型操作混放" data-i18n-en="Bad: controls at corners with mixed action types">反面案例：控件贴近边角且不同类型操作混放</span></p>
+                                    <div class="dp-stage dp-stage--bad p-4">
+                                        <div class="dp-frame relative w-full h-full overflow-hidden">
+                                            <div class="dp-arc"></div>
+                                            <span class="dp-icon-box dp-icon-box--lg absolute top-4 left-6">
+                                                <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-4.svg" alt="hardware_tft-4">
+                                            </span>
+                                            <span class="dp-icon-box dp-icon-box--lg dp-icon-box--active absolute top-4 right-6">
+                                                <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-11.svg" alt="hardware_tft-11">
+                                            </span>
+                                            <span class="dp-icon-box dp-icon-box--lg absolute bottom-4 left-6">
+                                                <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-5.svg" alt="hardware_tft-5">
+                                            </span>
+                                            <span class="dp-icon-box dp-icon-box--lg absolute bottom-4 right-6">
+                                                <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-8.svg" alt="hardware_tft-8">
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3 一致可预期 -->
+                        <div class="space-y-5">
+                            <div>
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="一致可预期" data-i18n-en="Consistent & Predictable">一致可预期</h3>
+                                <p class="text-sm text-gray-300 mt-2 leading-relaxed" data-i18n-zh="相同功能使用一致的名称、图标、位置与反馈。实体控制和屏幕控制不得出现相反逻辑或不同状态。" data-i18n-en="Use consistent names, icons, positions, and feedback for the same function. Physical controls and on-screen controls must not use opposite logic or show different states.">相同功能使用一致的名称、图标、位置与反馈。实体控制和屏幕控制不得出现相反逻辑或不同状态。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- 正面案例：控件位置与顺序保持稳定 -->
+                                <div class="space-y-3">
+                                    <p class="flex items-center gap-2 text-xs text-emerald-400"><span class="w-1.5 h-1.5 bg-emerald-400"></span><span data-i18n-zh="正面案例：控件位置与顺序保持稳定" data-i18n-en="Good: control position and order stay stable">正面案例：控件位置与顺序保持稳定</span></p>
+                                    <div class="dp-stage dp-stage--good p-4 grid grid-cols-2 gap-3.5">
+                                        <div class="dp-frame p-3.5 flex flex-col justify-between items-center">
+                                            <div class="flex-1 w-full flex items-center justify-between px-1.5">
+                                                <span class="text-2xl text-gray-300 select-none">−</span>
+                                                <div class="dp-temp-group dp-temp-group--compact">
+                                                    <span class="dp-num-26">26</span>
+                                                    <span class="dp-unit-c">℃</span>
+                                                </div>
+                                                <span class="text-2xl text-gray-300 select-none">+</span>
+                                            </div>
+                                            <div class="px-2 py-1.5 border border-white/10 bg-black/25 flex items-center justify-center gap-2">
+                                                <span class="dp-icon-box dp-icon-box--active">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="dp-frame p-3.5 flex flex-col justify-between items-center">
+                                            <div class="flex-1 w-full flex items-center justify-between px-1.5">
+                                                <span class="text-2xl text-gray-300 select-none">−</span>
+                                                <div class="dp-temp-group dp-temp-group--compact">
+                                                    <span class="dp-num-26">26</span>
+                                                    <span class="dp-unit-c">℃</span>
+                                                </div>
+                                                <span class="text-2xl text-gray-300 select-none">+</span>
+                                            </div>
+                                            <div class="px-2 py-1.5 border border-white/10 bg-black/25 flex items-center justify-center gap-2">
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                </span>
+                                                <span class="dp-icon-box dp-icon-box--active">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 反面案例：按钮顺序变换或位置漂移 -->
+                                <div class="space-y-3">
+                                    <p class="flex items-center gap-2 text-xs text-rose-400"><span class="w-1.5 h-1.5 bg-rose-400"></span><span data-i18n-zh="反面案例：按钮顺序变换或位置漂移" data-i18n-en="Bad: button order or position drifts">反面案例：按钮顺序变换或位置漂移</span></p>
+                                    <div class="dp-stage dp-stage--bad p-4 grid grid-cols-2 gap-3.5">
+                                        <div class="dp-frame p-3.5 flex flex-col justify-between items-center">
+                                            <div class="flex-1 w-full flex items-center justify-between px-1.5">
+                                                <span class="text-2xl text-gray-300 select-none">−</span>
+                                                <div class="dp-temp-group dp-temp-group--compact">
+                                                    <span class="dp-num-26">26</span>
+                                                    <span class="dp-unit-c">℃</span>
+                                                </div>
+                                                <span class="text-2xl text-gray-300 select-none">+</span>
+                                            </div>
+                                            <div class="px-2 py-1.5 border border-white/10 bg-black/25 flex items-center justify-center gap-2">
+                                                <span class="dp-icon-box dp-icon-box--active">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="dp-frame p-3.5 flex flex-col justify-between items-center">
+                                            <div class="flex-1 w-full flex flex-col justify-center px-1.5 gap-1">
+                                                <div class="dp-temp-group dp-temp-group--compact justify-center">
+                                                    <span class="dp-num-26">26</span>
+                                                    <span class="dp-unit-c">℃</span>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-2xl text-gray-300 select-none">+</span>
+                                                    <span class="text-2xl text-gray-300 select-none">−</span>
+                                                </div>
+                                            </div>
+                                            <div class="px-2 py-1.5 border border-white/10 bg-black/25 flex items-center justify-center gap-2">
+                                                <span class="dp-icon-box dp-icon-box--active">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4 渐进呈现 -->
+                        <div class="space-y-5">
+                            <div>
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="渐进呈现" data-i18n-en="Progressive Disclosure">渐进呈现</h3>
+                                <p class="text-sm text-gray-300 mt-2 leading-relaxed" data-i18n-zh="首屏只提供完成核心任务所需的信息；低频参数通过展开、二级或分步流程呈现，并明确返回路径。" data-i18n-en="The first screen shows only what is needed for the core task; low-frequency parameters appear through expansion, secondary levels, or step flows, with a clear return path.">首屏只提供完成核心任务所需的信息；低频参数通过展开、二级或分步流程呈现，并明确返回路径。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- 正面案例：首屏聚焦，设置按需展开 -->
+                                <div class="space-y-3">
+                                    <p class="flex items-center gap-2 text-xs text-emerald-400"><span class="w-1.5 h-1.5 bg-emerald-400"></span><span data-i18n-zh="正面案例：首屏聚焦，设置按需展开" data-i18n-en="Good: focused first screen with on-demand settings">正面案例：首屏聚焦，设置按需展开</span></p>
+                                    <div class="dp-stage dp-stage--good p-4">
+                                        <div class="dp-frame relative w-full h-full flex items-center justify-between px-6">
+                                            <div class="relative flex-1 flex items-center justify-center">
+                                                <div class="w-32 h-32 rounded-full border border-dashed border-[#E9BD85]/45 bg-[#E9BD85]/5 flex items-center justify-center">
+                                                    <span class="dp-icon-box dp-icon-box--lg dp-icon-box--active">
+                                                        <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-4.svg" alt="hardware_tft-4">
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="w-28 py-2.5 bg-[#1B1A1E] border border-white/15 flex flex-col items-center gap-2">
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-12.svg" alt="hardware_tft-12">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-13.svg" alt="hardware_tft-13">
+                                                </span>
+                                                <span class="dp-icon-box">
+                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-5.svg" alt="hardware_tft-5">
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 反面案例：所有参数一次性堆叠 -->
+                                <div class="space-y-3">
+                                    <p class="flex items-center gap-2 text-xs text-rose-400"><span class="w-1.5 h-1.5 bg-rose-400"></span><span data-i18n-zh="反面案例：所有参数一次性堆叠" data-i18n-en="Bad: all parameters stacked at once">反面案例：所有参数一次性堆叠</span></p>
+                                    <div class="dp-stage dp-stage--bad p-4">
+                                        <div class="dp-frame w-full h-full p-2 grid grid-cols-4 grid-rows-3 gap-1.5">
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-4.svg" alt="hardware_tft-4"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-5.svg" alt="hardware_tft-5"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-6.svg" alt="hardware_tft-6"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-7.svg" alt="hardware_tft-7"></span></div>
+
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-8.svg" alt="hardware_tft-8"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-9.svg" alt="hardware_tft-9"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-10.svg" alt="hardware_tft-10"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-11.svg" alt="hardware_tft-11"></span></div>
+
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-12.svg" alt="hardware_tft-12"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-13.svg" alt="hardware_tft-13"></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 尺寸与触控 ================= -->
+                <section id="module-size-touch" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="尺寸与触控" data-i18n-en="Sizing & Touch">尺寸与触控</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="下列尺寸均指量产屏幕上的物理尺寸。视觉对象可以小于触控热区，但热区不得相互重叠。"
+                               data-i18n-en="All dimensions refer to physical size on the mass-production screen. Visual objects may be smaller than their touch targets, but targets must not overlap.">
+                                下列尺寸均指量产屏幕上的物理尺寸。视觉对象可以小于触控热区，但热区不得相互重叠。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                        <div class="gallery-panel p-6 space-y-2">
+                            <p class="text-3xl font-bold text-[#E9BD85]">≥ 12 mm</p>
+                            <p class="text-sm text-gray-300" data-i18n-zh="主要触控目标边长" data-i18n-en="Edge length of primary touch targets">主要触控目标边长</p>
+                        </div>
+                        <div class="gallery-panel p-6 space-y-2">
+                            <p class="text-3xl font-bold text-[#E9BD85]">≥ 8 mm</p>
+                            <p class="text-sm text-gray-300" data-i18n-zh="紧凑控件最小热区" data-i18n-en="Minimum target for compact controls">紧凑控件最小热区</p>
+                        </div>
+                        <div class="gallery-panel p-6 space-y-2">
+                            <p class="text-3xl font-bold text-[#E9BD85]">≥ 2 mm</p>
+                            <p class="text-sm text-gray-300" data-i18n-zh="相邻热区净间距" data-i18n-en="Clear spacing between adjacent targets">相邻热区净间距</p>
+                        </div>
+                        <div class="gallery-panel p-6 space-y-2">
+                            <p class="text-3xl font-bold text-[#E9BD85]">≥ 4.5 mm</p>
+                            <p class="text-sm text-gray-300" data-i18n-zh="主要操作文字字高" data-i18n-en="Cap height of primary action text">主要操作文字字高</p>
+                        </div>
+                    </div>
+
+                    <div class="border border-amber-500/30 bg-amber-500/10 p-5">
+                        <p class="text-sm text-amber-200/90 leading-relaxed"
+                           data-i18n-zh="注意：8 mm 仅适用于空间受限的低风险次要操作；高频、关键及运行控制应优先采用 12 mm 或更大热区，并在整机上验证。"
+                           data-i18n-en="Note: 8 mm applies only to low-risk secondary actions in space-constrained areas. Frequent, critical, and runtime controls should use 12 mm or larger targets and be verified on the final product.">
+                            注意：8 mm 仅适用于空间受限的低风险次要操作；高频、关键及运行控制应优先采用 12 mm 或更大热区，并在整机上验证。
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 07 布局与适配 ================= -->
+                <section id="module-layout" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">07</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="布局与适配" data-i18n-en="Layout & Adaptation">布局与适配</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="以可用显示区域和观看条件响应，不按屏幕英寸直接缩放整套界面。"
+                               data-i18n-en="Respond to the usable display area and viewing conditions; never scale the whole interface directly by screen inches.">
+                                以可用显示区域和观看条件响应，不按屏幕英寸直接缩放整套界面。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full min-w-[820px] text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4 w-1/5" data-i18n-zh="标准" data-i18n-en="Standard">标准</th>
+                                    <th class="p-4 w-[45%]" data-i18n-zh="要求" data-i18n-en="Requirement">要求</th>
+                                    <th class="p-4" data-i18n-zh="验收重点" data-i18n-en="Acceptance Focus">验收重点</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="安全区域" data-i18n-en="Safe Area">安全区域</td>
+                                    <td class="p-4" data-i18n-zh="核心内容、返回和启动操作避开圆角、黑边、开孔及装配遮挡区。" data-i18n-en="Keep core content, back, and start actions clear of rounded corners, bezels, cutouts, and assembly occlusion.">核心内容、返回和启动操作避开圆角、黑边、开孔及装配遮挡区。</td>
+                                    <td class="p-4" data-i18n-zh="以结构图和量产样机复核四边可见范围。" data-i18n-en="Verify visible bounds on all four sides using structural drawings and production samples.">以结构图和量产样机复核四边可见范围。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="视觉层级" data-i18n-en="Visual Hierarchy">视觉层级</td>
+                                    <td class="p-4" data-i18n-zh="按“当前状态—主要任务—次要信息”排序，关键内容位于首个视觉落点。" data-i18n-en="Order by current status, primary task, then secondary information; key content sits at the first visual fixation point.">按“当前状态—主要任务—次要信息”排序，关键内容位于首个视觉落点。</td>
+                                    <td class="p-4" data-i18n-zh="3 秒内识别设备状态与主要操作。" data-i18n-en="Identify device status and primary actions within 3 seconds.">3 秒内识别设备状态与主要操作。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="栅格对齐" data-i18n-en="Grid Alignment">栅格对齐</td>
+                                    <td class="p-4" data-i18n-zh="标题、数据、控件和卡片共享稳定的对齐线与间距节奏。" data-i18n-en="Titles, data, controls, and cards share stable alignment lines and spacing rhythm.">标题、数据、控件和卡片共享稳定的对齐线与间距节奏。</td>
+                                    <td class="p-4" data-i18n-zh="不同页面切换时主控位置不跳动。" data-i18n-en="Primary controls do not shift between pages.">不同页面切换时主控位置不跳动。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="尺寸适配" data-i18n-en="Size Adaptation">尺寸适配</td>
+                                    <td class="p-4" data-i18n-zh="优先重排、隐藏低优先级内容或分页；不得等比缩小到可读与可触下限以下。" data-i18n-en="Prefer reflow, hiding low-priority content, or pagination; never scale below readable and touchable minimums.">优先重排、隐藏低优先级内容或分页；不得等比缩小到可读与可触下限以下。</td>
+                                    <td class="p-4" data-i18n-zh="覆盖目标产品的最小与最大有效画布。" data-i18n-en="Cover the smallest and largest effective canvases of the target products.">覆盖目标产品的最小与最大有效画布。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="语言适配" data-i18n-en="Language Adaptation">语言适配</td>
+                                    <td class="p-4" data-i18n-zh="为长文案、单位和数字预留弹性空间，支持中英文及文本扩展。" data-i18n-en="Reserve flexible space for long copy, units, and numerals; support Chinese, English, and text expansion.">为长文案、单位和数字预留弹性空间，支持中英文及文本扩展。</td>
+                                    <td class="p-4" data-i18n-zh="文字不截断、不覆盖控件、不改变任务顺序。" data-i18n-en="Text is not truncated, does not cover controls, and does not change task order.">文字不截断、不覆盖控件、不改变任务顺序。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 08 交互与反馈 ================= -->
+                <section id="module-interaction" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">08</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="交互与反馈" data-i18n-en="Interaction & Feedback">交互与反馈</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-9">
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="操作立即反馈" data-i18n-en="Immediate Feedback">操作立即反馈</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="触发后立即呈现按下、选中或加载状态。执行超过 1 秒的任务需显示进度或持续状态，避免用户重复操作。"
+                                   data-i18n-en="Show pressed, selected, or loading states immediately after triggering. Tasks longer than 1 second need progress or ongoing status to prevent repeated input.">
+                                    触发后立即呈现按下、选中或加载状态。执行超过 1 秒的任务需显示进度或持续状态，避免用户重复操作。
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="状态持续可见" data-i18n-en="Persistent Status">状态持续可见</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="运行模式、剩余时间、温度、连接和异常等关键状态需保持可见；不可只依赖瞬时提示。"
+                                   data-i18n-en="Key states such as run mode, remaining time, temperature, connectivity, and faults must stay visible; do not rely on transient toasts alone.">
+                                    运行模式、剩余时间、温度、连接和异常等关键状态需保持可见；不可只依赖瞬时提示。
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="关键操作可恢复" data-i18n-en="Recoverable Actions">关键操作可恢复</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="停止、取消、删除和恢复出厂设置需区分风险等级。不可逆操作必须确认，可逆操作优先提供撤销。"
+                                   data-i18n-en="Stop, cancel, delete, and factory reset must be graded by risk. Irreversible actions require confirmation; reversible ones should offer undo first.">
+                                    停止、取消、删除和恢复出厂设置需区分风险等级。不可逆操作必须确认，可逆操作优先提供撤销。
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="中断后保持上下文" data-i18n-en="Preserve Context After Interruption">中断后保持上下文</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="息屏、锁屏、故障提示或用户暂时离开后，返回时应保留合理的任务进度，并明确设备是否仍在运行。"
+                                   data-i18n-en="After screen-off, lock, fault prompts, or temporary absence, returning should retain reasonable task progress and clearly indicate whether the appliance is still running.">
+                                    息屏、锁屏、故障提示或用户暂时离开后，返回时应保留合理的任务进度，并明确设备是否仍在运行。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 09 可读性与无障碍 ================= -->
+                <section id="module-accessibility" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">09</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="可读性与无障碍" data-i18n-en="Readability & Accessibility">可读性与无障碍</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="不得仅用颜色、动画或声音表达状态；信息需在常见家居环境与可视角度下被理解。"
+                               data-i18n-en="Never convey state through color, animation, or sound alone; information must be understandable in typical home environments and viewing angles.">
+                                不得仅用颜色、动画或声音表达状态；信息需在常见家居环境与可视角度下被理解。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                            <div class="space-y-3">
+                                <span class="inline-block px-3 py-1 border border-[#E9BD85]/30 text-xs text-[#E9BD85] tracking-wider" data-i18n-zh="文字" data-i18n-en="Text">文字</span>
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="保持清晰层级" data-i18n-en="Keep clear hierarchy">保持清晰层级</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="正文与背景对比度至少 4.5:1，大号文字至少 3:1；字号、字重和行距需真机复核。"
+                                   data-i18n-en="Body text needs at least 4.5:1 contrast with the background and large text at least 3:1; verify size, weight, and line height on the real device.">
+                                    正文与背景对比度至少 4.5:1，大号文字至少 3:1；字号、字重和行距需真机复核。
+                                </p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <span class="inline-block px-3 py-1 border border-[#E9BD85]/30 text-xs text-[#E9BD85] tracking-wider" data-i18n-zh="状态" data-i18n-en="State">状态</span>
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="使用多重线索" data-i18n-en="Use multiple cues">使用多重线索</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="选中、警告和禁用状态同时使用文字、图标、形状或明暗变化，不把颜色作为唯一线索。"
+                                   data-i18n-en="Selected, warning, and disabled states should combine text, icons, shape, or light-dark changes; never use color as the only cue.">
+                                    选中、警告和禁用状态同时使用文字、图标、形状或明暗变化，不把颜色作为唯一线索。
+                                </p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <span class="inline-block px-3 py-1 border border-[#E9BD85]/30 text-xs text-[#E9BD85] tracking-wider" data-i18n-zh="动态" data-i18n-en="Motion">动态</span>
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="服务于理解" data-i18n-en="Serve understanding">服务于理解</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="动效用于说明状态变化与空间关系，避免无意义循环和过度位移；提供静态结果且不阻塞操作。"
+                                   data-i18n-en="Motion should explain state changes and spatial relationships; avoid meaningless loops and excessive displacement, always provide a static result, and never block operation.">
+                                    动效用于说明状态变化与空间关系，避免无意义循环和过度位移；提供静态结果且不阻塞操作。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 10 使用与验收 ================= -->
+                <section id="module-best-practices" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">10</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 设计与验收清单" data-i18n-en="✓ Design & Acceptance Checklist">✓ 设计与验收清单</h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+                            <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="首屏可识别当前状态、主要任务与下一步" data-i18n-en="The first screen identifies current status, primary task, and next step">首屏可识别当前状态、主要任务与下一步</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="所有页面拥有稳定、明确的返回路径" data-i18n-en="Every page has a stable, explicit return path">所有页面拥有稳定、明确的返回路径</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="加载、运行、完成、禁用与故障反馈完整" data-i18n-en="Loading, running, completion, disabled, and fault feedback are complete">加载、运行、完成、禁用与故障反馈完整</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="最小画布、长文本和异常数据均不破版" data-i18n-en="Smallest canvas, long text, and abnormal data do not break the layout">最小画布、长文本和异常数据均不破版</span></li>
+                            </ul>
+                            <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="关键触控目标达到 12 mm 并保留足够间距" data-i18n-en="Critical touch targets reach 12 mm with sufficient spacing">关键触控目标达到 12 mm 并保留足够间距</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="触控、按键、旋钮和语音状态保持一致" data-i18n-en="Touch, button, knob, and voice states stay consistent">触控、按键、旋钮和语音状态保持一致</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="危险操作有防误触、确认或撤销机制" data-i18n-en="Dangerous actions have mis-touch prevention, confirmation, or undo">危险操作有防误触、确认或撤销机制</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="在量产屏幕、真实视距、角度与环境光下验证" data-i18n-en="Verified on production screens under real viewing distance, angle, and ambient light">在量产屏幕、真实视距、角度与环境光下验证</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
 
             </div>
 
-            <!-- 页脚 -->
             <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
                 <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
             </footer>
         </main>
     </div>
 
-    <!-- 引入统一导航脚本 -->
+    <!-- 导航脚本负责：侧边栏注入、返回主页、语言切换、主题覆盖 -->
     <script src="haier-nav.js"></script>
 </body>
 </html>

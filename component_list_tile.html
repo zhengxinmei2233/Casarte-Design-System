@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 列表" data-i18n-en="Casarte Design | List Tile">Casarte Design | 列表</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
             --border-gray: rgba(255, 255, 255, 0.1);
             --text-gold: #E9BD85;
+            --gold-deep: #D49E5A;
         }
 
         body {
@@ -37,6 +38,92 @@
             border-radius: 0;
         }
 
+        .placeholder-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .placeholder-box:hover {
+            border-color: #E9BD85;
+            background: rgba(233, 189, 133, 0.05);
+        }
+
+        /* 卡萨帝列表控件样式（0px 锐角、发丝线、香槟金强调，去除两侧多余内边距空白） */
+        .casarte-list-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 60px;
+            padding: 12px 0;
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .casarte-list-row:last-child {
+            border-bottom: none;
+        }
+        .casarte-list-row:hover {
+            background: rgba(233, 189, 133, 0.04);
+        }
+        .casarte-list-row.is-disabled {
+            background: rgba(255, 255, 255, 0.01);
+            cursor: not-allowed;
+        }
+
+        .casarte-list-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gold);
+        }
+
+        .casarte-chevron {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .casarte-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: linear-gradient(90deg, #E9BD85 0%, #C88A45 100%);
+            border: 1px solid rgba(233, 189, 133, 0.55);
+            border-radius: 0;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            padding: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .casarte-switch.is-off {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+        .casarte-switch-thumb {
+            width: 18px;
+            height: 18px;
+            background: #FFFFFF;
+            border-radius: 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease;
+        }
+
+        .casarte-hotspot-box {
+            border: 1px dashed rgba(233, 189, 133, 0.65);
+            background: rgba(233, 189, 133, 0.04);
+        }
+        .casarte-hotspot-switch {
+            border: 1px dashed rgba(233, 189, 133, 0.85);
+            padding: 4px 6px;
+        }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -50,37 +137,557 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="列表 LIST TILE" data-i18n-en="LIST TILE">列表</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <!-- 侧边栏导航 -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与说明 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="列表" data-i18n-en="LIST">列表</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="以连续、对齐的条目呈现同类信息，帮助用户快速找到设置、识别设备状态并选择程序。家电界面优先保证一眼可读、准确触达和操作结果可信。" data-i18n-en="Presents similar information in continuous, aligned items to help users quickly find settings, recognize device status, and select programs. Appliance interfaces prioritize instant readability, accurate touch targets, and trustworthy action feedback.">
+                        以连续、对齐的条目呈现同类信息，帮助用户快速找到设置、识别设备状态并选择程序。家电界面优先保证一眼可读、准确触达和操作结果可信。
                     </p>
+                </section>
+
+                <!-- 列表组件内容容器 -->
+                <div id="component_list_tile">
+                    <div class="space-y-20">
+
+                        <!-- ================= 01 概览与何时使用 ================= -->
+                        <section id="module-overview" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览与何时使用" data-i18n-en="Overview & When to Use">概览与何时使用</h2>
+                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="以连续、对齐的条目呈现同类信息，帮助用户快速找到设置、识别设备状态并选择程序。家电界面优先保证一眼可读、准确触达和操作结果可信。" data-i18n-en="Present similar information in continuous, aligned rows for fast scanning, setting lookup, and program selection on appliance screens.">以连续、对齐的条目呈现同类信息，帮助用户快速找到设置、识别设备状态并选择程序。家电界面优先保证一眼可读、准确触达和操作结果可信。</p>
+                                </div>
+                            </div>
+
+                            <!-- 01 全景概览图（与键盘页面 01 模块相同比例大小） -->
+                            <div class="w-full aspect-[1364/511] bg-black/30 flex items-center justify-center p-8 overflow-hidden">
+                                <img src="assets/component_list_tile/component_list_tile-1.png" alt="component_list_tile-1" class="w-full h-full object-contain">
+                            </div>
+
+                            <div class="gallery-panel p-8 space-y-6">
+                                <div class="space-y-2">
+                                    <h3 class="text-lg font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h3>
+                                    <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="需要连续浏览同类信息、查看当前设置或选择程序时使用列表。一个条目表达一个对象，同组保持一致结构；根据任务选择合适的呈现方式。" data-i18n-en="Use lists when continuously browsing similar items, checking current settings, or selecting programs. Each row represents one object with consistent group structure; choose the presentation based on the task.">需要连续浏览同类信息、查看当前设置或选择程序时使用列表。一个条目表达一个对象，同组保持一致结构；根据任务选择合适的呈现方式。</p>
+                                </div>
+
+                                <div class="overflow-x-auto border-t border-gray-800">
+                                    <table class="w-full text-left border-collapse text-sm text-gray-300">
+                                        <tbody class="divide-y divide-gray-800/70">
+                                            <tr>
+                                                <td class="py-4 pr-6 font-medium text-white w-1/4" data-i18n-zh="设置 / 程序" data-i18n-en="Settings / Programs">设置 / 程序</td>
+                                                <td class="py-4 pr-6 text-[#E9BD85] font-medium w-1/4" data-i18n-zh="单列列表" data-i18n-en="Single-Column List">单列列表</td>
+                                                <td class="py-4 text-gray-300" data-i18n-zh="名称与当前值直接可见，便于逐项查找" data-i18n-en="Name and current value are directly visible for item-by-item lookup">名称与当前值直接可见，便于逐项查找</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-4 pr-6 font-medium text-white" data-i18n-zh="食谱 / 详细记录" data-i18n-en="Recipes / Detailed Logs">食谱 / 详细记录</td>
+                                                <td class="py-4 pr-6 text-[#E9BD85] font-medium" data-i18n-zh="模块列表" data-i18n-en="Module List">模块列表</td>
+                                                <td class="py-4 text-gray-300" data-i18n-zh="用图文与辅助信息说明关键差异" data-i18n-en="Use visuals and supporting info to clarify key differences">用图文与辅助信息说明关键差异</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-4 pr-6 font-medium text-white" data-i18n-zh="多项参数比较" data-i18n-en="Multi-Parameter Comparison">多项参数比较</td>
+                                                <td class="py-4 pr-6 text-[#E9BD85] font-medium" data-i18n-zh="表格" data-i18n-en="Table">表格</td>
+                                                <td class="py-4 text-gray-300" data-i18n-zh="按列对齐参数，便于横向比较" data-i18n-en="Align parameters by column for horizontal comparison">按列对齐参数，便于横向比较</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="py-4 pr-6 font-medium text-white" data-i18n-zh="独立内容 / 层级入口" data-i18n-en="Standalone Content / Hierarchy Entry">独立内容 / 层级入口</td>
+                                                <td class="py-4 pr-6 text-[#E9BD85] font-medium" data-i18n-zh="卡片 / 菜单" data-i18n-en="Card / Menu">卡片 / 菜单</td>
+                                                <td class="py-4 text-gray-300" data-i18n-zh="卡片承载独立对象，菜单组织层级导航" data-i18n-en="Cards hold standalone objects; menus organize hierarchical navigation">卡片承载独立对象，菜单组织层级导航</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
+
+                        <hr class="border-t border-gray-800">
+
+                        <!-- ================= 02 组成与布局 ================= -->
+                        <section id="module-structure-layout" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组成与布局" data-i18n-en="Composition & Layout">组成与布局</h2>
+                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="主信息、辅助信息与操作各有固定位置，同组条目共用对齐线。" data-i18n-en="Primary info, secondary info, and actions have fixed positions, sharing alignment lines within a group.">主信息、辅助信息与操作各有固定位置，同组条目共用对齐线。</p>
+                                </div>
+                            </div>
+
+                            <div class="gallery-panel p-8 md:p-10">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                                    <!-- 左侧：列表结构（去除左右多余深灰空白） -->
+                                    <div class="lg:col-span-7 gallery-panel p-6 md:p-8 space-y-6">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="列表结构" data-i18n-en="List Structure">列表结构</h3>
+
+                                        <div class="border-y border-white/10">
+                                            <!-- 第1行：图标 + 主信息 + 辅助信息 + 当前值 > -->
+                                            <div class="casarte-list-row">
+                                                <div class="flex items-center gap-4 min-w-0">
+                                                    <span class="casarte-list-icon" aria-hidden="true">
+                                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                            <rect x="4" y="4" width="16" height="16" />
+                                                            <line x1="8" y1="9" x2="16" y2="9" />
+                                                            <line x1="8" y1="13" x2="14" y2="13" />
+                                                        </svg>
+                                                    </span>
+                                                    <div class="min-w-0">
+                                                        <div class="text-sm font-medium text-white truncate" data-i18n-zh="主信息" data-i18n-en="Primary Info">主信息</div>
+                                                        <div class="text-xs text-gray-400 mt-0.5 truncate" data-i18n-zh="辅助信息用于补充说明" data-i18n-en="Secondary info for supplementary explanation">辅助信息用于补充说明</div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center gap-2 text-sm text-gray-400 shrink-0">
+                                                    <span data-i18n-zh="当前值" data-i18n-en="Current Value">当前值</span>
+                                                    <svg class="casarte-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true">
+                                                        <path d="M6 3L11 8L6 13" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+
+                                            <!-- 第2行：图标 + 主信息 + 当前值 > -->
+                                            <div class="casarte-list-row">
+                                                <div class="flex items-center gap-4 min-w-0">
+                                                    <span class="casarte-list-icon" aria-hidden="true">
+                                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                            <rect x="4" y="4" width="16" height="16" />
+                                                            <line x1="8" y1="9" x2="16" y2="9" />
+                                                            <line x1="8" y1="13" x2="14" y2="13" />
+                                                        </svg>
+                                                    </span>
+                                                    <div class="text-sm font-medium text-white truncate" data-i18n-zh="主信息" data-i18n-en="Primary Info">主信息</div>
+                                                </div>
+                                                <div class="flex items-center gap-2 text-sm text-gray-400 shrink-0">
+                                                    <span data-i18n-zh="当前值" data-i18n-en="Current Value">当前值</span>
+                                                    <svg class="casarte-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true">
+                                                        <path d="M6 3L11 8L6 13" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+
+                                            <!-- 第3行：图标 + 主信息 + 当前值 > -->
+                                            <div class="casarte-list-row">
+                                                <div class="flex items-center gap-4 min-w-0">
+                                                    <span class="casarte-list-icon" aria-hidden="true">
+                                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                            <rect x="4" y="4" width="16" height="16" />
+                                                            <line x1="8" y1="9" x2="16" y2="9" />
+                                                            <line x1="8" y1="13" x2="14" y2="13" />
+                                                        </svg>
+                                                    </span>
+                                                    <div class="text-sm font-medium text-white truncate" data-i18n-zh="主信息" data-i18n-en="Primary Info">主信息</div>
+                                                </div>
+                                                <div class="flex items-center gap-2 text-sm text-gray-400 shrink-0">
+                                                    <span data-i18n-zh="当前值" data-i18n-en="Current Value">当前值</span>
+                                                    <svg class="casarte-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true">
+                                                        <path d="M6 3L11 8L6 13" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex flex-wrap items-center gap-6 text-xs text-gray-400 pt-1">
+                                            <span data-i18n-zh="前置图标 · 可选" data-i18n-en="Leading Icon · Optional">前置图标 · 可选</span>
+                                            <span data-i18n-zh="内容区域 · 必选" data-i18n-en="Content Area · Required">内容区域 · 必选</span>
+                                            <span data-i18n-zh="尾部区域 · 可选" data-i18n-en="Trailing Area · Optional">尾部区域 · 可选</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 右侧：01 / 02 / 03 说明 -->
+                                    <div class="lg:col-span-5 space-y-6">
+                                        <div class="flex items-start gap-4">
+                                            <span class="w-7 h-7 bg-[#E9BD85]/15 border border-[#E9BD85]/40 text-[#E9BD85] text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">01</span>
+                                            <div>
+                                                <h4 class="text-sm font-bold text-white" data-i18n-zh="信息区域" data-i18n-en="Information Area">信息区域</h4>
+                                                <p class="text-sm text-gray-300 mt-1 leading-relaxed" data-i18n-zh="标题说明对象，辅助信息补充关键差异。图标仅在有助于识别时使用，同组保持一致尺寸。" data-i18n-en="Title identifies the object; secondary info clarifies key differences. Use icons only when helpful for recognition, with consistent size within a group.">标题说明对象，辅助信息补充关键差异。图标仅在有助于识别时使用，同组保持一致尺寸。</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-start gap-4">
+                                            <span class="w-7 h-7 bg-[#E9BD85]/15 border border-[#E9BD85]/40 text-[#E9BD85] text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">02</span>
+                                            <div>
+                                                <h4 class="text-sm font-bold text-white" data-i18n-zh="尾部操作" data-i18n-en="Trailing Action">尾部操作</h4>
+                                                <p class="text-sm text-gray-300 mt-1 leading-relaxed" data-i18n-zh="最多保留一个主要操作区域。详情用箭头、即时切换用开关；纯信息行不显示箭头。" data-i18n-en="Keep at most one primary action area. Use a chevron for details and a switch for instant toggling; info-only rows show no chevron.">最多保留一个主要操作区域。详情用箭头、即时切换用开关；纯信息行不显示箭头。</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-start gap-4">
+                                            <span class="w-7 h-7 bg-[#E9BD85]/15 border border-[#E9BD85]/40 text-[#E9BD85] text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">03</span>
+                                            <div>
+                                                <h4 class="text-sm font-bold text-white" data-i18n-zh="对齐与分组" data-i18n-en="Alignment & Grouping">对齐与分组</h4>
+                                                <p class="text-sm text-gray-300 mt-1 leading-relaxed" data-i18n-zh="标题与说明左对齐，当前值靠右对齐。分割线从文字起始线延伸，组间留白大于行内间距。" data-i18n-en="Left-align titles and descriptions, and right-align current values. Dividers extend from the text start line, with spacing between groups greater than intra-row spacing.">标题与说明左对齐，当前值靠右对齐。分割线从文字起始线延伸，组间留白大于行内间距。</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <hr class="border-t border-gray-800">
+
+                        <!-- ================= 03 类型与内容层级 ================= -->
+                        <section id="module-types-hierarchy" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="类型与内容层级" data-i18n-en="Types & Content Hierarchy">类型与内容层级</h2>
+                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="按信息复杂度选择单行或双行，优先保证主信息清晰、辅助信息易读。" data-i18n-en="Choose single-line or double-line based on information complexity, prioritizing clear primary text and readable secondary text.">按信息复杂度选择单行或双行，优先保证主信息清晰、辅助信息易读。</p>
+                                </div>
+                            </div>
+
+                            <div class="gallery-panel p-8 md:p-10 space-y-10">
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                    <!-- 单行 · 快速扫描（去除左右多余深灰空白） -->
+                                    <div class="gallery-panel p-6 md:p-8 space-y-6">
+                                        <div class="space-y-1.5">
+                                            <h3 class="text-base font-bold text-white" data-i18n-zh="单行 · 快速扫描" data-i18n-en="Single-Line · Quick Scan">单行 · 快速扫描</h3>
+                                            <p class="text-sm text-gray-300" data-i18n-zh="用于名称与简短当前值，保持紧凑的浏览节奏。" data-i18n-en="Used for names and brief current values to keep a compact scanning pace.">用于名称与简短当前值，保持紧凑的浏览节奏。</p>
+                                        </div>
+
+                                        <div class="border-y border-white/10">
+                                            <div class="casarte-list-row">
+                                                <div class="flex items-center gap-4 min-w-0">
+                                                    <span class="casarte-list-icon" aria-hidden="true">
+                                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                            <rect x="4" y="4" width="16" height="16" />
+                                                            <line x1="8" y1="9" x2="16" y2="9" />
+                                                            <line x1="8" y1="13" x2="14" y2="13" />
+                                                        </svg>
+                                                    </span>
+                                                    <span class="text-sm font-medium text-white truncate" data-i18n-zh="列表项名称" data-i18n-en="List Item Name">列表项名称</span>
+                                                </div>
+                                                <div class="flex items-center gap-2 text-sm text-gray-400 shrink-0">
+                                                    <span data-i18n-zh="当前值" data-i18n-en="Current Value">当前值</span>
+                                                    <svg class="casarte-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true">
+                                                        <path d="M6 3L11 8L6 13" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                            <div class="casarte-list-row">
+                                                <div class="flex items-center gap-4 min-w-0">
+                                                    <span class="casarte-list-icon" aria-hidden="true">
+                                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                            <rect x="4" y="4" width="16" height="16" />
+                                                            <line x1="8" y1="9" x2="16" y2="9" />
+                                                            <line x1="8" y1="13" x2="14" y2="13" />
+                                                        </svg>
+                                                    </span>
+                                                    <span class="text-sm font-medium text-white truncate" data-i18n-zh="列表项名称" data-i18n-en="List Item Name">列表项名称</span>
+                                                </div>
+                                                <div class="flex items-center gap-2 text-sm text-gray-400 shrink-0">
+                                                    <span data-i18n-zh="当前值" data-i18n-en="Current Value">当前值</span>
+                                                    <svg class="casarte-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true">
+                                                        <path d="M6 3L11 8L6 13" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 双行 · 补充关键差异（去除左右多余深灰空白） -->
+                                    <div class="gallery-panel p-6 md:p-8 space-y-6">
+                                        <div class="space-y-1.5">
+                                            <h3 class="text-base font-bold text-white" data-i18n-zh="双行 · 补充关键差异" data-i18n-en="Double-Line · Key Differences">双行 · 补充关键差异</h3>
+                                            <p class="text-sm text-gray-300" data-i18n-zh="在主信息下补充说明，帮助理解条目间的差异。" data-i18n-en="Add supporting descriptions beneath primary text to clarify differences between items.">在主信息下补充说明，帮助理解条目间的差异。</p>
+                                        </div>
+
+                                        <div class="border-y border-white/10">
+                                            <div class="casarte-list-row">
+                                                <div class="flex items-center gap-4 min-w-0">
+                                                    <span class="casarte-list-icon" aria-hidden="true">
+                                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                            <rect x="4" y="4" width="16" height="16" />
+                                                            <line x1="8" y1="9" x2="16" y2="9" />
+                                                            <line x1="8" y1="13" x2="14" y2="13" />
+                                                        </svg>
+                                                    </span>
+                                                    <div class="min-w-0">
+                                                        <div class="text-sm font-medium text-white truncate" data-i18n-zh="列表项名称" data-i18n-en="List Item Name">列表项名称</div>
+                                                        <div class="text-xs text-gray-400 mt-0.5 truncate" data-i18n-zh="辅助说明，补充关键差异" data-i18n-en="Secondary info, clarifying key differences">辅助说明，补充关键差异</div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center gap-2 text-sm text-gray-400 shrink-0">
+                                                    <span data-i18n-zh="当前值" data-i18n-en="Current Value">当前值</span>
+                                                    <svg class="casarte-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true">
+                                                        <path d="M6 3L11 8L6 13" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                            <div class="casarte-list-row">
+                                                <div class="flex items-center gap-4 min-w-0">
+                                                    <span class="casarte-list-icon" aria-hidden="true">
+                                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                            <rect x="4" y="4" width="16" height="16" />
+                                                            <line x1="8" y1="9" x2="16" y2="9" />
+                                                            <line x1="8" y1="13" x2="14" y2="13" />
+                                                        </svg>
+                                                    </span>
+                                                    <div class="min-w-0">
+                                                        <div class="text-sm font-medium text-white truncate" data-i18n-zh="列表项名称" data-i18n-en="List Item Name">列表项名称</div>
+                                                        <div class="text-xs text-gray-400 mt-0.5 truncate" data-i18n-zh="辅助说明，补充相关信息" data-i18n-en="Secondary info, adding related details">辅助说明，补充相关信息</div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center gap-2 text-sm text-gray-400 shrink-0">
+                                                    <span data-i18n-zh="当前值" data-i18n-en="Current Value">当前值</span>
+                                                    <svg class="casarte-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true">
+                                                        <path d="M6 3L11 8L6 13" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 底部三栏准则 -->
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-gray-800">
+                                    <div class="space-y-1.5">
+                                        <h4 class="text-sm font-bold text-white" data-i18n-zh="控制行数" data-i18n-en="Control Line Count">控制行数</h4>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="标题优先单行，辅助信息最多两行；更多内容移入详情。" data-i18n-en="Keep titles single-line when possible, secondary info up to two lines; move extra details to sub-pages.">标题优先单行，辅助信息最多两行；更多内容移入详情。</p>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <h4 class="text-sm font-bold text-white" data-i18n-zh="保留重点" data-i18n-en="Preserve Key Info">保留重点</h4>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="先精简文案，再换行；关键差异、数值与单位不截断。" data-i18n-en="Trim copy before wrapping; never truncate key differences, values, or units.">先精简文案，再换行；关键差异、数值与单位不截断。</p>
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <h4 class="text-sm font-bold text-white" data-i18n-zh="稳定排序" data-i18n-en="Stable Ordering">稳定排序</h4>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="按任务分组，常用项在前；状态变化不改变条目位置。" data-i18n-en="Group by task with frequent items first; status updates should not shift item positions.">按任务分组，常用项在前；状态变化不改变条目位置。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <hr class="border-t border-gray-800">
+
+                        <!-- ================= 04 尺寸与显示适配 ================= -->
+                        <section id="module-sizing-adaptation" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="尺寸与显示适配" data-i18n-en="Sizing & Display Adaptation">尺寸与显示适配</h2>
+                                </div>
+                            </div>
+
+                            <div class="gallery-panel p-8 overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-sm text-gray-300">
+                                    <thead>
+                                        <tr class="border-b border-gray-800 text-white bg-white/5">
+                                            <th class="p-4 w-1/3" data-i18n-zh="设计项" data-i18n-en="Design Item">设计项</th>
+                                            <th class="p-4 w-1/3" data-i18n-zh="近距 TFT 标准" data-i18n-en="Close-Range TFT Standard">近距 TFT 标准</th>
+                                            <th class="p-4 w-1/3" data-i18n-zh="大字 / 较远观看" data-i18n-en="Large Text / Far Viewing">大字 / 较远观看</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-800/50">
+                                        <tr>
+                                            <td class="p-4 font-medium text-white" data-i18n-zh="单行最小高度" data-i18n-en="Min Single-Line Height">单行最小高度</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">60 dp</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">84 dp</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-white" data-i18n-zh="双行最小高度" data-i18n-en="Min Double-Line Height">双行最小高度</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">86 dp</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">104 dp</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-white" data-i18n-zh="主文字 / 辅助文字" data-i18n-en="Primary / Secondary Text">主文字 / 辅助文字</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">24 / 20 dp</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">32 / 28 dp</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-white" data-i18n-zh="左右内边距" data-i18n-en="Horizontal Padding">左右内边距</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">32 dp</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">32 dp</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-white" data-i18n-zh="图标 / 内容间距" data-i18n-en="Icon / Content Spacing">图标 / 内容间距</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">14 dp</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">18 dp</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-white" data-i18n-zh="独立操作最小热区" data-i18n-en="Min Standalone Touch Target">独立操作最小热区</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">60 × 60 dp</td>
+                                            <td class="p-4 text-[#E9BD85] font-medium">84 × 84 dp</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="gallery-panel p-8 space-y-3">
+                                <ul class="space-y-2.5 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                                    <li data-i18n-zh="小屏先移除非必要图标和说明，减少同屏条数；不得整体等比缩小桌面列表。当前值较长时移到第二行，不挤压主标题或操作热区。" data-i18n-en="On smaller screens, remove non-essential icons and descriptions first to reduce rows per screen rather than uniformly scaling down desktop lists; move long current values to a second line without crowding titles or touch targets.">小屏先移除非必要图标和说明，减少同屏条数；不得整体等比缩小桌面列表。当前值较长时移到第二行，不挤压主标题或操作热区。</li>
+                                    <li data-i18n-zh="正文采用高对比纯色承载，复杂背景上使用稳定底色。状态同时使用文字或图标，不仅靠颜色；低亮度下避免细线与过淡灰字。" data-i18n-en="Use high-contrast solid surfaces for body text and a stable backing on complex backgrounds. Pair status with text or icons rather than color alone; avoid hairlines and faint gray text at low brightness.">正文采用高对比纯色承载，复杂背景上使用稳定底色。状态同时使用文字或图标，不仅靠颜色；低亮度下避免细线与过淡灰字。</li>
+                                </ul>
+                            </div>
+                        </section>
+
+                        <hr class="border-t border-gray-800">
+
+                        <!-- ================= 05 触控与滚动 ================= -->
+                        <section id="module-touch-scroll" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="触控与滚动" data-i18n-en="Touch & Scroll">触控与滚动</h2>
+                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="明确点击范围，保持滚动路径清晰，让用户准确操作并轻松浏览。" data-i18n-en="Define clear tap targets and keep scrolling paths clean for accurate interaction and effortless browsing.">明确点击范围，保持滚动路径清晰，让用户准确操作并轻松浏览。</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <!-- 触控 · 热区清晰 -->
+                                <div class="gallery-panel p-8 space-y-6">
+                                    <div class="space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="触控 · 热区清晰" data-i18n-en="Touch · Clear Hit Areas">触控 · 热区清晰</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="整行导航可整行点击；独立操作划分热区，同一次点击只触发一个动作。根据操作条件与用户需求扩大热区，例如湿手操作、适老模式等；常用操作保持可见。" data-i18n-en="Full-row navigation supports full-row taps; separate hit areas for independent controls so a single tap triggers only one action. Expand hit areas for wet hands or elderly mode, and keep frequent actions visible.">整行导航可整行点击；独立操作划分热区，同一次点击只触发一个动作。根据操作条件与用户需求扩大热区，例如湿手操作、适老模式等；常用操作保持可见。</p>
+                                    </div>
+
+                                    <div class="bg-black/35 border border-white/10 p-5 space-y-3">
+                                        <div class="casarte-hotspot-box px-4 py-3 flex items-center justify-between">
+                                            <span class="text-sm font-medium text-white" data-i18n-zh="洗涤设置" data-i18n-en="Wash Settings">洗涤设置</span>
+                                            <svg class="casarte-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" aria-hidden="true">
+                                                <path d="M6 3L11 8L6 13" />
+                                            </svg>
+                                        </div>
+                                        <div class="text-xs text-gray-400" data-i18n-zh="整行进入详情" data-i18n-en="Tap entire row to open details">整行进入详情</div>
+
+                                        <div class="bg-white/[0.02] border border-white/10 px-4 py-3 flex items-center justify-between">
+                                            <span class="text-sm font-medium text-white" data-i18n-zh="提示音" data-i18n-en="Alert Tone">提示音</span>
+                                            <span class="casarte-hotspot-switch inline-flex items-center" aria-hidden="true">
+                                                <span class="casarte-switch">
+                                                    <span class="casarte-switch-thumb" style="transform: translateX(20px);"></span>
+                                                </span>
+                                            </span>
+                                        </div>
+                                        <div class="text-xs text-gray-400" data-i18n-zh="操作热区互不重叠，点击只触发一次" data-i18n-en="Hit areas do not overlap; each tap triggers once">操作热区互不重叠，点击只触发一次</div>
+                                    </div>
+                                </div>
+
+                                <!-- 滚动 · 单一方向 -->
+                                <div class="gallery-panel p-8 space-y-6">
+                                    <div class="space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="滚动 · 单一方向" data-i18n-en="Scroll · Single Direction">滚动 · 单一方向</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="只保留一个主纵向滚动区，用滚动条或下一条局部露出提示更多。追加内容保留位置；底部显示加载、重试或已全部显示。" data-i18n-en="Keep only one primary vertical scroll area, using a scrollbar or partial next-item peek to indicate more content. Preserve scroll position when appending items and show loading, retry, or end-of-list at the bottom.">只保留一个主纵向滚动区，用滚动条或下一条局部露出提示更多。追加内容保留位置；底部显示加载、重试或已全部显示。</p>
+                                    </div>
+
+                                    <div class="bg-black/35 border border-white/10 p-5 space-y-4">
+                                        <div class="relative border border-white/10 bg-black/30 px-4 pr-6">
+                                            <div class="casarte-list-row">
+                                                <span class="text-sm font-medium text-white" data-i18n-zh="列表项 01" data-i18n-en="List Item 01">列表项 01</span>
+                                            </div>
+                                            <div class="casarte-list-row">
+                                                <span class="text-sm font-medium text-white" data-i18n-zh="列表项 02" data-i18n-en="List Item 02">列表项 02</span>
+                                            </div>
+                                            <div class="casarte-list-row opacity-75">
+                                                <span class="text-sm font-medium text-gray-300" data-i18n-zh="列表项 03" data-i18n-en="List Item 03">列表项 03</span>
+                                            </div>
+                                            <!-- 纵向滚动指示条 -->
+                                            <div class="absolute right-2 top-3 bottom-3 w-1 bg-white/10">
+                                                <div class="w-full h-1/2 bg-[#E9BD85]"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="border border-white/15 bg-white/[0.03] py-2.5 px-4 text-center text-xs text-gray-300" data-i18n-zh="固定操作栏 · 不遮挡末项" data-i18n-en="Fixed Action Bar · Does Not Obscure Last Item">
+                                            固定操作栏 · 不遮挡末项
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <hr class="border-t border-gray-800">
+
+                        <!-- ================= 06 状态与反馈 ================= -->
+                        <section id="module-status-feedback" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="状态与反馈" data-i18n-en="Status & Feedback">状态与反馈</h2>
+                                </div>
+                            </div>
+
+                            <div class="gallery-panel p-8 md:p-10 space-y-8">
+                                <ul class="space-y-3 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                                    <li data-i18n-zh="默认：信息清晰，不添加交互暗示到纯信息行。按下：立即反馈，松开后恢复；桌面悬停仅为补充。" data-i18n-en="Default: keep info clear without adding interactive cues to info-only rows. Pressed: immediate feedback, restoring on release; desktop hover is supplementary only.">默认：信息清晰，不添加交互暗示到纯信息行。按下：立即反馈，松开后恢复；桌面悬停仅为补充。</li>
+                                    <li data-i18n-zh="禁用：保留名称、当前值和原因，例如“运行中不可修改”；只禁用受影响的操作，不将整行淡化到无法阅读。" data-i18n-en="Disabled: preserve name, current value, and reason (e.g., 'Cannot modify while running'); disable only affected controls rather than dimming the whole row beyond legibility.">禁用：保留名称、当前值和原因，例如“运行中不可修改”；只禁用受影响的操作，不将整行淡化到无法阅读。</li>
+                                </ul>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="gallery-panel p-6 space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="加载 / 刷新" data-i18n-en="Loading / Refreshing">加载 / 刷新</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="首次加载用等高骨架或加载提示；刷新保留原列表并标注更新中，禁止重复提交。" data-i18n-en="Use equal-height skeletons or loading indicators on initial load; keep existing items with an updating badge on refresh and prevent duplicate submissions.">首次加载用等高骨架或加载提示；刷新保留原列表并标注更新中，禁止重复提交。</p>
+                                    </div>
+
+                                    <div class="gallery-panel p-6 space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="空内容 / 无结果" data-i18n-en="Empty / No Results">空内容 / 无结果</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="“暂无运行记录”说明首次空白；“未找到相关程序”提供清除筛选。不得用无限加载替代空状态。" data-i18n-en="'No run history yet' explains first-time emptiness; 'No matching programs found' provides a clear-filter action. Never replace empty states with infinite loading.">“暂无运行记录”说明首次空白；“未找到相关程序”提供清除筛选。不得用无限加载替代空状态。</p>
+                                    </div>
+
+                                    <div class="gallery-panel p-6 space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="失败 / 部分失败" data-i18n-en="Failure / Partial Failure">失败 / 部分失败</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="在受影响区域显示原因与重试入口；追加失败保留已加载条目，只重试失败批次。" data-i18n-en="Show the cause and a retry entry in the affected area; if appending fails, keep loaded items and retry only the failed batch.">在受影响区域显示原因与重试入口；追加失败保留已加载条目，只重试失败批次。</p>
+                                    </div>
+
+                                    <div class="gallery-panel p-6 space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="离线 / 旧数据" data-i18n-en="Offline / Stale Data">离线 / 旧数据</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="标注“设备离线·上次同步 14:30”，时间必须来自真实同步记录。旧值可供参考，但不得显示为实时状态；保留本地可用操作。" data-i18n-en="Label 'Device offline · Last synced 14:30' using real sync timestamps. Stale values are for reference only and must not appear real-time; keep local actions available.">标注“设备离线·上次同步 14:30”，时间必须来自真实同步记录。旧值可供参考，但不得显示为实时状态；保留本地可用操作。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <hr class="border-t border-gray-800">
+
+                        <!-- ================= 07 使用与验收 ================= -->
+                        <section id="module-best-practices" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">07</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。" data-i18n-en="Key do's and don'ts for designers and developers during creation and QA.">指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。</p>
+                                </div>
+                            </div>
+
+                            <div class="gallery-panel p-8 md:p-12 space-y-8">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                                    <div class="space-y-4">
+                                        <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                        <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="同组对齐、层级清晰，保持条目顺序稳定" data-i18n-en="Keep group alignment, clear hierarchy, and stable item order">同组对齐、层级清晰，保持条目顺序稳定</span></li>
+                                            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="长文案与多语言下保留关键参数和单位" data-i18n-en="Preserve key parameters and units across long copy and multiple languages">长文案与多语言下保留关键参数和单位</span></li>
+                                            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="操作后反馈设备确认的真实状态" data-i18n-en="Feedback the true confirmed device status after an action">操作后反馈设备确认的真实状态</span></li>
+                                        </ul>
+                                    </div>
+                                    <div class="space-y-4">
+                                        <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                        <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="为多放几项压缩字号、行高和热区" data-i18n-en="Compress font size, line height, or touch targets to fit more items">为多放几项压缩字号、行高和热区</span></li>
+                                            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="焦点移动即启动，或整行与控件重复触发" data-i18n-en="Start actions on focus move alone, or trigger duplicate actions across row and control">焦点移动即启动，或整行与控件重复触发</span></li>
+                                            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="仅靠颜色、悬停或省略号传达关键信息" data-i18n-en="Rely solely on color, hover, or ellipsis to convey key information">仅靠颜色、悬停或省略号传达关键信息</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
                 </div>
 
             </div>
@@ -92,7 +699,30 @@
         </main>
     </div>
 
-    <!-- 引入统一导航脚本 -->
+    <!-- 双语切换支持与统一导航脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('component_list_tile');
+            if (!container) return;
+
+            const applyLang = () => {
+                const lang = localStorage.getItem('haier-guideline-language') || 'zh';
+                document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach((el) => {
+                    el.textContent = el.dataset[lang === 'zh' ? 'i18nZh' : 'i18nEn'];
+                });
+            };
+
+            applyLang();
+
+            window.addEventListener('storage', applyLang);
+            const toggleBtn = document.getElementById('language-switcher');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    setTimeout(applyLang, 50);
+                });
+            }
+        });
+    </script>
     <script src="haier-nav.js"></script>
 </body>
 </html>

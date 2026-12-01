@@ -3,16 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 徽标" data-i18n-en="Casarte Design | Badge">Casarte Design | 徽标</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
+        @font-face {
+            font-family: 'HIDC-Numeral-Bold';
+            src: url('assets/fonts/HIDC-Numeral-Bold.woff2') format('woff2'),
+                 url('assets/fonts/HIDC-Numeral-Bold.woff') format('woff'),
+                 url('assets/fonts/HIDC-Numeral-Bold.ttf') format('truetype'),
+                 url('assets/fonts/HIDC-Numeral-Bold.otf') format('opentype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
             --border-gray: rgba(255, 255, 255, 0.1);
             --text-gold: #E9BD85;
+            --gold-accent: #D49E5A;
+            --surface-brown: #593619;
         }
 
         body {
@@ -37,6 +50,67 @@
             border-radius: 0;
         }
 
+        .casarte-target-square {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 0;
+            position: relative;
+        }
+
+        .casarte-badge-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
+            background: #F23D3D;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .casarte-badge-count {
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 9999px;
+            background: #F23D3D;
+            color: #FFFFFF;
+            font-family: 'HIDC-Numeral-Bold', 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .casarte-step-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(119, 103, 91, 0.4);
+            border: 1px solid transparent;
+            color: #FFFFFF;
+            border-radius: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            line-height: 1;
+            transition: border-color 0.2s ease, color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .casarte-step-btn:hover {
+            border-color: #FFDAAA;
+            color: #FFDAAA;
+        }
+
+        .hidc-numeral {
+            font-family: 'HIDC-Numeral-Bold', 'Inter', sans-serif;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -52,19 +126,21 @@
         <div class="flex items-center">
             <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="徽标 BADGE" data-i18n-en="BADGE">徽标</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
+        <!-- 侧边栏（卡萨帝暗色材质风格，保持不变） -->
         <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
                 
                 <!-- 顶部返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
@@ -73,14 +149,372 @@
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与说明 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="徽标" data-i18n-en="BADGE">徽标</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="徽标用少量视觉信息提示未读、待办与设备状态。依附于明确的对象，让用户快速发现变化，同时保持家电界面的安静与清晰。" data-i18n-en="Badges use minimal visual cues to indicate unread items, tasks, and device status, attaching to clear targets so users notice changes quickly while keeping appliance interfaces calm and clear.">
+                        徽标用少量视觉信息提示未读、待办与设备状态。依附于明确的对象，让用户快速发现变化，同时保持家电界面的安静与清晰。
                     </p>
+                </section>
+
+                <!-- 徽标组件内容容器 -->
+                <div id="component_badge" class="space-y-20">
+
+                    <!-- ================= 01 概览与何时使用 ================= -->
+                    <section id="module-badge-overview" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85] hidc-numeral">01</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览与何时使用" data-i18n-en="Overview & When to Use">概览与何时使用</h2>
+                            </div>
+                        </div>
+
+                        <!-- 01 全景概览占位图（比例对齐键盘页 01 模块 aspect-[1364/511]） -->
+                        <div class="w-full aspect-[1364/511] bg-black/30 flex items-center justify-center p-8 overflow-hidden">
+                            <img src="assets/component_badge/component_badge-1.png" alt="component_badge-1" class="w-full h-full object-contain">
+                        </div>
+
+                        <div class="gallery-panel p-8 space-y-3">
+                            <h3 class="text-lg font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="有新信息需要发现时使用徽标；需要理解原因或采取行动时，补充完整的状态说明。" data-i18n-en="Use badges when new information needs to be discovered; provide complete status explanations when users need to understand causes or take action.">
+                                有新信息需要发现时使用徽标；需要理解原因或采取行动时，补充完整的状态说明。
+                            </p>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 02 类型与结构 ================= -->
+                    <section id="module-badge-types" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85] hidc-numeral">02</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="类型与结构" data-i18n-en="Types & Structure">类型与结构</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-10 space-y-8">
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="徽标分为数字、点状与状态三类。数字与点状依附于头像或入口，提示待查看的信息；状态由圆点与文字组成，说明设备当前情况。" data-i18n-en="Badges fall into three categories: numeric, dot, and status. Numeric and dot badges attach to avatars or entry points to indicate items to view; status badges combine a dot and text to explain current device status.">
+                                徽标分为数字、点状与状态三类。数字与点状依附于头像或入口，提示待查看的信息；状态由圆点与文字组成，说明设备当前情况。
+                            </p>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                <!-- 数字徽标 -->
+                                <div class="p-6 flex flex-col justify-between space-y-6">
+                                    <div class="h-32 flex items-center justify-center">
+                                        <div class="casarte-target-square">
+                                            <span class="casarte-badge-count absolute -top-2 -right-2">3</span>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1.5 pt-4">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="数字徽标" data-i18n-en="Numeric Badge">数字徽标</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="显示未读或待办数量，宽度随位数自适应。" data-i18n-en="Displays unread or pending task counts with width adapting to digit length.">显示未读或待办数量，宽度随位数自适应。</p>
+                                    </div>
+                                </div>
+
+                                <!-- 点状徽标 -->
+                                <div class="p-6 flex flex-col justify-between space-y-6">
+                                    <div class="h-32 flex items-center justify-center">
+                                        <div class="casarte-target-square">
+                                            <span class="casarte-badge-dot absolute -top-1.5 -right-1.5"></span>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1.5 pt-4">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="点状徽标" data-i18n-en="Dot Badge">点状徽标</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="提示有新内容，不显示具体数量。" data-i18n-en="Indicates new content without displaying a specific count.">提示有新内容，不显示具体数量。</p>
+                                    </div>
+                                </div>
+
+                                <!-- 状态徽标 -->
+                                <div class="p-6 flex flex-col justify-between space-y-6">
+                                    <div class="h-32 flex items-center justify-center">
+                                        <div class="inline-flex items-center gap-2.5 px-4 py-2">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#2283E2] inline-block"></span>
+                                            <span class="text-sm font-medium text-white" data-i18n-zh="运行中" data-i18n-en="Running">运行中</span>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1.5 pt-4">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="状态徽标" data-i18n-en="Status Badge">状态徽标</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="以圆点搭配文字，说明设备当前状态。" data-i18n-en="Pairs a dot with text to explain the current device state.">以圆点搭配文字，说明设备当前状态。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 03 样式与尺寸 ================= -->
+                    <section id="module-badge-style-size" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85] hidc-numeral">03</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="样式与尺寸" data-i18n-en="Style & Size">样式与尺寸</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-10 space-y-8">
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="使用纯色、圆角与稳定留白，不加渐变、投影或持续动效。需要强化徽标轮廓时，可添加 2 dp 的底色描边。" data-i18n-en="Use solid fills, rounded corners, and steady whitespace without gradients, drop shadows, or continuous motion. Add a 2 dp backing stroke when extra badge contrast is needed.">
+                                使用纯色、圆角与稳定留白，不加渐变、投影或持续动效。需要强化徽标轮廓时，可添加 2 dp 的底色描边。
+                            </p>
+
+                            <!-- 尺寸演示条 -->
+                            <div class="px-6 py-8 flex flex-wrap items-center justify-around gap-8">
+                                <div class="flex items-center gap-3">
+                                    <span class="casarte-badge-dot"></span>
+                                    <span class="text-sm text-gray-200 hidc-numeral">12 dp</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="casarte-badge-count">2</span>
+                                    <span class="text-sm text-gray-200 hidc-numeral">20 dp</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="casarte-badge-count">99+</span>
+                                    <span class="text-sm text-gray-300" data-i18n-zh="宽度自适应" data-i18n-en="Auto Width">宽度自适应</span>
+                                </div>
+                            </div>
+
+                            <!-- 尺寸规格表 -->
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-sm text-gray-300">
+                                    <thead>
+                                        <tr class="border-b border-gray-800 text-white bg-white/5">
+                                            <th class="p-4" data-i18n-zh="设计项" data-i18n-en="Spec Item">设计项</th>
+                                            <th class="p-4" data-i18n-zh="标准尺寸" data-i18n-en="Standard Size">标准尺寸</th>
+                                            <th class="p-4" data-i18n-zh="大屏尺寸" data-i18n-en="Large Screen Size">大屏尺寸</th>
+                                            <th class="p-4" data-i18n-zh="使用规则" data-i18n-en="Usage Rules">使用规则</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-800/50">
+                                        <tr>
+                                            <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="点状直径" data-i18n-en="Dot Diameter">点状直径</td>
+                                            <td class="p-4">12 dp</td>
+                                            <td class="p-4">16 dp</td>
+                                            <td class="p-4" data-i18n-zh="保持正圆，不随内容拉伸" data-i18n-en="Keep strictly circular without stretching with content">保持正圆，不随内容拉伸</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="数字高度" data-i18n-en="Numeric Height">数字高度</td>
+                                            <td class="p-4">20 dp</td>
+                                            <td class="p-4">24 dp</td>
+                                            <td class="p-4" data-i18n-zh="单个数字为圆形，多位数字为胶囊形" data-i18n-en="Single digit is circular; multi-digit is pill-shaped">单个数字为圆形，多位数字为胶囊形</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 04 颜色与信息层级 ================= -->
+                    <section id="module-badge-color-hierarchy" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85] hidc-numeral">04</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="颜色与信息层级" data-i18n-en="Color & Information Hierarchy">颜色与信息层级</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-10 space-y-8">
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="沿用色彩规范：品牌蓝用于未读、更新与常规过程；成功、警告、危险色分别用于对应设备状态，中性色用于离线。" data-i18n-en="Follow color standards: brand blue for unread items, updates, and routine processes; success, warning, and danger colors for corresponding device states; neutral color for offline status.">
+                                沿用色彩规范：品牌蓝用于未读、更新与常规过程；成功、警告、危险色分别用于对应设备状态，中性色用于离线。
+                            </p>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-sm text-gray-300">
+                                    <thead>
+                                        <tr class="border-b border-gray-800 text-white bg-white/5">
+                                            <th class="p-4" data-i18n-zh="语义" data-i18n-en="Semantics">语义</th>
+                                            <th class="p-4" data-i18n-zh="示例" data-i18n-en="Example">示例</th>
+                                            <th class="p-4" data-i18n-zh="使用规则" data-i18n-en="Usage Rules">使用规则</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-800/50">
+                                        <tr>
+                                            <td class="p-4 font-medium text-[#E9BD85]"><span data-i18n-zh="常规过程 · " data-i18n-en="Routine Process · ">常规过程 · </span><span>#2283E2</span></td>
+                                            <td class="p-4">
+                                                <span class="inline-flex items-center gap-2 px-3 py-1 text-white">
+                                                    <span class="w-2.5 h-2.5 rounded-full bg-[#2283E2]"></span>
+                                                    <span data-i18n-zh="运行中" data-i18n-en="Running">运行中</span>
+                                                </span>
+                                            </td>
+                                            <td class="p-4" data-i18n-zh="静态显示，剩余时间与进度单独呈现" data-i18n-en="Display statically; show remaining time and progress separately">静态显示，剩余时间与进度单独呈现</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-[#E9BD85]"><span data-i18n-zh="完成 · " data-i18n-en="Completed · ">完成 · </span><span>#00B42A</span></td>
+                                            <td class="p-4">
+                                                <span class="inline-flex items-center gap-2 px-3 py-1 text-white">
+                                                    <span class="w-2.5 h-2.5 rounded-full bg-[#00B42A]"></span>
+                                                    <span data-i18n-zh="已完成" data-i18n-en="Completed">已完成</span>
+                                                </span>
+                                            </td>
+                                            <td class="p-4" data-i18n-zh="不将“在线”一律高亮为绿色" data-i18n-en="Do not uniformly highlight 'Online' in green">不将“在线”一律高亮为绿色</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-[#E9BD85]"><span data-i18n-zh="需关注 · " data-i18n-en="Attention · ">需关注 · </span><span>#FF7D00</span></td>
+                                            <td class="p-4">
+                                                <span class="inline-flex items-center gap-2 px-3 py-1 text-white">
+                                                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF7D00]"></span>
+                                                    <span data-i18n-zh="滤芯待更换" data-i18n-en="Filter Needs Replacement">滤芯待更换</span>
+                                                </span>
+                                            </td>
+                                            <td class="p-4" data-i18n-zh="说明维护事项，详情中提供处理步骤" data-i18n-en="Describe maintenance items and provide resolution steps in details">说明维护事项，详情中提供处理步骤</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-[#E9BD85]"><span data-i18n-zh="异常 · " data-i18n-en="Error · ">异常 · </span><span>#F23D3D</span></td>
+                                            <td class="p-4">
+                                                <span class="inline-flex items-center gap-2 px-3 py-1 text-white">
+                                                    <span class="w-2.5 h-2.5 rounded-full bg-[#F23D3D]"></span>
+                                                    <span data-i18n-zh="进水异常" data-i18n-en="Water Inlet Error">进水异常</span>
+                                                </span>
+                                            </td>
+                                            <td class="p-4" data-i18n-zh="与原因、恢复建议同时出现" data-i18n-en="Present together with root cause and recovery guidance">与原因、恢复建议同时出现</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-4 font-medium text-[#E9BD85]"><span data-i18n-zh="中性 · " data-i18n-en="Neutral · ">中性 · </span><span>#999999</span></td>
+                                            <td class="p-4">
+                                                <span class="inline-flex items-center gap-2 px-3 py-1 text-white">
+                                                    <span class="w-2.5 h-2.5 rounded-full bg-[#999999]"></span>
+                                                    <span data-i18n-zh="设备离线" data-i18n-en="Device Offline">设备离线</span>
+                                                </span>
+                                            </td>
+                                            <td class="p-4" data-i18n-zh="离线不等于故障；保留上次更新时间" data-i18n-en="Offline does not equal fault; retain last update timestamp">离线不等于故障；保留上次更新时间</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 05 位置与布局 ================= -->
+                    <section id="module-badge-position-layout" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85] hidc-numeral">05</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="位置与布局" data-i18n-en="Position & Layout">位置与布局</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-10 space-y-8">
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="数字与点状徽标置于目标右上角，状态徽标紧邻设备名称；每个对象只展示一个主要徽标。" data-i18n-en="Place numeric and dot badges at the top-right corner of the target, and status badges next to the device name; show only one primary badge per object.">
+                                数字与点状徽标置于目标右上角，状态徽标紧邻设备名称；每个对象只展示一个主要徽标。
+                            </p>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                                <!-- 卡萨帝控件样式演示区 -->
+                                <div class="lg:col-span-5 p-10 flex items-center justify-center">
+                                    <div class="relative p-3">
+                                        <div class="casarte-target-square flex items-center justify-center text-xs text-gray-400">
+                                            <span data-i18n-zh="目标" data-i18n-en="Target">目标</span>
+                                            <span class="casarte-badge-count absolute -top-2 -right-3">99+</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 规则说明 -->
+                                <div class="lg:col-span-7 space-y-6">
+                                    <div class="space-y-2 border-b border-white/10 pb-5">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="右上角叠放" data-i18n-en="Top-Right Stacking">右上角叠放</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="徽标中心从目标右上角向内偏移 2 dp；预留外侧空间，避免裁切。" data-i18n-en="Offset the badge center 2 dp inward from the target's top-right corner; reserve outer clearance to prevent clipping.">
+                                            徽标中心从目标右上角向内偏移 <span class="hidc-numeral text-[#E9BD85]">2 dp</span>；预留外侧空间，避免裁切。
+                                        </p>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="状态优先级" data-i18n-en="Status Priority">状态优先级</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="按故障、维护、运行、常规信息排序，仅显示最高优先级状态；位置保持固定。" data-i18n-en="Rank by fault, maintenance, running, and routine information, showing only the highest-priority state in a fixed position.">
+                                            按故障、维护、运行、常规信息排序，仅显示最高优先级状态；位置保持固定。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 06 计数与更新规则 ================= -->
+                    <section id="module-badge-count-rules" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85] hidc-numeral">06</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="计数与更新规则" data-i18n-en="Count & Update Rules">计数与更新规则</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-10 space-y-8">
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="计数必须对应可查看、可处理的信息。让提醒的出现与消失可预测。" data-i18n-en="Counts must correspond to viewable, actionable information, making badge appearance and dismissal predictable.">
+                                计数必须对应可查看、可处理的信息。让提醒的出现与消失可预测。
+                            </p>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                                <!-- 可交互卡萨帝控件计数演示区 -->
+                                <div class="lg:col-span-5 p-10 flex items-center justify-center">
+                                    <div class="flex items-center gap-6">
+                                        <button type="button" id="badge-demo-dec" class="casarte-step-btn hidc-numeral" aria-label="减少计数">−</button>
+                                        <div class="relative">
+                                            <div class="casarte-target-square flex items-center justify-center text-xs text-gray-300">
+                                                <span data-i18n-zh="待办" data-i18n-en="Tasks">待办</span>
+                                            </div>
+                                            <span id="badge-demo-pill" class="casarte-badge-count absolute -top-2 -right-2.5">3</span>
+                                        </div>
+                                        <button type="button" id="badge-demo-inc" class="casarte-step-btn hidc-numeral" aria-label="增加计数">+</button>
+                                    </div>
+                                </div>
+
+                                <!-- 规则说明 -->
+                                <div class="lg:col-span-7 space-y-6">
+                                    <div class="space-y-2 border-b border-white/10 pb-5">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="计数显示范围" data-i18n-en="Count Display Range">计数显示范围</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="0、负数或无有效计数时隐藏；1–99 显示实际值，100 及以上显示 99+，可访问名称保留实际数量。" data-i18n-en="Hide when 0, negative, or invalid; display actual value for 1–99, show 99+ for 100 or above, while keeping the exact count in accessible labels.">
+                                            0、负数或无有效计数时隐藏；1–99 显示实际值，100 及以上显示 99+，可访问名称保留实际数量。
+                                        </p>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="按语义消除提醒" data-i18n-en="Dismiss by Semantics">按语义消除提醒</h3>
+                                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="未读在阅读成功后清除，待办在处理完成后清除；仅进入页面不自动清除待办。聚合条目去重，数量不因后台重连重复累加。" data-i18n-en="Clear unread badges after successful reading and task badges after completion; entering a page alone does not clear tasks. Deduplicate aggregated items so counts do not double-add on reconnect.">
+                                            未读在阅读成功后清除，待办在处理完成后清除；仅进入页面不自动清除待办。聚合条目去重，数量不因后台重连重复累加。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 07 使用与验收 ================= -->
+                    <section id="module-badge-best-practices" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85] hidc-numeral">07</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-12 space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                                <div class="space-y-4">
+                                    <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="推荐" data-i18n-en="Recommended">推荐</h3>
+                                    <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="让数量对应真实、可处理的信息" data-i18n-en="Ensure counts correspond to real, actionable information">让数量对应真实、可处理的信息</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="设备状态用圆点与文字共同表达" data-i18n-en="Express device status with both a dot and text">设备状态用圆点与文字共同表达</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="为关键故障提供持续说明与处理路径" data-i18n-en="Provide ongoing explanation and resolution paths for critical faults">为关键故障提供持续说明与处理路径</span></li>
+                                    </ul>
+                                </div>
+                                <div class="space-y-4">
+                                    <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="不推荐" data-i18n-en="Not Recommended">不推荐</h3>
+                                    <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用徽标显示温度、剩余时间或能耗数值" data-i18n-en="Use badges to display temperature, remaining time, or energy metrics">用徽标显示温度、剩余时间或能耗数值</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="将促销、卖点与“新品”标签混入设备状态" data-i18n-en="Mix promotions, selling points, or 'New' tags into device status">将促销、卖点与“新品”标签混入设备状态</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="仅用红点提示漏水等关键异常" data-i18n-en="Use only a red dot for critical faults such as water leaks">仅用红点提示漏水等关键异常</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                 </div>
 
             </div>
@@ -91,6 +525,37 @@
             </footer>
         </main>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 06 模块计数交互演示
+            let demoCount = 3;
+            const pillEl = document.getElementById('badge-demo-pill');
+            const decBtn = document.getElementById('badge-demo-dec');
+            const incBtn = document.getElementById('badge-demo-inc');
+
+            const renderCountDemo = () => {
+                if (!pillEl) return;
+                if (demoCount <= 0) {
+                    pillEl.classList.add('hidden');
+                } else {
+                    pillEl.classList.remove('hidden');
+                    pillEl.textContent = demoCount >= 100 ? '99+' : String(demoCount);
+                }
+                pillEl.setAttribute('aria-label', `计数 ${demoCount}`);
+            };
+
+            decBtn?.addEventListener('click', () => {
+                demoCount = Math.max(0, demoCount - 1);
+                renderCountDemo();
+            });
+            incBtn?.addEventListener('click', () => {
+                demoCount = Math.min(120, demoCount + 1);
+                renderCountDemo();
+            });
+            renderCountDemo();
+        });
+    </script>
 
     <!-- 引入统一导航脚本 -->
     <script src="haier-nav.js"></script>

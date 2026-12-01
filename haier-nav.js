@@ -44,24 +44,23 @@ const HAIER_NAV_GROUPS = [
       { label: '键盘', href: 'component_dropdown_select.html', page: 'component_dropdown_select.html', child: true },
       { label: '调控', href: 'component_slider.html', page: 'component_slider.html', child: true },
       { label: '3.4 导航类', id: 'components-nav', disabled: true },
-      { label: '应用栏', href: 'component_app_bar.html', page: 'component_app_bar.html', child: true },
+      { label: '菜单', href: 'component_app_bar.html', page: 'component_app_bar.html', child: true },
       { label: '导航', href: 'component_navigation.html', page: 'component_navigation.html', child: true },
-      { label: '标签页', href: 'component_tabs.html', page: 'component_tabs.html', child: true },
       { label: '面包屑', href: 'component_breadcrumbs.html', page: 'component_breadcrumbs.html', child: true },
       { label: '分页', href: 'component_pagination.html', page: 'component_pagination.html', child: true },
       { label: '步骤条', href: 'component_stepper.html', page: 'component_stepper.html', child: true },
       { label: '3.5 数据展示', id: 'components-data', disabled: true },
       { label: '卡片', href: 'component_card.html', page: 'component_card.html', child: true },
-      { label: '列表 / 列表项', href: 'component_list_tile.html', page: 'component_list_tile.html', child: true },
+      { label: '列表', href: 'component_list_tile.html', page: 'component_list_tile.html', child: true },
       { label: '头像', href: 'component_avatar.html', page: 'component_avatar.html', child: true },
-      { label: '分割线', href: 'component_divider.html', page: 'component_divider.html', child: true },
+      { label: '图片轮播', href: 'component_divider.html', page: 'component_divider.html', child: true },
       { label: '徽标', href: 'component_badge.html', page: 'component_badge.html', child: true },
       { label: '3.6 反馈与浮层', id: 'components-feedback', disabled: true },
-      { label: '对话框 / 模态框', href: 'component_dialog_modal.html', page: 'component_dialog_modal.html', child: true },
-      { label: '底部面板', href: 'component_bottom_sheet.html', page: 'component_bottom_sheet.html', child: true },
-      { label: '消息条 / 轻提示', href: 'component_snackbar_toast.html', page: 'component_snackbar_toast.html', child: true },
-      { label: '工具提示', href: 'component_tooltip.html', page: 'component_tooltip.html', child: true },
-      { label: '进度指示器', href: 'component_progress_indicator.html', page: 'component_progress_indicator.html', child: true },
+      { label: '全局提示', href: 'component_message.html', page: 'component_message.html', child: true },
+      { label: '抽屉', href: 'component_drawer.html', page: 'component_drawer.html', child: true },
+      { label: '通知提醒', href: 'component_snackbar_toast.html', page: 'component_snackbar_toast.html', child: true },
+      { label: '弹窗', href: 'component_tooltip.html', page: 'component_tooltip.html', child: true },
+      { label: '进度条', href: 'component_progress_indicator.html', page: 'component_progress_indicator.html', child: true },
     ],
   },
   {
@@ -74,20 +73,10 @@ const HAIER_NAV_GROUPS = [
     ],
   },
   {
-    id: 'motion',
-    label: '5. 动效 Motion',
-    items: [
-      { label: '5.1 背景动效', href: 'motion.html#motion-bg', id: 'motion-bg' },
-      { label: '5.2 转场 Transitions', href: 'motion.html#motion-transitions', id: 'motion-transitions' },
-      { label: '5.3 微交互', href: 'motion.html#motion-micro', id: 'motion-micro' },
-    ],
-  },
-  {
     id: 'sensory',
     label: '多感官交互 Sensory',
     items: [
       { label: '灯光 Lighting', href: 'lighting.html', page: 'lighting.html', id: 'sensory-lighting' },
-      { label: '触摸 Touch', href: 'touch.html', page: 'touch.html', id: 'sensory-touch' },
       { label: '音效 Audio', href: 'audio.html', page: 'audio.html', id: 'sensory-audio' },
     ],
   },
@@ -95,23 +84,14 @@ const HAIER_NAV_GROUPS = [
     id: 'ai',
     label: '7. AI',
     items: [
-      { label: '7.1 AI 视觉标准', href: 'ai.html#ai-visual', id: 'ai-visual' },
-      { label: '7.2 AI 使用标准', href: 'ai.html#ai-usage', id: 'ai-usage' },
-    ],
-  },
-  {
-    id: 'assets',
-    label: '8. 资产与推行 Assets',
-    items: [
-      { label: '8.1 强制规范标准', href: 'assets.html#assets-strict', id: 'assets-strict' },
-      { label: '8.2 UT数据推导与沉淀', href: 'assets.html#assets-ut', id: 'assets-ut' },
-      { label: '8.3 Figma资产授权', href: 'assets.html#assets-figma', id: 'assets-figma' },
-      { label: '8.4 统一度验收机制', href: 'assets.html#assets-qa', id: 'assets-qa' },
+      { label: '7.1 AI 视觉标准', href: 'ai-visual.html', page: 'ai-visual.html', id: 'ai-visual' },
+      { label: '7.2 AI 使用标准', href: 'ai-usage.html', page: 'ai-usage.html', id: 'ai-usage' },
     ],
   },
 ];
 
 const HAIER_NAV_STANDALONE_ITEMS = [
+  { label: '8. 资产与推行 Assets', href: 'assets.html', page: 'assets.html', id: 'assets', standalone: true },
   { label: '9. 更新日志 Log', href: 'changelog.html#changelog', id: 'changelog', standalone: true },
 ];
 
@@ -145,35 +125,29 @@ const HAIER_NAV_LABEL_EN = {
   '键盘': 'Keyboard',
   '调控': 'Control',
   '3.4 导航类': '3.4 Navigation',
-  '应用栏': 'App Bar',
+  '菜单': 'Menu',
   '导航': 'Navigation Bar',
-  '标签页': 'Tabs',
   '面包屑': 'Breadcrumbs',
   '分页': 'Pagination',
   '步骤条': 'Steps',
   '3.5 数据展示': '3.5 Data Display',
   '卡片': 'Card',
-  '列表 / 列表项': 'List / List Item',
+  '列表': 'List / List Item',
   '头像': 'Avatar',
-  '分割线': 'Divider',
+  '图片轮播': 'Image Carousel',
   '徽标': 'Badge',
   '3.6 反馈与浮层': '3.6 Feedback & Overlays',
-  '对话框 / 模态框': 'Dialog / Modal',
-  '底部面板': 'Bottom Sheet',
-  '消息条 / 轻提示': 'Snackbar / Toast',
-  '工具提示': 'Tooltip',
-  '进度指示器': 'Progress Indicator',
+  '全局提示': 'Message',
+  '抽屉': 'Drawer',
+  '通知提醒': 'Notification',
+  '弹窗': 'Popup',
+  '进度条': 'Progress Indicator',
   '4. 硬件 Hardware': '4. Hardware',
   '4.1 TFT 屏幕': '4.1 TFT Screen',
   '4.2 LED 屏幕': '4.2 LED Screen',
   '4.3 其它屏幕形态': '4.3 Other Formats',
-  '5. 动效 Motion': '5. Motion',
-  '5.1 背景动效': '5.1 Background Motion',
-  '5.2 转场 Transitions': '5.2 Transitions',
-  '5.3 微交互': '5.3 Micro-interactions',
   '多感官交互 Sensory': 'Sensory Interaction',
   '灯光 Lighting': 'Lighting',
-  '触摸 Touch': 'Touch',
   '音效 Audio': 'Audio',
   '7. AI': '7. AI',
   '7.1 AI 视觉标准': '7.1 AI Visual Standards',
@@ -217,7 +191,6 @@ const HAIER_NAV_LABEL_EN = {
   const isFoundationsMainPage = currentPage === 'foundations.html';
   const isComponentsMainPage = currentPage === 'components.html';
   const isHardwareMainPage = currentPage === 'hardware.html';
-  const isMotionMainPage = currentPage === 'motion.html';
 
   const currentGroup = HAIER_NAV_GROUPS.find((group) =>
     group.items.some((item) => item.page === currentPage || item.href?.startsWith(`${currentPage}#`) || item.id === currentHash)
@@ -225,8 +198,7 @@ const HAIER_NAV_LABEL_EN = {
     isPrinciplesMainPage ? 'principles' : 
     isFoundationsMainPage ? 'foundations' : 
     isComponentsMainPage ? 'components' : 
-    isHardwareMainPage ? 'hardware' : 
-    isMotionMainPage ? 'motion' : undefined
+    isHardwareMainPage ? 'hardware' : undefined
   );
   
   const openGroups = new Set(currentGroup ? [currentGroup] : []);
@@ -254,7 +226,6 @@ const HAIER_NAV_LABEL_EN = {
     '字体': 'Typography',
     '组件': 'Components',
     '硬件': 'Hardware',
-    '动效': 'Motion',
     '多感官': 'Sensory',
     '资产与推行': 'Assets & Governance',
     '更新日志': 'Changelog',
@@ -279,12 +250,13 @@ const HAIER_NAV_LABEL_EN = {
     'casarte_tftled_rules_details.html': 'Casarte Design | Grid System',
     'components.html': 'Casarte Design | Components',
     'hardware.html': 'Casarte Design | Hardware',
-    'motion.html': 'Casarte Design | Motion',
     'sensory.html': 'Casarte Design | Sensory Interaction',
     'lighting.html': 'Casarte Design | Lighting',
     'touch.html': 'Casarte Design | Touch',
     'audio.html': 'Casarte Design | Audio',
     'ai.html': 'Casarte Design | AI',
+    'ai-visual.html': 'Casarte Design | AI Visual Standards',
+    'ai-usage.html': 'Casarte Design | AI Usage Standards',
     'assets.html': 'Casarte Design | Assets & Governance',
     'changelog.html': 'Casarte Design | Changelog',
   };
@@ -497,24 +469,25 @@ const HAIER_NAV_LABEL_EN = {
       }
 
       .haier-logo-container {
-        display: flex !important;
+        display: inline-flex !important;
         align-items: center !important;
-        justify-content: center !important;
-        width: 3.5rem !important;
-        height: 3.5rem !important;
-        flex: 0 0 3.5rem !important;
-        background: var(--text-gold) !important;
+        justify-content: flex-start !important;
+        width: auto !important;
+        max-width: calc(100% - 48px) !important;
+        height: auto !important;
+        background: transparent !important;
         border: 0 !important;
         border-radius: 0 !important;
-        overflow: hidden !important;
-        padding: 0.4rem !important;
+        padding: 0 !important;
+        box-shadow: none !important;
         box-sizing: border-box !important;
       }
 
       .haier-logo-container img {
         display: block !important;
-        width: 100% !important;
-        height: 100% !important;
+        width: auto !important;
+        max-width: 100% !important;
+        height: 30.6px !important;
         object-fit: contain !important;
       }
 
@@ -544,9 +517,9 @@ const HAIER_NAV_LABEL_EN = {
       }
       #sidebar#sidebar a { text-decoration:none; }
       #sidebar#sidebar button { appearance:none; margin:0; padding:0; border-width:0; background:transparent; color:inherit; font:inherit; text-transform:none; cursor:pointer; }
-      #sidebar#sidebar > .relative { position:relative; padding:24px 24px 16px; }
+      #sidebar#sidebar > .relative { position:relative; padding:36px 24px 28px; }
       #sidebar#sidebar h1 { padding:0; margin:0; font-size:20px; line-height:28px; font-weight:700; letter-spacing:-.025em; color:#FFF!important; }
-      #sidebar#sidebar p { padding:0; margin:2px 0 0; font-size:12px; line-height:16px; font-weight:400; color:#9CA3AF!important; }
+      #sidebar#sidebar p { padding:0; margin:12px 0 0; font-size:13px; line-height:18px; font-weight:400; color:#9CA3AF!important; }
       #sidebar#sidebar nav { flex:1; padding:0 12px 48px; margin:0; }
       #sidebar#sidebar .sidebar-nav-group + .sidebar-nav-group { margin-top:4px; }
       #sidebar#sidebar .sidebar-group-header { display:flex; width:100%; justify-content:space-between; align-items:center; gap:8px; padding:10px 16px; margin:8px 0 0; font-size:14px; line-height:20px; font-weight:400; }
@@ -571,14 +544,14 @@ const HAIER_NAV_LABEL_EN = {
       #sidebar#sidebar a.sidebar-nav-item:hover, #sidebar#sidebar .sidebar-group-header > a:hover { color:#E9BD85!important; }
       #sidebar#sidebar .sidebar-nav-item.active, #sidebar#sidebar .sidebar-nav-item.active:hover { color:#E9BD85!important; background:rgba(233,189,133,.1)!important; border-left:3px solid #E9BD85!important; font-weight:600!important; }
       #sidebar#sidebar nav > div:last-child { margin-top:4px; padding-top:8px; border-top:1px solid rgba(255,255,255,.1); }
-      #sidebar#sidebar .haier-logo-container { font-family:Arial,Helvetica,sans-serif; font-size:20px; line-height:28px; font-weight:700; color:#111!important; text-decoration:none; margin:0 0 12px; }
+      #sidebar#sidebar .haier-logo-container { text-decoration:none; margin:0; }
       #sidebar#sidebar [data-sidebar-collapse], #sidebar-restore-button#sidebar-restore-button {
         box-sizing:border-box; width:36px; height:36px; align-items:center; justify-content:center; padding:0; margin:0;
         border:1px solid rgba(255,255,255,.15); border-radius:0!important; background:#1C1C22; color:#9CA3AF!important;
         font:400 16px/24px 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
         cursor:pointer;
       }
-      #sidebar#sidebar [data-sidebar-collapse] { display:flex; position:absolute; top:20px; right:16px; }
+      #sidebar#sidebar [data-sidebar-collapse] { display:flex; position:absolute; top:36px; right:16px; }
       #sidebar#sidebar [data-sidebar-collapse]:hover, #sidebar-restore-button#sidebar-restore-button:hover { color:#E9BD85!important; background:#25252C; }
       #sidebar-restore-button#sidebar-restore-button svg { display:block; width:16px; height:16px; box-sizing:border-box; border:0 solid #E5E7EB; }
       #sidebar#sidebar a:focus-visible, #sidebar#sidebar button:focus-visible, #sidebar-restore-button#sidebar-restore-button:focus-visible { outline:2px solid #E9BD85; outline-offset:2px; }
@@ -604,7 +577,7 @@ const HAIER_NAV_LABEL_EN = {
 
     const [itemPage, itemHash] = item.href.split('#');
     const isCurrentPage =
-      !isPrinciplesMainPage && !isFoundationsMainPage && !isComponentsMainPage && !isHardwareMainPage && !isMotionMainPage && (
+      !isPrinciplesMainPage && !isFoundationsMainPage && !isComponentsMainPage && !isHardwareMainPage && (
         item.page === currentPage ||
         (itemPage === currentPage && (!currentHash || itemHash === currentHash)) ||
         (!itemPage && itemHash && itemHash === currentHash)
@@ -621,19 +594,17 @@ const HAIER_NAV_LABEL_EN = {
   const groupTemplate = (group) => {
     const isOpen = openGroups.has(group.id);
 
-    if (['principles', 'foundations', 'components', 'hardware', 'motion'].includes(group.id)) {
+    if (['principles', 'foundations', 'components', 'hardware'].includes(group.id)) {
       const isTargetPage = 
         (group.id === 'principles' && isPrinciplesMainPage) || 
         (group.id === 'foundations' && isFoundationsMainPage) ||
         (group.id === 'components' && isComponentsMainPage) ||
-        (group.id === 'hardware' && isHardwareMainPage) ||
-        (group.id === 'motion' && isMotionMainPage);
+        (group.id === 'hardware' && isHardwareMainPage);
         
       const targetUrl = 
         group.id === 'principles' ? 'principles.html' : 
         group.id === 'foundations' ? 'foundations.html' : 
-        group.id === 'components' ? 'components.html' : 
-        group.id === 'hardware' ? 'hardware.html' : 'motion.html';
+        group.id === 'components' ? 'components.html' : 'hardware.html';
       
       return `
       <div class="sidebar-nav-group" data-nav-group="${group.id}">
@@ -666,9 +637,8 @@ const HAIER_NAV_LABEL_EN = {
       <button type="button" class="hidden md:flex absolute top-5 right-4" aria-label="收起左侧导航" title="收起导航" data-sidebar-collapse>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
       </button>
-      <a href="haier_os_design_system.html" class="haier-logo-container w-14 h-14 mb-3 text-xl shadow-md" aria-label="Casarte Design 首页"><img src="assets/icons/casarte-logo-03.png" alt="Casarte"></a>
-      <h1 class="text-xl font-bold tracking-tight text-white">Casarte Design</h1>
-      <p class="text-xs text-gray-400 mt-0.5">NEXT UX Guideline 1.0.1</p>
+      <a href="haier_os_design_system.html" class="haier-logo-container" aria-label="Casarte Design 首页"><img src="assets/brand/casarte-logo.svg" alt="Casarte"></a>
+      <p class="text-xs text-gray-400 mt-2">NEXT UX Guideline 1.0.3</p>
     </div>
     <nav class="flex-1 px-3 pb-12 space-y-1" aria-label="章节目录">
       ${HAIER_NAV_GROUPS.map(groupTemplate).join('')}
@@ -809,7 +779,7 @@ const HAIER_NAV_LABEL_EN = {
     }
   }
 
-  if (mainContent && !isPrinciplesMainPage && !isFoundationsMainPage && !isComponentsMainPage && !isHardwareMainPage && !isMotionMainPage) {
+  if (mainContent && !isPrinciplesMainPage && !isFoundationsMainPage && !isComponentsMainPage && !isHardwareMainPage) {
     const observedSections = [...document.querySelectorAll('[id]')].filter((element) =>
       sidebar.querySelector(`[data-nav-id="${element.id}"]`)
     );

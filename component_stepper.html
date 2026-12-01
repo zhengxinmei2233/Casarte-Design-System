@@ -3,16 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 步骤条" data-i18n-en="Casarte Design | Stepper">Casarte Design | 步骤条</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
+        @font-face {
+            font-family: 'HIDC-Numeral-Bold';
+            src: url('assets/fonts/HIDC-Numeral-Bold.ttf') format('truetype'),
+                 url('assets/fonts/HIDC-Numeral-Bold.otf') format('opentype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
             --border-gray: rgba(255, 255, 255, 0.1);
             --text-gold: #E9BD85;
+            --stepper-brown: #A87843;
+            --stepper-gold: #FFDAAA;
+            --stepper-gray: #999999;
+            --stepper-red: #F23D3D;
         }
 
         body {
@@ -37,6 +50,92 @@
             border-radius: 0;
         }
 
+        /* 步骤条数字专用字体 */
+        .stepper-num {
+            font-family: 'HIDC-Numeral-Bold', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* 卡萨帝步骤条控件样式 */
+        .cs-node {
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .cs-node-done {
+            border: 1.5px solid var(--stepper-gold);
+            color: var(--stepper-gold);
+            background: transparent;
+        }
+
+        .cs-node-active {
+            background-color: var(--stepper-brown);
+            border: 1.5px solid var(--stepper-brown);
+            color: #FFFFFF;
+        }
+
+        .cs-node-waiting {
+            border: 1.5px solid var(--stepper-gray);
+            color: var(--stepper-gray);
+            background: transparent;
+        }
+
+        .cs-node-error {
+            border: 1.5px solid var(--stepper-red);
+            color: var(--stepper-red);
+            background: transparent;
+        }
+
+        .cs-line {
+            height: 1px;
+            flex: 1;
+            min-width: 32px;
+        }
+
+        .cs-line-done {
+            background-color: var(--stepper-gold);
+        }
+
+        .cs-line-waiting {
+            background-color: rgba(153, 153, 153, 0.45);
+        }
+
+        .cs-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .cs-dot-done {
+            border: 1.5px solid var(--stepper-gold);
+            background: transparent;
+        }
+
+        .cs-dot-active {
+            background-color: var(--stepper-brown);
+        }
+
+        .cs-dot-waiting {
+            background-color: var(--stepper-gray);
+        }
+
+        .cs-nav-active-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px;
+            border-bottom: 1.5px solid var(--stepper-brown);
+        }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -50,22 +149,23 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="步骤条 STEPPER" data-i18n-en="STEPPER">步骤条</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white" aria-label="打开菜单">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
         <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
+            <div id="stepper-page-root" class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
                 <!-- 顶部返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
@@ -73,15 +173,387 @@
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与英文对照 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="步骤条" data-i18n-en="STEPPER">步骤条</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="用于将具有明确先后关系的复杂任务拆分为连续阶段，清晰呈现当前位置、已完成内容与后续路径。" data-i18n-en="Breaks complex tasks with clear sequential dependencies into continuous stages, clearly showing current progress, completed steps, and upcoming paths.">
+                        用于将具有明确先后关系的复杂任务拆分为连续阶段，清晰呈现当前位置、已完成内容与后续路径。
                     </p>
-                </div>
+                </section>
+
+                <!-- ================= 01 概览与何时使用 ================= -->
+                <section id="module-overview" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览与何时使用" data-i18n-en="Overview & When to Use">概览与何时使用</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="通过阶段化节点与连接线串联多步任务，帮助用户明确当前所处阶段与整体进展。" data-i18n-en="Connect multi-step tasks via staged nodes and connectors so users understand current position and overall progress.">通过阶段化节点与连接线串联多步任务，帮助用户明确当前所处阶段与整体进展。</p>
+                        </div>
+                    </div>
+
+                    <!-- 01 全景概览图（比例参考键盘页 01 模块） -->
+                    <div class="w-full aspect-[1364/511] bg-black/30 flex items-center justify-center p-8 overflow-hidden">
+                        <img src="assets/component_stepper/component_stepper-1.png" alt="component_stepper-1" class="w-full h-full object-contain">
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-3">
+                        <h3 class="text-lg font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="用于需要用户按顺序完成的 3–5 个阶段，例如设备配网、安装引导、程序配置或售后申请。只有两步时直接使用页面标题和操作按钮；超过 5 步时应合并阶段、使用分组或改为垂直布局。没有明确阶段的加载过程使用进度条。" data-i18n-en="Used for 3–5 sequential stages such as device networking, installation guide, program setup, or after-sales requests. For two steps, use page title and action buttons directly; for more than 5 steps, merge stages, group steps, or switch to a vertical layout. Use a progress bar for loading processes without distinct stages.">
+                            用于需要用户按顺序完成的 3–5 个阶段，例如设备配网、安装引导、程序配置或售后申请。只有两步时直接使用页面标题和操作按钮；超过 5 步时应合并阶段、使用分组或改为垂直布局。没有明确阶段的加载过程使用进度条。
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 组成结构 ================= -->
+                <section id="module-structure" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组成结构" data-i18n-en="Structure">组成结构</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-6">
+                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="每个步骤由步骤节点、连接线、标题和可选描述组成。节点表达状态，连接线表达顺序关系；当前步骤必须同时通过形状、图标或文字被识别，不能只依赖颜色。" data-i18n-en="Each step consists of a step node, connector line, title, and optional description. Nodes convey state and connectors convey sequence; the current step must be identifiable by shape, icon, or text—not color alone.">
+                            每个步骤由步骤节点、连接线、标题和可选描述组成。节点表达状态，连接线表达顺序关系；当前步骤必须同时通过形状、图标或文字被识别，不能只依赖颜色。
+                        </p>
+
+                        <!-- 卡萨帝风格组成结构控件示例 -->
+                        <div class="bg-black/30 border border-white/10 px-6 py-8 overflow-x-auto">
+                            <div class="min-w-[680px] flex items-center justify-between gap-3">
+                                <!-- 步骤 1 已完成 -->
+                                <div class="flex items-center gap-3">
+                                    <span class="cs-node cs-node-done" aria-label="已完成">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    </span>
+                                    <span class="text-sm font-medium text-[#FFDAAA]" data-i18n-zh="连接设备" data-i18n-en="Connect Device">连接设备</span>
+                                </div>
+
+                                <span class="cs-line cs-line-done"></span>
+
+                                <!-- 步骤 2 进行中 -->
+                                <div class="flex items-center gap-3">
+                                    <span class="cs-node cs-node-active stepper-num">2</span>
+                                    <span class="text-sm font-semibold text-white" data-i18n-zh="配置网络" data-i18n-en="Configure Network">配置网络</span>
+                                </div>
+
+                                <span class="cs-line cs-line-waiting"></span>
+
+                                <!-- 步骤 3 等待 -->
+                                <div class="flex items-center gap-3">
+                                    <span class="cs-node cs-node-waiting stepper-num">3</span>
+                                    <span class="text-sm text-[#999999]" data-i18n-zh="绑定家庭" data-i18n-en="Bind Family">绑定家庭</span>
+                                </div>
+
+                                <span class="cs-line cs-line-waiting"></span>
+
+                                <!-- 步骤 4 等待 -->
+                                <div class="flex items-center gap-3">
+                                    <span class="cs-node cs-node-waiting stepper-num">4</span>
+                                    <span class="text-sm text-[#999999]" data-i18n-zh="完成" data-i18n-en="Complete">完成</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 组件规格 ================= -->
+                <section id="module-specs" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件规格" data-i18n-en="Specifications">组件规格</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="根据界面密度、观看距离和输入方式选择小号、常规或大号规格。优先保证标题完整和状态可辨，不压缩节点或缩小触控热区。" data-i18n-en="Choose small, regular, or large specifications based on UI density, viewing distance, and input method. Prioritize complete titles and clear states without compressing nodes or shrinking touch targets.">
+                                根据界面密度、观看距离和输入方式选择小号、常规或大号规格。优先保证标题完整和状态可辨，不压缩节点或缩小触控热区。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4" data-i18n-zh="规格" data-i18n-en="Size">规格</th>
+                                    <th class="p-4" data-i18n-zh="方向" data-i18n-en="Orientation">方向</th>
+                                    <th class="p-4" data-i18n-zh="节点尺寸" data-i18n-en="Node Size">节点尺寸</th>
+                                    <th class="p-4" data-i18n-zh="最小交互热区" data-i18n-en="Min Touch Target">最小交互热区</th>
+                                    <th class="p-4" data-i18n-zh="适用场景" data-i18n-en="Applicable Scenarios">适用场景</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="小号" data-i18n-en="Small">小号</td>
+                                    <td class="p-4" data-i18n-zh="横向或垂直" data-i18n-en="Horizontal or Vertical">横向或垂直</td>
+                                    <td class="p-4">34 dp</td>
+                                    <td class="p-4">44 × 44 dp</td>
+                                    <td class="p-4" data-i18n-zh="近距、小尺寸或高密度界面" data-i18n-en="Close range, small screens, or high-density UI">近距、小尺寸或高密度界面</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="常规" data-i18n-en="Regular">常规</td>
+                                    <td class="p-4" data-i18n-zh="横向或垂直" data-i18n-en="Horizontal or Vertical">横向或垂直</td>
+                                    <td class="p-4">40 dp</td>
+                                    <td class="p-4">48 × 48 dp</td>
+                                    <td class="p-4" data-i18n-zh="App 与常规家电触控屏" data-i18n-en="App and standard appliance touchscreens">App 与常规家电触控屏</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="大号" data-i18n-en="Large">大号</td>
+                                    <td class="p-4" data-i18n-zh="横向或垂直" data-i18n-en="Horizontal or Vertical">横向或垂直</td>
+                                    <td class="p-4">48 dp</td>
+                                    <td class="p-4">56 × 56 dp</td>
+                                    <td class="p-4" data-i18n-zh="远距观看、旋钮或遥控器输入" data-i18n-en="Far-distance viewing, knob or remote input">远距观看、旋钮或遥控器输入</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 04 状态示例 ================= -->
+                <section id="module-states" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="状态示例" data-i18n-en="State Examples">状态示例</h2>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- 已完成 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="text-xs text-gray-400" data-i18n-zh="已完成" data-i18n-en="Completed">已完成</div>
+                            <div class="flex items-center gap-3">
+                                <span class="cs-node cs-node-done">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                </span>
+                                <span class="text-base font-medium text-[#FFDAAA]" data-i18n-zh="已完成" data-i18n-en="Completed">已完成</span>
+                            </div>
+                        </div>
+
+                        <!-- 进行中 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="text-xs text-gray-400" data-i18n-zh="进行中" data-i18n-en="In Progress">进行中</div>
+                            <div class="flex items-center gap-3">
+                                <span class="cs-node cs-node-active stepper-num">2</span>
+                                <span class="text-base font-medium text-white" data-i18n-zh="进行中" data-i18n-en="In Progress">进行中</span>
+                            </div>
+                        </div>
+
+                        <!-- 等待 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="text-xs text-gray-400" data-i18n-zh="等待" data-i18n-en="Waiting">等待</div>
+                            <div class="flex items-center gap-3">
+                                <span class="cs-node cs-node-waiting stepper-num">3</span>
+                                <span class="text-base font-medium text-[#999999]" data-i18n-zh="等待" data-i18n-en="Waiting">等待</span>
+                            </div>
+                        </div>
+
+                        <!-- 错误 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="text-xs text-gray-400" data-i18n-zh="错误" data-i18n-en="Error">错误</div>
+                            <div class="flex items-center gap-3">
+                                <span class="cs-node cs-node-error stepper-num">!</span>
+                                <span class="text-base font-medium text-[#F23D3D]" data-i18n-zh="错误" data-i18n-en="Error">错误</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 05 组件类型 ================= -->
+                <section id="module-types" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件类型" data-i18n-en="Component Types">组件类型</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="提供基础型、点状型、导航型和垂直型，根据流程复杂度、可用空间及是否允许回看选择。" data-i18n-en="Provides Basic, Dot, Navigation, and Vertical types; select based on workflow complexity, available space, and whether review/backtracking is allowed.">
+                                提供基础型、点状型、导航型和垂直型，根据流程复杂度、可用空间及是否允许回看选择。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- 基础型 -->
+                        <div class="gallery-panel p-8 space-y-6">
+                            <h3 class="text-base font-bold text-white" data-i18n-zh="基础型" data-i18n-en="Basic">基础型</h3>
+                            <div class="bg-black/30 border border-white/10 px-5 py-6 flex items-center justify-between gap-3 overflow-x-auto">
+                                <div class="flex items-center gap-2.5 shrink-0">
+                                    <span class="cs-node cs-node-done">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    </span>
+                                    <span class="text-sm font-medium text-[#FFDAAA]" data-i18n-zh="连接设备" data-i18n-en="Connect Device">连接设备</span>
+                                </div>
+                                <span class="cs-line cs-line-done"></span>
+                                <div class="flex items-center gap-2.5 shrink-0">
+                                    <span class="cs-node cs-node-active stepper-num">2</span>
+                                    <span class="text-sm font-semibold text-white" data-i18n-zh="配置网络" data-i18n-en="Configure Network">配置网络</span>
+                                </div>
+                                <span class="cs-line cs-line-waiting"></span>
+                                <div class="flex items-center gap-2.5 shrink-0">
+                                    <span class="cs-node cs-node-waiting stepper-num">3</span>
+                                    <span class="text-sm text-[#999999]" data-i18n-zh="绑定家庭" data-i18n-en="Bind Family">绑定家庭</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 点状型 -->
+                        <div class="gallery-panel p-8 space-y-6">
+                            <h3 class="text-base font-bold text-white" data-i18n-zh="点状型" data-i18n-en="Dot">点状型</h3>
+                            <div class="bg-black/30 border border-white/10 px-5 py-6 flex items-center justify-between gap-3 overflow-x-auto">
+                                <div class="flex items-center gap-2.5 shrink-0">
+                                    <span class="cs-dot cs-dot-done"></span>
+                                    <span class="text-sm font-medium text-[#FFDAAA]" data-i18n-zh="连接设备" data-i18n-en="Connect Device">连接设备</span>
+                                </div>
+                                <span class="cs-line cs-line-done"></span>
+                                <div class="flex items-center gap-2.5 shrink-0">
+                                    <span class="cs-dot cs-dot-active"></span>
+                                    <span class="text-sm font-semibold text-white" data-i18n-zh="配置网络" data-i18n-en="Configure Network">配置网络</span>
+                                </div>
+                                <span class="cs-line cs-line-waiting"></span>
+                                <div class="flex items-center gap-2.5 shrink-0">
+                                    <span class="cs-dot cs-dot-waiting"></span>
+                                    <span class="text-sm text-[#999999]" data-i18n-zh="绑定家庭" data-i18n-en="Bind Family">绑定家庭</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 导航型 -->
+                        <div class="gallery-panel p-8 space-y-6">
+                            <h3 class="text-base font-bold text-white" data-i18n-zh="导航型" data-i18n-en="Navigation">导航型</h3>
+                            <div class="bg-black/30 border border-white/10 px-5 py-6 flex items-center justify-between gap-3 overflow-x-auto">
+                                <div class="flex items-center gap-2.5 shrink-0">
+                                    <span class="cs-node cs-node-done">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    </span>
+                                    <span class="text-sm font-medium text-[#FFDAAA]" data-i18n-zh="连接设备" data-i18n-en="Connect Device">连接设备</span>
+                                </div>
+
+                                <svg class="w-4 h-4 text-[#999999] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"></path></svg>
+
+                                <div class="cs-nav-active-box shrink-0">
+                                    <span class="cs-node cs-node-active stepper-num">2</span>
+                                    <span class="text-sm font-semibold text-white" data-i18n-zh="配置网络" data-i18n-en="Configure Network">配置网络</span>
+                                </div>
+
+                                <svg class="w-4 h-4 text-[#999999] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"></path></svg>
+
+                                <div class="flex items-center gap-2.5 shrink-0">
+                                    <span class="cs-node cs-node-waiting stepper-num">3</span>
+                                    <span class="text-sm text-[#999999]" data-i18n-zh="绑定家庭" data-i18n-en="Bind Family">绑定家庭</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 垂直型 -->
+                        <div class="gallery-panel p-8 space-y-6">
+                            <h3 class="text-base font-bold text-white" data-i18n-zh="垂直型" data-i18n-en="Vertical">垂直型</h3>
+                            <div class="bg-black/30 border border-white/10 px-6 py-6 flex flex-col">
+                                <div class="flex items-center gap-3">
+                                    <span class="cs-node cs-node-done">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    </span>
+                                    <span class="text-sm font-medium text-[#FFDAAA]" data-i18n-zh="连接设备" data-i18n-en="Connect Device">连接设备</span>
+                                </div>
+                                <div class="pl-[9.5px]">
+                                    <div class="w-[1px] h-6 bg-[#FFDAAA]"></div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="cs-node cs-node-active stepper-num">2</span>
+                                    <span class="text-sm font-semibold text-white" data-i18n-zh="配置网络" data-i18n-en="Configure Network">配置网络</span>
+                                </div>
+                                <div class="pl-[9.5px]">
+                                    <div class="w-[1px] h-6 bg-[#999999]/45"></div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="cs-node cs-node-waiting stepper-num">3</span>
+                                    <span class="text-sm text-[#999999]" data-i18n-zh="绑定家庭" data-i18n-en="Bind Family">绑定家庭</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 交互与流程 ================= -->
+                <section id="module-interaction" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="交互与流程" data-i18n-en="Interaction & Flow">交互与流程</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-4">
+                        <ul class="space-y-3 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                            <li data-i18n-zh="默认按顺序推进。只有流程允许修改历史信息时，已完成步骤才可点击；等待步骤不可跳转。" data-i18n-en="Progresses sequentially by default. Completed steps are clickable only when the workflow allows editing past steps; waiting steps cannot be jumped to.">默认按顺序推进。只有流程允许修改历史信息时，已完成步骤才可点击；等待步骤不可跳转。</li>
+                            <li data-i18n-zh="点击“下一步”前完成当前步骤校验。校验失败时焦点移至首个错误，同时将当前步骤标记为错误。" data-i18n-en="Validate the current step before clicking 'Next'. On validation failure, move focus to the first error and mark the current step as Error.">点击“下一步”前完成当前步骤校验。校验失败时焦点移至首个错误，同时将当前步骤标记为错误。</li>
+                            <li data-i18n-zh="返回上一步时保留已输入内容；重新编辑已完成步骤后，需要重新验证受影响的后续步骤。" data-i18n-en="Preserve entered content when going back; after re-editing a completed step, re-validate affected subsequent steps.">返回上一步时保留已输入内容；重新编辑已完成步骤后，需要重新验证受影响的后续步骤。</li>
+                            <li data-i18n-zh="提交或设备指令执行期间保持当前步骤与按钮位置稳定，显示执行中反馈并阻止重复操作。" data-i18n-en="Keep the current step and button positions stable during submission or device command execution, showing in-progress feedback and preventing duplicate actions.">提交或设备指令执行期间保持当前步骤与按钮位置稳定，显示执行中反馈并阻止重复操作。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 07 内容规则 ================= -->
+                <section id="module-content-rules" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">07</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="内容规则" data-i18n-en="Content Rules">内容规则</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-4">
+                        <ul class="space-y-3 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                            <li data-i18n-zh="标题使用简短、平行的名词或动宾短语，如“连接设备、配置网络、完成”。" data-i18n-en="Use concise, parallel nouns or verb-object phrases for titles, such as 'Connect Device', 'Configure Network', and 'Complete'.">标题使用简短、平行的名词或动宾短语，如“连接设备、配置网络、完成”。</li>
+                            <li data-i18n-zh="描述用于解释该步要做什么或关键条件，不重复标题，不展示易变化的长段帮助文案。" data-i18n-en="Use descriptions to explain what the step does or key conditions; do not repeat the title or show long, volatile help copy.">描述用于解释该步要做什么或关键条件，不重复标题，不展示易变化的长段帮助文案。</li>
+                            <li data-i18n-zh="步骤编号从 1 开始并保持稳定；不要因条件分支在过程中重排已显示的步骤。" data-i18n-en="Number steps starting from 1 and keep numbering stable; do not reorder already visible steps due to conditional branches mid-flow.">步骤编号从 1 开始并保持稳定；不要因条件分支在过程中重排已显示的步骤。</li>
+                            <li data-i18n-zh="最后一步表达可验证的结果，如“配置完成”，而不是模糊的“其他”或“结束”。" data-i18n-en="Make the final step state a verifiable outcome such as 'Configuration Complete', rather than vague labels like 'Other' or 'End'.">最后一步表达可验证的结果，如“配置完成”，而不是模糊的“其他”或“结束”。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 08 使用与验收 ================= -->
+                <section id="module-best-practices" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">08</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。" data-i18n-en="Key recommendations and items to avoid for designers and developers during creation and QA.">指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="将流程控制在 3–5 个可理解阶段" data-i18n-en="Keep workflows within 3–5 understandable stages">将流程控制在 3–5 个可理解阶段</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="同时说明当前位置与后续路径" data-i18n-en="Clearly indicate both current position and upcoming path">同时说明当前位置与后续路径</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="在出错步骤就地展示原因和修正入口" data-i18n-en="Display error reasons and recovery actions inline at the failed step">在出错步骤就地展示原因和修正入口</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用步骤条表达无阶段的加载进度" data-i18n-en="Use a stepper to represent loading progress without stages">用步骤条表达无阶段的加载进度</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="允许用户直接跳过必填或安全步骤" data-i18n-en="Allow users to skip required or safety steps directly">允许用户直接跳过必填或安全步骤</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="只用颜色区分完成、当前与错误状态" data-i18n-en="Rely solely on color to distinguish completed, current, and error states">只用颜色区分完成、当前与错误状态</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
             </div>
 
@@ -94,5 +566,28 @@
 
     <!-- 引入统一导航脚本 -->
     <script src="haier-nav.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const root = document.getElementById('stepper-page-root');
+            if (!root) return;
+
+            const applyStepperLang = () => {
+                const lang = localStorage.getItem('haier-guideline-language') || 'zh';
+                root.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach((el) => {
+                    el.textContent = el.dataset[lang === 'zh' ? 'i18nZh' : 'i18nEn'];
+                });
+            };
+
+            applyStepperLang();
+            window.addEventListener('storage', applyStepperLang);
+
+            const toggleBtn = document.getElementById('language-switcher');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    setTimeout(applyStepperLang, 50);
+                });
+            }
+        });
+    </script>
 </body>
 </html>

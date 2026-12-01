@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 面包屑规范" data-i18n-en="Casarte Design | Breadcrumbs Specification">Casarte Design | 面包屑规范</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
             --border-gray: rgba(255, 255, 255, 0.1);
             --text-gold: #E9BD85;
+            --gold-deep: #D49E5A;
+            --brown-surface: #593619;
         }
 
         body {
@@ -37,6 +39,32 @@
             border-radius: 0;
         }
 
+        /* 卡萨帝面包屑控件视觉样式（参考截图6与卡萨帝暗色金线体系） */
+        .casarte-crumb-bar {
+            background: rgba(8, 8, 10, 0.92);
+            border: 1px solid rgba(233, 189, 133, 0.16);
+            border-radius: 0;
+        }
+
+        .casarte-crumb-link {
+            color: #8E929B;
+            transition: color 0.2s ease;
+        }
+
+        .casarte-crumb-link:hover {
+            color: #E9BD85;
+        }
+
+        .casarte-crumb-current {
+            color: #F5F5F7;
+            font-weight: 500;
+        }
+
+        .casarte-crumb-sep {
+            color: #7A7E87;
+            user-select: none;
+        }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -50,38 +78,276 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="面包屑 BREADCRUMBS" data-i18n-en="BREADCRUMBS">面包屑 BREADCRUMBS</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
+        <!-- 侧边栏导航（保持原样不动） -->
         <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与说明 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="面包屑" data-i18n-en="BREADCRUMBS">面包屑</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="面包屑显示用户在信息层级中的当前位置与返回路径，帮助用户理解“我在哪里”以及如何回到上级。它是辅助导航，不替代主导航、返回按钮或页面标题。" data-i18n-en="Breadcrumbs show the user's current position and return path in the information hierarchy, helping users understand where they are and how to navigate back. It is secondary navigation and does not replace primary navigation, back buttons, or page titles.">
+                        面包屑显示用户在信息层级中的当前位置与返回路径，帮助用户理解“我在哪里”以及如何回到上级。它是辅助导航，不替代主导航、返回按钮或页面标题。
                     </p>
-                </div>
+                </section>
+
+                <!-- ================= 01 概览与何时使用 ================= -->
+                <section id="module-overview" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览与何时使用" data-i18n-en="Overview & When to Use">概览与何时使用</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="明确多层级信息架构中的路径位置与回溯层级，保持辅助导航清晰克制。" data-i18n-en="Clarifies path position and return levels across multi-level information architecture while keeping secondary navigation clear and restrained.">明确多层级信息架构中的路径位置与回溯层级，保持辅助导航清晰克制。</p>
+                        </div>
+                    </div>
+
+                    <!-- 01 全景概览图（与键盘页面 01 模块相同比例） -->
+                    <div class="w-full aspect-[1364/511] bg-black/30 flex items-center justify-center p-8 overflow-hidden">
+                        <img src="assets/component_breadcrumbs/component_breadcrumbs-1.png" alt="component_breadcrumbs-1" class="w-full h-full object-contain">
+                    </div>
+
+                    <!-- 何时使用 -->
+                    <div class="gallery-panel p-8 space-y-3">
+                        <h3 class="text-lg font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="用于三层及以上、层级关系稳定的页面结构，例如设备管理、服务知识库和多级设置。两层以内、线性任务流程或底层级频繁变化时不使用；多步骤任务应使用步骤条。" data-i18n-en="Used for page structures with three or more levels and stable hierarchy, such as device management, service knowledge bases, and multi-level settings. Avoid for two levels or fewer, linear task flows, or frequently changing lower levels; use a stepper for multi-step tasks.">
+                            用于三层及以上、层级关系稳定的页面结构，例如设备管理、服务知识库和多级设置。两层以内、线性任务流程或底层级频繁变化时不使用；多步骤任务应使用步骤条。
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 组件样式 ================= -->
+                <section id="module-component-style" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件样式" data-i18n-en="Component Style">组件样式</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="由起始项、中间层级、分隔符和当前页组成。除当前页外，各层级均可返回对应页面；当前页只表达位置，不可点击。" data-i18n-en="Composed of a start item, intermediate levels, separators, and current page. Except for the current page, each level can navigate back; the current page only indicates location and is not clickable.">
+                                由起始项、中间层级、分隔符和当前页组成。除当前页外，各层级均可返回对应页面；当前页只表达位置，不可点击。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12">
+                        <div class="casarte-crumb-bar w-full py-10 px-6 md:px-10 flex items-center justify-center overflow-x-auto">
+                            <nav aria-label="面包屑路径" class="flex items-center whitespace-nowrap text-base md:text-lg tracking-wide">
+                                <a href="javascript:void(0)" class="casarte-crumb-link" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
+                                <span class="casarte-crumb-sep mx-3 md:mx-4">&gt;</span>
+                                <a href="javascript:void(0)" class="casarte-crumb-link" data-i18n-zh="设备" data-i18n-en="Devices">设备</a>
+                                <span class="casarte-crumb-sep mx-3 md:mx-4">&gt;</span>
+                                <a href="javascript:void(0)" class="casarte-crumb-link" data-i18n-zh="厨房电器" data-i18n-en="Kitchen Appliances">厨房电器</a>
+                                <span class="casarte-crumb-sep mx-3 md:mx-4">&gt;</span>
+                                <span aria-current="page" class="casarte-crumb-current" data-i18n-zh="冰箱详情" data-i18n-en="Refrigerator Details">冰箱详情</span>
+                            </nav>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 组件规格 ================= -->
+                <section id="module-component-specs" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件规格" data-i18n-en="Component Specifications">组件规格</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="面包屑保持辅助导航的视觉权重。根据界面密度、观看距离与输入方式选择规格，同一页面内保持一致。" data-i18n-en="Breadcrumbs maintain secondary navigation visual weight. Choose specifications based on interface density, viewing distance, and input method, keeping them consistent within a page.">
+                                面包屑保持辅助导航的视觉权重。根据界面密度、观看距离与输入方式选择规格，同一页面内保持一致。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4" data-i18n-zh="规格" data-i18n-en="Size">规格</th>
+                                    <th class="p-4" data-i18n-zh="文字" data-i18n-en="Text">文字</th>
+                                    <th class="p-4" data-i18n-zh="项高度" data-i18n-en="Item Height">项高度</th>
+                                    <th class="p-4" data-i18n-zh="项间距" data-i18n-en="Item Spacing">项间距</th>
+                                    <th class="p-4" data-i18n-zh="分隔符" data-i18n-en="Separator">分隔符</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="小号" data-i18n-en="Small">小号</td>
+                                    <td class="p-4">24 dp</td>
+                                    <td class="p-4">60 dp</td>
+                                    <td class="p-4">16 dp</td>
+                                    <td class="p-4">34 dp</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="常规" data-i18n-en="Regular">常规</td>
+                                    <td class="p-4">28 dp</td>
+                                    <td class="p-4">72 dp</td>
+                                    <td class="p-4">24 dp</td>
+                                    <td class="p-4">42 dp</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="大号" data-i18n-en="Large">大号</td>
+                                    <td class="p-4">32–36 dp</td>
+                                    <td class="p-4">84 dp</td>
+                                    <td class="p-4">32 dp</td>
+                                    <td class="p-4">48 dp</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 04 样式与变体 ================= -->
+                <section id="module-styles-variants" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="样式与变体" data-i18n-en="Styles & Variants">样式与变体</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="需要强化起点识别时，可在首页层级加入图标。分隔符可随产品视觉语言调整，但同一产品内应保持统一。" data-i18n-en="Add an icon at the home level when start recognition needs reinforcement. Separators may adapt to product visual language, but should remain consistent within the same product.">
+                                需要强化起点识别时，可在首页层级加入图标。分隔符可随产品视觉语言调整，但同一产品内应保持统一。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- 变体 1：基础面包屑 -->
+                        <div class="gallery-panel p-8 space-y-6">
+                            <h3 class="text-base font-bold text-white" data-i18n-zh="基础面包屑" data-i18n-en="Basic Breadcrumbs">基础面包屑</h3>
+                            <div class="casarte-crumb-bar w-full py-8 px-6 flex items-center justify-center overflow-x-auto">
+                                <nav aria-label="基础面包屑" class="flex items-center whitespace-nowrap text-sm md:text-base tracking-wide">
+                                    <a href="javascript:void(0)" class="casarte-crumb-link" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
+                                    <span class="casarte-crumb-sep mx-3">&gt;</span>
+                                    <a href="javascript:void(0)" class="casarte-crumb-link" data-i18n-zh="设备" data-i18n-en="Devices">设备</a>
+                                    <span class="casarte-crumb-sep mx-3">&gt;</span>
+                                    <span aria-current="page" class="casarte-crumb-current" data-i18n-zh="冰箱详情" data-i18n-en="Refrigerator Details">冰箱详情</span>
+                                </nav>
+                            </div>
+                        </div>
+
+                        <!-- 变体 2：带图标 -->
+                        <div class="gallery-panel p-8 space-y-6">
+                            <h3 class="text-base font-bold text-white" data-i18n-zh="带图标" data-i18n-en="With Icon">带图标</h3>
+                            <div class="casarte-crumb-bar w-full py-8 px-6 flex items-center justify-center overflow-x-auto">
+                                <nav aria-label="带图标面包屑" class="flex items-center whitespace-nowrap text-sm md:text-base tracking-wide">
+                                    <a href="javascript:void(0)" class="casarte-crumb-link inline-flex items-center gap-2">
+                                        <span class="text-[#B8A99A] text-sm leading-none" aria-hidden="true">❖</span>
+                                        <span data-i18n-zh="首页" data-i18n-en="Home">首页</span>
+                                    </a>
+                                    <span class="casarte-crumb-sep mx-3">&gt;</span>
+                                    <a href="javascript:void(0)" class="casarte-crumb-link" data-i18n-zh="设备" data-i18n-en="Devices">设备</a>
+                                    <span class="casarte-crumb-sep mx-3">&gt;</span>
+                                    <span aria-current="page" class="casarte-crumb-current" data-i18n-zh="冰箱详情" data-i18n-en="Refrigerator Details">冰箱详情</span>
+                                </nav>
+                            </div>
+                        </div>
+
+                        <!-- 变体 3：自定义分隔符 -->
+                        <div class="gallery-panel p-8 space-y-6">
+                            <h3 class="text-base font-bold text-white" data-i18n-zh="自定义分隔符" data-i18n-en="Custom Separator">自定义分隔符</h3>
+                            <div class="casarte-crumb-bar w-full py-8 px-6 flex items-center justify-center overflow-x-auto">
+                                <nav aria-label="自定义分隔符面包屑" class="flex items-center whitespace-nowrap text-sm md:text-base tracking-wide">
+                                    <a href="javascript:void(0)" class="casarte-crumb-link" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
+                                    <span class="casarte-crumb-sep mx-3">/</span>
+                                    <a href="javascript:void(0)" class="casarte-crumb-link" data-i18n-zh="设备" data-i18n-en="Devices">设备</a>
+                                    <span class="casarte-crumb-sep mx-3">/</span>
+                                    <span aria-current="page" class="casarte-crumb-current" data-i18n-zh="冰箱详情" data-i18n-en="Refrigerator Details">冰箱详情</span>
+                                </nav>
+                            </div>
+                        </div>
+
+                        <!-- 变体 4：层级过长与溢出 -->
+                        <div class="gallery-panel p-8 space-y-6">
+                            <h3 class="text-base font-bold text-white" data-i18n-zh="层级过长与溢出" data-i18n-en="Overflow & Truncation">层级过长与溢出</h3>
+                            <div class="casarte-crumb-bar w-full py-8 px-6 flex items-center justify-center overflow-x-auto">
+                                <nav aria-label="层级过长与溢出面包屑" class="flex items-center whitespace-nowrap text-sm md:text-base tracking-wide">
+                                    <a href="javascript:void(0)" class="casarte-crumb-link" data-i18n-zh="首页" data-i18n-en="Home">首页</a>
+                                    <span class="casarte-crumb-sep mx-3">&gt;</span>
+                                    <a href="javascript:void(0)" class="casarte-crumb-link" aria-label="展开中间层级">...</a>
+                                    <span class="casarte-crumb-sep mx-3">&gt;</span>
+                                    <a href="javascript:void(0)" class="casarte-crumb-link" data-i18n-zh="厨房电器" data-i18n-en="Kitchen Appliances">厨房电器</a>
+                                    <span class="casarte-crumb-sep mx-3">&gt;</span>
+                                    <span aria-current="page" class="casarte-crumb-current" data-i18n-zh="冰箱详情" data-i18n-en="Refrigerator Details">冰箱详情</span>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 05 内容与层级 ================= -->
+                <section id="module-content-hierarchy" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="内容与层级" data-i18n-en="Content & Hierarchy">内容与层级</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-4">
+                        <ul class="space-y-3 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                            <li data-i18n-zh="使用简短、明确、与页面标题一致的名词，避免“页面”“详情”等无信息量词语单独出现。" data-i18n-en="Use concise, clear nouns matching page titles, and avoid standalone low-information words like 'page' or 'details'.">使用简短、明确、与页面标题一致的名词，避免“页面”“详情”等无信息量词语单独出现。</li>
+                            <li data-i18n-zh="推荐 3–5 项，最多展示 5 项；不要把筛选条件、标签页、弹窗或临时状态写入路径。" data-i18n-en="Recommend 3–5 items with a maximum of 5; do not put filters, tabs, modals, or temporary states into the path.">推荐 3–5 项，最多展示 5 项；不要把筛选条件、标签页、弹窗或临时状态写入路径。</li>
+                            <li data-i18n-zh="层级顺序始终从范围最大到当前位置，不跳级，不重复显示相同名称。" data-i18n-en="Always order levels from broadest scope to current location without skipping levels or repeating names.">层级顺序始终从范围最大到当前位置，不跳级，不重复显示相同名称。</li>
+                            <li data-i18n-zh="当前页名称较长时优先为其保留空间；必要时单行省略，并通过页面标题展示全称。" data-i18n-en="Reserve space for the current page when its name is long; truncate to a single line when needed and show the full name in the page title.">当前页名称较长时优先为其保留空间；必要时单行省略，并通过页面标题展示全称。</li>
+                            <li data-i18n-zh="同一产品统一决定是否显示“首页”，不可在相邻页面随意增减。" data-i18n-en="Decide consistently across the same product whether to display 'Home', without adding or removing it arbitrarily on adjacent pages.">同一产品统一决定是否显示“首页”，不可在相邻页面随意增减。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 使用与验收 ================= -->
+                <section id="module-usage-acceptance" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。" data-i18n-en="Key do's and don'ts for designers and developers during creation and QA.">指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="推荐" data-i18n-en="Recommended">推荐</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="保持路径与信息架构一致" data-i18n-en="Keep the path consistent with information architecture">保持路径与信息架构一致</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="让当前页不可点击" data-i18n-en="Make the current page non-clickable">让当前页不可点击</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="长路径折叠中间层级" data-i18n-en="Collapse intermediate levels for long paths">长路径折叠中间层级</span></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="避免" data-i18n-en="Avoid">避免</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用面包屑表示步骤进度" data-i18n-en="Use breadcrumbs to indicate step progress">用面包屑表示步骤进度</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="把当前页也做成链接" data-i18n-en="Make the current page a link as well">把当前页也做成链接</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="让路径换成多行或任意截断" data-i18n-en="Wrap the path onto multiple lines or truncate arbitrarily">让路径换成多行或任意截断</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
             </div>
 

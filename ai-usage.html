@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-zh="Casarte Design | AI 使用标准" data-i18n-en="Casarte Design | AI Usage Standards">Casarte Design | AI 使用标准</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #0D0D0F;
+            --panel-bg: rgba(22, 22, 26, 0.75);
+            --border-gray: rgba(255, 255, 255, 0.1);
+            --text-gold: #E9BD85;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-deep);
+            color: #F5F5F7;
+            overflow-x: hidden;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 0%, #1E1812 0%, #0D0D0F 70%);
+        }
+
+        .gallery-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--border-gray);
+            border-radius: 0;
+        }
+
+        /* 能力卡片：沿用键盘页 placeholder-box 的描边 + 金色 hover 语言 */
+        .panel-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .panel-card:hover {
+            border-color: rgba(233, 189, 133, 0.45);
+            background: rgba(233, 189, 133, 0.05);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #2A2A30; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-gold); }
+    </style>
+</head>
+
+<body class="antialiased">
+    <div class="ambient-bg"></div>
+
+    <!-- 移动端 Header -->
+    <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
+        <div class="flex items-center">
+            <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="AI 使用标准" data-i18n-en="AI USAGE">AI 使用标准</h1>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white" aria-label="打开目录" data-i18n-aria-label-zh="打开目录" data-i18n-aria-label-en="Open navigation">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <div class="flex h-screen pt-16 md:pt-0">
+        <!-- 侧边栏导航（内容由 haier-nav.js 注入，结构未改动） -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮（结构与键盘页一致，导航脚本会复用它） -->
+                <div class="hidden md:flex items-center mb-8">
+                    <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
+                        <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
+                    </a>
+                </div>
+
+                <!-- 大标题与导语 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="AI 使用标准" data-i18n-en="AI Usage Standards">AI 使用标准</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed"
+                       data-i18n-zh="用于产品立项、能力评估、场景命名与上线验收。AI 命名必须以可验证的感知、决策和体验提升为依据，不以单一算法或营销措辞替代能力证明。"
+                       data-i18n-en="Applied to product initiation, capability assessment, scenario naming, and launch acceptance. AI naming must be grounded in verifiable improvements in perception, decision-making, and experience — never replaced by a single algorithm or marketing language.">
+                        用于产品立项、能力评估、场景命名与上线验收。AI 命名必须以可验证的感知、决策和体验提升为依据，不以单一算法或营销措辞替代能力证明。
+                    </p>
+                </section>
+
+                <!-- ================= 01 AI 产品定义 ================= -->
+                <section id="module-definition" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="AI 产品定义" data-i18n-en="AI Product Definition">AI 产品定义</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10 space-y-4">
+                        <p class="text-base md:text-lg text-gray-200 leading-relaxed"
+                           data-i18n-zh="AI 产品是具备自主感知、自主思考、自主决策与持续进化能力的新一代智能家电，能够直接提升产品核心性能（效率、精度、稳定性等）或用户体验（交互便捷性、个性化、场景适配性等）。"
+                           data-i18n-en="AI products are a new generation of smart appliances with autonomous perception, autonomous reasoning, autonomous decision-making, and continuous evolution. They directly improve core product performance (efficiency, precision, stability, etc.) or user experience (ease of interaction, personalization, scenario adaptability, etc.).">
+                            AI 产品是具备自主感知、自主思考、自主决策与持续进化能力的新一代智能家电，能够直接提升产品核心性能（效率、精度、稳定性等）或用户体验（交互便捷性、个性化、场景适配性等）。
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 能力门槛 ================= -->
+                <section id="module-threshold" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="能力门槛" data-i18n-en="Capability Threshold">能力门槛</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed"
+                               data-i18n-zh="技术基础应调用大模型或垂域模型，实现多模态智能交互，或端云实时 AI 推理、数据反馈与模型迭代。"
+                               data-i18n-en="The technical foundation should invoke large or domain-specific models to enable multimodal intelligent interaction, or real-time on-device / cloud AI inference, data feedback, and model iteration.">
+                                技术基础应调用大模型或垂域模型，实现多模态智能交互，或端云实时 AI 推理、数据反馈与模型迭代。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                        <div class="panel-card p-6 space-y-3">
+                            <span class="block text-sm font-semibold text-[#E9BD85] tracking-wider">01</span>
+                            <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="数据感知" data-i18n-en="Data Perception">数据感知</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed"
+                               data-i18n-zh="采集环境参数、设备状态、用户行为和对象信息等多维数据。"
+                               data-i18n-en="Collect multi-dimensional data such as environmental parameters, device status, user behavior, and object information.">
+                                采集环境参数、设备状态、用户行为和对象信息等多维数据。
+                            </p>
+                        </div>
+
+                        <div class="panel-card p-6 space-y-3">
+                            <span class="block text-sm font-semibold text-[#E9BD85] tracking-wider">02</span>
+                            <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="自然交互" data-i18n-en="Natural Interaction">自然交互</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed"
+                               data-i18n-zh="支持多模态交互，能够识别模糊语义与场景化指令。"
+                               data-i18n-en="Support multimodal interaction and recognize ambiguous semantics and scenario-based commands.">
+                                支持多模态交互，能够识别模糊语义与场景化指令。
+                            </p>
+                        </div>
+
+                        <div class="panel-card p-6 space-y-3">
+                            <span class="block text-sm font-semibold text-[#E9BD85] tracking-wider">03</span>
+                            <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="自主决策" data-i18n-en="Autonomous Decision-Making">自主决策</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed"
+                               data-i18n-zh="基于模型学习用户习惯，自动适配更优运行模式。"
+                               data-i18n-en="Learn user habits from models and automatically adapt to better operating modes.">
+                                基于模型学习用户习惯，自动适配更优运行模式。
+                            </p>
+                        </div>
+
+                        <div class="panel-card p-6 space-y-3">
+                            <span class="block text-sm font-semibold text-[#E9BD85] tracking-wider">04</span>
+                            <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="智能运维" data-i18n-en="Intelligent Operations">智能运维</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed"
+                               data-i18n-zh="支持故障诊断、异常预警、自适应调节与持续迭代。"
+                               data-i18n-en="Support fault diagnosis, anomaly alerts, adaptive adjustment, and continuous iteration.">
+                                支持故障诊断、异常预警、自适应调节与持续迭代。
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 AI 场景分类 ================= -->
+                <section id="module-scenarios" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="AI 场景分类" data-i18n-en="AI Scenario Taxonomy">AI 场景分类</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed"
+                               data-i18n-zh="具体功能应说明感知来源、模型或算法、决策动作及用户价值，并归入以下六类场景之一。"
+                               data-i18n-en="Each feature must state its perception sources, model or algorithm, decision actions, and user value, and be classified into one of the six scenario categories below.">
+                                具体功能应说明感知来源、模型或算法、决策动作及用户价值，并归入以下六类场景之一。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10 divide-y divide-white/10">
+                        <div class="py-6 first:pt-0 last:pb-0 flex items-start gap-6">
+                            <span class="flex-shrink-0 pt-1 text-sm font-semibold text-[#E9BD85] tracking-wider">01</span>
+                            <div class="space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="AI 之眼 · 看懂环境并主动执行" data-i18n-en="AI Vision · Perceive the environment and act autonomously">AI 之眼 · 看懂环境并主动执行</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="结合摄像头图像识别、感知技术与 AI 算法，实时理解场景与对象，自主决策并执行适配方案。"
+                                   data-i18n-en="Combine camera image recognition, sensing technology, and AI algorithms to understand scenes and objects in real time, decide autonomously, and execute adapted plans.">
+                                    结合摄像头图像识别、感知技术与 AI 算法，实时理解场景与对象，自主决策并执行适配方案。
+                                </p>
+                                <p class="text-sm text-gray-400 leading-relaxed"
+                                   data-i18n-zh="典型场景：AI 食材管家、着着洗、懒人送风、AI 防溢锅"
+                                   data-i18n-en="Typical scenarios: AI 食材管家, 着着洗, 懒人送风, AI 防溢锅">
+                                    典型场景：AI 食材管家、着着洗、懒人送风、AI 防溢锅
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="py-6 first:pt-0 last:pb-0 flex items-start gap-6">
+                            <span class="flex-shrink-0 pt-1 text-sm font-semibold text-[#E9BD85] tracking-wider">02</span>
+                            <div class="space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="AI 语音 · 理解上下文并连续对话" data-i18n-en="AI Voice · Understand context and converse continuously">AI 语音 · 理解上下文并连续对话</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="结合 NLP、语音识别与语义理解，实现连续对话、上下文理解、自然语言控制、查询与个性化服务。"
+                                   data-i18n-en="Combine NLP, speech recognition, and semantic understanding to enable continuous dialogue, context awareness, natural-language control, queries, and personalized services.">
+                                    结合 NLP、语音识别与语义理解，实现连续对话、上下文理解、自然语言控制、查询与个性化服务。
+                                </p>
+                                <p class="text-sm text-gray-400 leading-relaxed"
+                                   data-i18n-zh="典型场景：语音食材管理、语音洗衣、语音智控"
+                                   data-i18n-en="Typical scenarios: 语音食材管理, 语音洗衣, 语音智控">
+                                    典型场景：语音食材管理、语音洗衣、语音智控
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="py-6 first:pt-0 last:pb-0 flex items-start gap-6">
+                            <span class="flex-shrink-0 pt-1 text-sm font-semibold text-[#E9BD85] tracking-wider">03</span>
+                            <div class="space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="AI 健康 · 分析多维数据并主动管理" data-i18n-en="AI Health · Analyze multi-dimensional data and manage proactively">AI 健康 · 分析多维数据并主动管理</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="采集环境、食材、人体、水质等数据，实现自主分析、智能调节、主动预警与个性化健康建议。"
+                                   data-i18n-en="Collect environmental, food, human, and water-quality data to enable autonomous analysis, intelligent adjustment, proactive alerts, and personalized health advice.">
+                                    采集环境、食材、人体、水质等数据，实现自主分析、智能调节、主动预警与个性化健康建议。
+                                </p>
+                                <p class="text-sm text-gray-400 leading-relaxed"
+                                   data-i18n-zh="典型场景：AI 净化、AI 健康家、AI 舒适家"
+                                   data-i18n-en="Typical scenarios: AI 净化, AI 健康家, AI 舒适家">
+                                    典型场景：AI 净化、AI 健康家、AI 舒适家
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="py-6 first:pt-0 last:pb-0 flex items-start gap-6">
+                            <span class="flex-shrink-0 pt-1 text-sm font-semibold text-[#E9BD85] tracking-wider">04</span>
+                            <div class="space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="AI 节能 · 持续优化能效" data-i18n-en="AI Energy Saving · Continuously optimize efficiency">AI 节能 · 持续优化能效</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="结合 AI 算法、多传感器与边缘 / 云端计算，学习用户习惯并联动场景，实现自适应低能耗运行。"
+                                   data-i18n-en="Combine AI algorithms, multiple sensors, and edge / cloud computing to learn user habits and coordinate scenarios for adaptive, low-energy operation.">
+                                    结合 AI 算法、多传感器与边缘 / 云端计算，学习用户习惯并联动场景，实现自适应低能耗运行。
+                                </p>
+                                <p class="text-sm text-gray-400 leading-relaxed"
+                                   data-i18n-zh="典型场景：智慧节能、AI 零冷水、AI 节能管家"
+                                   data-i18n-en="Typical scenarios: 智慧节能, AI 零冷水, AI 节能管家">
+                                    典型场景：智慧节能、AI 零冷水、AI 节能管家
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="py-6 first:pt-0 last:pb-0 flex items-start gap-6">
+                            <span class="flex-shrink-0 pt-1 text-sm font-semibold text-[#E9BD85] tracking-wider">05</span>
+                            <div class="space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="AI 降噪 · 感知识别并主动降噪" data-i18n-en="AI Noise Reduction · Sense, identify, and reduce noise proactively">AI 降噪 · 感知识别并主动降噪</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="实时感知并识别设备及环境噪声，动态调控运行状态，实现主动、智能、场景化降噪。"
+                                   data-i18n-en="Sense and identify device and ambient noise in real time, adjust operating status dynamically, and deliver proactive, intelligent, scenario-based noise reduction.">
+                                    实时感知并识别设备及环境噪声，动态调控运行状态，实现主动、智能、场景化降噪。
+                                </p>
+                                <p class="text-sm text-gray-400 leading-relaxed"
+                                   data-i18n-zh="典型场景：AI 直驱降噪"
+                                   data-i18n-en="Typical scenarios: AI 直驱降噪">
+                                    典型场景：AI 直驱降噪
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="py-6 first:pt-0 last:pb-0 flex items-start gap-6">
+                            <span class="flex-shrink-0 pt-1 text-sm font-semibold text-[#E9BD85] tracking-wider">06</span>
+                            <div class="space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="AI 快净 · 学习负载并优化洗涤" data-i18n-en="AI Fast Clean · Learn the load and optimize washing">AI 快净 · 学习负载并优化洗涤</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="感知衣物重量、面料、负载与运行状态，动态优化运动轨迹、转速与摔打力度。"
+                                   data-i18n-en="Sense laundry weight, fabric, load, and operating status to dynamically optimize motion paths, spin speed, and drum impact force.">
+                                    感知衣物重量、面料、负载与运行状态，动态优化运动轨迹、转速与摔打力度。
+                                </p>
+                                <p class="text-sm text-gray-400 leading-relaxed"
+                                   data-i18n-zh="典型场景：AI 快净、自适工况、程序持续优化"
+                                   data-i18n-en="Typical scenarios: AI 快净, 自适工况, 程序持续优化">
+                                    典型场景：AI 快净、自适工况、程序持续优化
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                                <!-- ================= 04 命名与标识决策 ================= -->
+                <section id="module-naming" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="命名与标识决策" data-i18n-en="Naming & Marking Decisions">命名与标识决策</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10 space-y-8">
+                        <div class="flex items-start gap-5">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-none bg-[#E9BD85]/15 text-[#E9BD85] text-sm font-bold flex items-center justify-center">1</span>
+                            <div class="space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="是否产生可验证的体验提升？" data-i18n-en="Does it deliver a verifiable experience improvement?">是否产生可验证的体验提升？</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="验证核心性能或交互、个性化、场景适配是否真实提升。"
+                                   data-i18n-en="Verify whether core performance, interaction, personalization, or scenario adaptability is genuinely improved.">
+                                    验证核心性能或交互、个性化、场景适配是否真实提升。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-5">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-none bg-[#E9BD85]/15 text-[#E9BD85] text-sm font-bold flex items-center justify-center">2</span>
+                            <div class="space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="是否满足 AI 能力门槛？" data-i18n-en="Does it meet the AI capability threshold?">是否满足 AI 能力门槛？</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="证明感知、交互、决策、进化或运维能力链路，而非只展示算法。"
+                                   data-i18n-en="Demonstrate the chain of perception, interaction, decision-making, evolution, or operations — not merely an algorithm on display.">
+                                    证明感知、交互、决策、进化或运维能力链路，而非只展示算法。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-5">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-none bg-[#E9BD85]/15 text-[#E9BD85] text-sm font-bold flex items-center justify-center">3</span>
+                            <div class="space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="是否属于明确的 AI 场景？" data-i18n-en="Does it belong to a defined AI scenario?">是否属于明确的 AI 场景？</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="归入六类场景，并说明数据、模型、决策与用户价值。"
+                                   data-i18n-en="Classify it into one of the six scenarios and explain the data, model, decision, and user value.">
+                                    归入六类场景，并说明数据、模型、决策与用户价值。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-5">
+                            <span class="flex-shrink-0 w-8 h-8 rounded-none bg-[#E9BD85]/15 text-[#E9BD85] text-sm font-bold flex items-center justify-center">4</span>
+                            <div class="space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="否则按智慧功能表达" data-i18n-en="Otherwise, express it as a smart feature">否则按智慧功能表达</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="使用原功能图标与“AI + 功能名称”，不得使用或仿造 AI 专属标识。"
+                                   data-i18n-en="Use the original feature icon with “AI + feature name”; do not use or imitate AI-exclusive marks.">
+                                    使用原功能图标与“AI + 功能名称”，不得使用或仿造 AI 专属标识。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ================= 05 上线验收 ================= -->
+                <section id="module-launch" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="上线验收" data-i18n-en="Launch Acceptance">上线验收</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-4">
+                        <ul class="space-y-3 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                            <li data-i18n-zh="场景名称与实际能力一致，不夸大自主性、智能程度或持续进化能力。" data-i18n-en="Scenario naming matches actual capability; do not overstate autonomy, intelligence, or continuous evolution.">场景名称与实际能力一致，不夸大自主性、智能程度或持续进化能力。</li>
+                            <li data-i18n-zh="能够明确说明数据来源、模型或算法、决策动作和用户价值。" data-i18n-en="Clearly state data sources, model or algorithm, decision actions, and user value.">能够明确说明数据来源、模型或算法、决策动作和用户价值。</li>
+                            <li data-i18n-zh="AI 状态可被用户理解，并提供必要的反馈、控制与退出路径。" data-i18n-en="AI status is understandable to users, with necessary feedback, control, and exit paths.">AI 状态可被用户理解，并提供必要的反馈、控制与退出路径。</li>
+                            <li data-i18n-zh="视觉标识与产品能力等级、屏幕位置和功能层级相匹配。" data-i18n-en="Visual marks match the product's capability level, screen position, and functional hierarchy.">视觉标识与产品能力等级、屏幕位置和功能层级相匹配。</li>
+                            <li data-i18n-zh="已完成智慧场景负责人及 UX Lab 对应审核。" data-i18n-en="Reviewed and approved by the smart scenario owner and the UX Lab.">已完成智慧场景负责人及 UX Lab 对应审核。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 使用与验收 ================= -->
+                <section id="module-best-practices" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="用可验证的体验提升定义 AI 价值" data-i18n-en="Define AI value through verifiable experience improvement">用可验证的体验提升定义 AI 价值</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="同时说明感知、模型、决策和结果" data-i18n-en="Explain perception, model, decision, and result together">同时说明感知、模型、决策和结果</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="能力变化时同步更新命名与标识" data-i18n-en="Update naming and marks when capability changes">能力变化时同步更新命名与标识</span></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="仅因使用算法就命名为 AI 场景" data-i18n-en="Naming a scenario AI merely because an algorithm is used">仅因使用算法就命名为 AI 场景</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用 AI 包装固定程序或普通自动化" data-i18n-en="Wrapping fixed programs or ordinary automation as AI">用 AI 包装固定程序或普通自动化</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="省略用户控制、反馈与退出机制" data-i18n-en="Omitting user control, feedback, and exit mechanisms">省略用户控制、反馈与退出机制</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
+                <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- 导航脚本负责：侧边栏注入、返回主页、语言切换、主题覆盖 -->
+    <script src="haier-nav.js"></script>
+</body>
+</html>

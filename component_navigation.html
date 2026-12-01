@@ -3,16 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 导航" data-i18n-en="Casarte Design | Navigation">Casarte Design | 导航</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
             --border-gray: rgba(255, 255, 255, 0.1);
             --text-gold: #E9BD85;
+            /* 统一单位基准：横向 416px × 96px，桌面端基准等比缩小 10%（240 * 0.9 / 416） */
+            --unit-scale: 0.519231;
+        }
+
+        @media (max-width: 1023px) {
+            :root {
+                --unit-scale: 0.432;
+            }
         }
 
         body {
@@ -37,6 +45,23 @@
             border-radius: 0;
         }
 
+        /* 严格按同一单位 (--unit-scale) 换算宽高，保证旋转与跨层级尺寸统一 */
+        .nav-unit-box {
+            flex: 0 0 auto;
+            width: calc(var(--w) * var(--unit-scale));
+            height: calc(var(--h) * var(--unit-scale));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-unit-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -50,38 +75,309 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="导航 NAVIGATION" data-i18n-en="NAVIGATION">导航 NAVIGATION</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <!-- 侧边栏导航（保持原样不动） -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与说明 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="导航" data-i18n-en="NAVIGATION">导航</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="全局与层级导航用于引导用户在不同模块与功能视图之间有序切换。在卡萨帝触控界面中，导航需保证入口稳定、选中状态清晰，并在多层级与深浅材质下保持一致的触控体验。" data-i18n-en="Global and hierarchical navigation guides users smoothly across modules and views with clear active states and consistent touch feedback.">
+                        全局与层级导航用于引导用户在不同模块与功能视图之间有序切换。在卡萨帝触控界面中，导航需保证入口稳定、选中状态清晰，并在多层级与深浅材质下保持一致的触控体验。
                     </p>
-                </div>
+                </section>
+
+                <!-- ================= 01 概览与何时使用 ================= -->
+                <section id="module-overview" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览与何时使用" data-i18n-en="Overview & When to Use">概览与何时使用</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="统筹应用与家电屏幕的核心导航入口，确保用户随时感知当前位置与可达层级。" data-i18n-en="Coordinates core navigation entries across apps and appliance displays so users always know their current location and hierarchy.">统筹应用与家电屏幕的核心导航入口，确保用户随时感知当前位置与可达层级。</p>
+                        </div>
+                    </div>
+
+                    <!-- 01 全景概览图 -->
+                    <div class="w-full aspect-[1364/511] bg-black/30 flex items-center justify-center p-8 overflow-hidden">
+                        <img src="assets/component_navigation/component_navigation-1.png" alt="component_navigation-1" class="w-full h-full object-contain">
+                    </div>
+
+                    <!-- 何时使用 -->
+                    <div class="gallery-panel p-8 space-y-3">
+                        <h3 class="text-lg font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="用于 App、家电触控屏及嵌入式界面的全局导航，承载 1–4 个稳定的一级入口。超过 4 个时，应重组信息架构或将低频内容移至独立页面。局部同级内容使用标签页，上下文动作使用菜单，单次操作使用按钮。" data-i18n-en="Used for global navigation across apps, appliance touchscreens, and embedded interfaces carrying 1–4 stable primary entries. If more than 4, restructure information architecture or move low-frequency items to dedicated pages. Use tabs for local peer content, menus for contextual actions, and buttons for single actions.">
+                            用于 App、家电触控屏及嵌入式界面的全局导航，承载 1–4 个稳定的一级入口。超过 4 个时，应重组信息架构或将低频内容移至独立页面。局部同级内容使用标签页，上下文动作使用菜单，单次操作使用按钮。
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 组件构成 ================= -->
+                <section id="module-component-structure" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件构成" data-i18n-en="Component Structure">组件构成</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="一个导航项由交互热区、可选图标、文字标签和选中指示组成。整组导航还包括承载容器与项目间分隔关系。" data-i18n-en="A navigation item consists of a touch target, optional icon, text label, and selection indicator, together with a container and spacing between items.">
+                                一个导航项由交互热区、可选图标、文字标签和选中指示组成。整组导航还包括承载容器与项目间分隔关系。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10 space-y-8">
+                        <!-- 1920 × 440 比例占位图 -->
+                        <div class="w-full aspect-[1920/440] bg-black/30 flex items-center justify-center overflow-hidden">
+                            <img src="assets/component_navigation/component_navigation-2.png" alt="component_navigation-2" class="w-full h-full object-contain">
+                        </div>
+
+                        <!-- 3 个小模块：1.一级导航、2.二级导航、3.三级导航 -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white/[0.03] border border-white/10 p-6 space-y-2">
+                                <div class="text-sm font-bold text-[#E9BD85]" data-i18n-zh="1.一级导航" data-i18n-en="1. Primary Navigation">1.一级导航</div>
+                                <p class="text-xs text-gray-300 leading-relaxed" data-i18n-zh="承载全局核心模块入口，支持竖向、横向及无边框形态，选中项以香槟金光泽与指示线高亮。" data-i18n-en="Carries core global module entries across vertical, horizontal, and borderless layouts with champagne gold active indicators.">承载全局核心模块入口，支持竖向、横向及无边框形态，选中项以香槟金光泽与指示线高亮。</p>
+                            </div>
+                            <div class="bg-white/[0.03] border border-white/10 p-6 space-y-2">
+                                <div class="text-sm font-bold text-[#E9BD85]" data-i18n-zh="2.二级导航" data-i18n-en="2. Secondary Navigation">2.二级导航</div>
+                                <p class="text-xs text-gray-300 leading-relaxed" data-i18n-zh="位于一级模块内部，用于切换子分类或功能视图，采用清晰文本标签与底部金线指示当前项。" data-i18n-en="Located inside primary modules to switch subcategories or sub-views using clear text labels and a bottom gold indicator.">位于一级模块内部，用于切换子分类或功能视图，采用清晰文本标签与底部金线指示当前项。</p>
+                            </div>
+                            <div class="bg-white/[0.03] border border-white/10 p-6 space-y-2">
+                                <div class="text-sm font-bold text-[#E9BD85]" data-i18n-zh="3.三级导航" data-i18n-en="3. Tertiary Navigation">3.三级导航</div>
+                                <p class="text-xs text-gray-300 leading-relaxed" data-i18n-zh="用于细分程序、模式或细粒度视图切换，以中心高亮文字与柔和暖金光晕突出当前焦点。" data-i18n-en="Used for fine-grained program or mode switching, highlighting the active label with crisp typography and warm gold glow.">用于细分程序、模式或细粒度视图切换，以中心高亮文字与柔和暖金光晕突出当前焦点。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 组件样式 ================= -->
+                <section id="module-component-styles" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件样式" data-i18n-en="Component Styles">组件样式</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="按导航层级呈现卡萨帝深棕与香槟金视觉体系下的标准组件样式。" data-i18n-en="Presents standard navigation styles across levels under Casarte dark brown and champagne gold visual aesthetics.">按导航层级呈现卡萨帝深棕与香槟金视觉体系下的标准组件样式。</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-10">
+                        <!-- 中模块 1：1.一级导航（4 个小模块，图片上下居中对齐、名称底部对齐、严格同单位缩放并等比缩小10%） -->
+                        <div class="gallery-panel p-8 md:p-10 space-y-6">
+                            <h3 class="text-lg font-bold text-white" data-i18n-zh="1.一级导航" data-i18n-en="1. Primary Navigation">1.一级导航</h3>
+                            <div class="bg-[#0D0D0F] border border-white/10 p-8 md:p-10">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
+                                    <!-- 小模块 1：竖向（横向 416×96 旋转 90° -> 96×416） -->
+                                    <div class="flex flex-col justify-between items-center">
+                                        <div class="w-full h-[240px] flex items-center justify-center">
+                                            <div class="nav-unit-box" style="--w: 96px; --h: 416px;">
+                                                <img src="assets/component_navigation/component_navigation-3.png" alt="component_navigation-3">
+                                            </div>
+                                        </div>
+                                        <span class="mt-4 text-xs text-gray-300 tracking-wide" data-i18n-zh="竖向" data-i18n-en="Vertical">竖向</span>
+                                    </div>
+
+                                    <!-- 小模块 2：横向（416×96） -->
+                                    <div class="flex flex-col justify-between items-center">
+                                        <div class="w-full h-[240px] flex items-center justify-center">
+                                            <div class="nav-unit-box" style="--w: 416px; --h: 96px;">
+                                                <img src="assets/component_navigation/component_navigation-4.png" alt="component_navigation-4">
+                                            </div>
+                                        </div>
+                                        <span class="mt-4 text-xs text-gray-300 tracking-wide" data-i18n-zh="横向" data-i18n-en="Horizontal">横向</span>
+                                    </div>
+
+                                    <!-- 小模块 3：竖向-无边框（横向 416×96 旋转 90° -> 96×416） -->
+                                    <div class="flex flex-col justify-between items-center">
+                                        <div class="w-full h-[240px] flex items-center justify-center">
+                                            <div class="nav-unit-box" style="--w: 96px; --h: 416px;">
+                                                <img src="assets/component_navigation/component_navigation-5.png" alt="component_navigation-5">
+                                            </div>
+                                        </div>
+                                        <span class="mt-4 text-xs text-gray-300 tracking-wide" data-i18n-zh="竖向-无边框" data-i18n-en="Vertical - Borderless">竖向-无边框</span>
+                                    </div>
+
+                                    <!-- 小模块 4：横向-无边框（416×96） -->
+                                    <div class="flex flex-col justify-between items-center">
+                                        <div class="w-full h-[240px] flex items-center justify-center">
+                                            <div class="nav-unit-box" style="--w: 416px; --h: 96px;">
+                                                <img src="assets/component_navigation/component_navigation-6.png" alt="component_navigation-6">
+                                            </div>
+                                        </div>
+                                        <span class="mt-4 text-xs text-gray-300 tracking-wide" data-i18n-zh="横向-无边框" data-i18n-en="Horizontal - Borderless">横向-无边框</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 中模块 2：2.二级导航（基准 508×96，同单位等比缩小10%，左右居中） -->
+                        <div class="gallery-panel p-8 md:p-10 space-y-6">
+                            <h3 class="text-lg font-bold text-white" data-i18n-zh="2.二级导航" data-i18n-en="2. Secondary Navigation">2.二级导航</h3>
+                            <div class="bg-[#0D0D0F] border border-white/10 p-8 md:p-10 flex items-center justify-center overflow-x-auto">
+                                <div class="nav-unit-box" style="--w: 508px; --h: 96px;">
+                                    <img src="assets/component_navigation/component_navigation-7.png" alt="component_navigation-7">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 中模块 3：3.三级导航（基准 1728×80，同单位等比缩小10%，左右居中） -->
+                        <div class="gallery-panel p-8 md:p-10 space-y-6">
+                            <h3 class="text-lg font-bold text-white" data-i18n-zh="3.三级导航" data-i18n-en="3. Tertiary Navigation">3.三级导航</h3>
+                            <div class="bg-[#0D0D0F] border border-white/10 p-8 md:p-10 flex items-center justify-center overflow-x-auto">
+                                <div class="nav-unit-box" style="--w: 1728px; --h: 80px;">
+                                    <img src="assets/component_navigation/component_navigation-8.png" alt="component_navigation-8">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 04 一级导航组件规格 ================= -->
+                <section id="module-primary-specs" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="一级导航组件规格" data-i18n-en="Primary Navigation Specifications">一级导航组件规格</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="根据界面密度、观看距离和输入方式选择小号、常规或大号规格。导航项应等宽或按统一规则分配空间，交互热区不得小于建议最小值。" data-i18n-en="Choose small, regular, or large specifications based on interface density, viewing distance, and input method. Allocate space evenly or by unified rules, keeping touch targets above minimums.">
+                                根据界面密度、观看距离和输入方式选择小号、常规或大号规格。导航项应等宽或按统一规则分配空间，交互热区不得小于建议最小值。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4" data-i18n-zh="规格" data-i18n-en="Size">规格</th>
+                                    <th class="p-4" data-i18n-zh="项目宽度" data-i18n-en="Item Width">项目宽度</th>
+                                    <th class="p-4" data-i18n-zh="最小交互热区" data-i18n-en="Min Touch Target">最小交互热区</th>
+                                    <th class="p-4" data-i18n-zh="图标尺寸" data-i18n-en="Icon Size">图标尺寸</th>
+                                    <th class="p-4" data-i18n-zh="适用场景" data-i18n-en="Use Cases">适用场景</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="小号" data-i18n-en="Small">小号</td>
+                                    <td class="p-4">64 dp</td>
+                                    <td class="p-4">64 × 64 dp</td>
+                                    <td class="p-4">40 × 40 dp</td>
+                                    <td class="p-4" data-i18n-zh="近距、小尺寸或高密度界面" data-i18n-en="Close viewing, compact screens, or high-density UI">近距、小尺寸或高密度界面</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="常规" data-i18n-en="Regular">常规</td>
+                                    <td class="p-4">80 dp</td>
+                                    <td class="p-4">80 × 80 dp</td>
+                                    <td class="p-4">50 × 50 dp</td>
+                                    <td class="p-4" data-i18n-zh="App 与常规家电触控屏" data-i18n-en="Apps and standard appliance touchscreens">App 与常规家电触控屏</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="大号" data-i18n-en="Large">大号</td>
+                                    <td class="p-4">96 dp</td>
+                                    <td class="p-4">96 × 96 dp</td>
+                                    <td class="p-4">60 × 60 dp</td>
+                                    <td class="p-4" data-i18n-zh="远距观看、旋钮或遥控器输入" data-i18n-en="Far viewing, rotary knob, or remote control input">远距观看、旋钮或遥控器输入</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 05 内容与排序 ================= -->
+                <section id="module-content-order" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="内容与排序" data-i18n-en="Content & Ordering">内容与排序</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-4">
+                        <ul class="space-y-3 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                            <li data-i18n-zh="按用户任务、价值与使用频率排序，最重要或最常用的入口优先。" data-i18n-en="Order by user tasks, value, and frequency, prioritizing the most important or frequently used entry points.">按用户任务、价值与使用频率排序，最重要或最常用的入口优先。</li>
+                            <li data-i18n-zh="入口名称、图标和顺序在不同页面与明暗模式间保持稳定。" data-i18n-en="Keep entry names, icons, and order stable across pages and light/dark modes.">入口名称、图标和顺序在不同页面与明暗模式间保持稳定。</li>
+                            <li data-i18n-zh="不要把按钮、开关、提醒数量或临时状态当作新的导航目的地。" data-i18n-en="Do not treat buttons, switches, badge counts, or temporary states as new navigation destinations.">不要把按钮、开关、提醒数量或临时状态当作新的导航目的地。</li>
+                            <li data-i18n-zh="仅在确有高价值快捷入口时增加项目；任何被折叠或隐藏的入口都应在主界面提供可发现的替代路径。" data-i18n-en="Add items only for high-value shortcuts; provide discoverable alternatives in the main UI for any collapsed or hidden entries.">仅在确有高价值快捷入口时增加项目；任何被折叠或隐藏的入口都应在主界面提供可发现的替代路径。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 可访问性 ================= -->
+                <section id="module-accessibility" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="可访问性" data-i18n-en="Accessibility">可访问性</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-4">
+                        <ul class="space-y-3 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                            <li data-i18n-zh="文字和图标对背景保持足够对比度" data-i18n-en="Maintain sufficient contrast for text and icons against backgrounds">文字和图标对背景保持足够对比度</li>
+                            <li data-i18n-zh="纯图标收起态提供可朗读名称和可见提示。" data-i18n-en="Provide accessible labels and visible hints for icon-only collapsed states.">纯图标收起态提供可朗读名称和可见提示。</li>
+                            <li data-i18n-zh="支持键盘、旋钮或方向键按视觉顺序移动，并能清楚辨认焦点。" data-i18n-en="Support keyboard, rotary knob, or arrow navigation in visual order with clearly recognizable focus.">支持键盘、旋钮或方向键按视觉顺序移动，并能清楚辨认焦点。</li>
+                            <li data-i18n-zh="系统放大字体时热区等比放大" data-i18n-en="Scale touch targets proportionally when system font size enlarges">系统放大字体时热区等比放大</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 07 使用与验收 ================= -->
+                <section id="module-usage-acceptance" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">07</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。" data-i18n-en="Key do's and don'ts for designers and developers during creation and QA.">指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="一级导航每组保持 2–4个高价值入口" data-i18n-en="Keep 2–4 high-value entries per group in primary navigation">一级导航每组保持 2–4个高价值入口</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="让当前位置在任何状态下都清晰可见" data-i18n-en="Keep the current location clearly visible in all states">让当前位置在任何状态下都清晰可见</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="在横向与纵向之间按屏幕条件切换" data-i18n-en="Switch between horizontal and vertical layouts based on screen conditions">在横向与纵向之间按屏幕条件切换</span></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="塞入超过 4 个入口或缩小热区" data-i18n-en="Pack more than 4 entries or shrink touch targets">塞入超过 4 个入口或缩小热区</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="只靠颜色表示选中与焦点" data-i18n-en="Rely solely on color to indicate selection and focus">只靠颜色表示选中与焦点</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
             </div>
 

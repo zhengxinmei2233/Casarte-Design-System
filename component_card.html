@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 卡片" data-i18n-en="Casarte Design | Card">Casarte Design | 卡片</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
             --border-gray: rgba(255, 255, 255, 0.1);
             --text-gold: #E9BD85;
+            --card-fill: rgba(128, 114, 98, 0.6);
+            --card-selected-border: #E9BD85;
         }
 
         body {
@@ -37,6 +39,31 @@
             border-radius: 0;
         }
 
+        /* 卡萨帝卡片控件样式 */
+        .cs-card {
+            background-color: var(--card-fill);
+            border-radius: 0;
+            border: 1px solid transparent;
+        }
+
+        .cs-card-selected {
+            background-color: var(--card-fill);
+            border-radius: 0;
+            border: 1px solid var(--card-selected-border);
+        }
+
+        .cs-card-unselected {
+            background-color: var(--card-fill);
+            border-radius: 0;
+            border: 1px solid transparent;
+        }
+
+        .cs-group-card-unselected {
+            transform: scale(0.9);
+            transform-origin: left center;
+            margin-right: -28px;
+        }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -50,22 +77,23 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="卡片 CARD" data-i18n-en="CARD">卡片</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white" aria-label="打开菜单">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
         <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
+            <div id="card-page-root" class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
                 <!-- 顶部返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
@@ -73,15 +101,371 @@
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与英文对照 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="卡片" data-i18n-en="CARD">卡片</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="卡片适合承载能独立理解、重复排列的信息，例如设备、场景与内容推荐。先确定用户需要了解什么，再决定卡片需要哪些区域。" data-i18n-en="Cards suit self-contained, repeatable information such as devices, scenes, and recommendations. Identify what users need to know first, then decide which zones the card requires.">
+                        卡片适合承载能独立理解、重复排列的信息，例如设备、场景与内容推荐。先确定用户需要了解什么，再决定卡片需要哪些区域。
                     </p>
-                </div>
+                </section>
+
+                <!-- ================= 01 概览与何时使用 ================= -->
+                <section id="module-overview" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览与何时使用" data-i18n-en="Overview & When to Use">概览与何时使用</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="通过独立容器组织设备状态、场景入口与内容摘要，提升多对象浏览与选择效率。" data-i18n-en="Organize device states, scene entry points, and content summaries in self-contained containers for efficient scanning and selection.">通过独立容器组织设备状态、场景入口与内容摘要，提升多对象浏览与选择效率。</p>
+                        </div>
+                    </div>
+
+                    <!-- 01 全景概览图（比例参考键盘页 01 模块） -->
+                    <div class="w-full aspect-[1364/511] bg-black/30 flex items-center justify-center p-8 overflow-hidden">
+                        <img src="assets/component_card/component_card-1.png" alt="component_card-1" class="w-full h-full object-contain">
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-3">
+                        <h3 class="text-lg font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="需要独立展示设备、场景或内容摘要，并让用户快速浏览同类对象时使用卡片。一张卡片聚焦一个主题，根据任务选择合适的呈现方式。" data-i18n-en="Use cards when presenting independent summaries of devices, scenes, or content so users can quickly browse similar items. Each card focuses on one topic and chooses a presentation suited to the task.">
+                            需要独立展示设备、场景或内容摘要，并让用户快速浏览同类对象时使用卡片。一张卡片聚焦一个主题，根据任务选择合适的呈现方式。
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 组件构成 ================= -->
+                <section id="module-structure" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件构成" data-i18n-en="Structure">组件构成</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="卡片由标题区、内容区及可选的图片与操作区组成。按需组合，保持内容层级清晰。" data-i18n-en="A card consists of a header zone, content zone, and optional image and action zones. Combine as needed while keeping content hierarchy clear.">
+                                卡片由标题区、内容区及可选的图片与操作区组成。按需组合，保持内容层级清晰。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                            <!-- 左侧卡萨帝卡片组成示意 -->
+                            <div class="lg:col-span-6 bg-black/30 border border-white/10 p-6">
+                                <div class="cs-card-selected overflow-hidden">
+                                    <!-- 1. 图片 -->
+                                    <div class="h-36 bg-white/5 border-b border-white/10 flex items-center justify-center text-sm text-gray-300" data-i18n-zh="图片" data-i18n-en="Image">
+                                        图片
+                                    </div>
+                                    <!-- 2. 标题区 + 3. 内容区 -->
+                                    <div class="p-5 space-y-2 border-b border-white/15">
+                                        <div class="text-base font-semibold text-white" data-i18n-zh="标题" data-i18n-en="Title">标题</div>
+                                        <div class="text-sm text-gray-200" data-i18n-zh="关键数值、说明或摘要" data-i18n-en="Key metrics, description, or summary">关键数值、说明或摘要</div>
+                                    </div>
+                                    <!-- 4. 操作区 -->
+                                    <div class="px-5 py-3.5 text-sm font-medium text-[#E9BD85]" data-i18n-zh="操作 / 可选" data-i18n-en="Action / Optional">
+                                        操作 / 可选
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 右侧构成说明 -->
+                            <div class="lg:col-span-6 space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <span class="w-7 h-7 bg-[#807262]/60 border border-[#E9BD85]/60 text-[#E9BD85] text-sm font-semibold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <div>
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="图片" data-i18n-en="Image">图片</h3>
+                                        <p class="text-sm text-gray-300 mt-1 leading-relaxed" data-i18n-zh="可选。用于识别内容，同组保持统一比例。" data-i18n-en="Optional. Used to identify content; keep consistent aspect ratios within the same group.">可选。用于识别内容，同组保持统一比例。</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <span class="w-7 h-7 bg-[#807262]/60 border border-[#E9BD85]/60 text-[#E9BD85] text-sm font-semibold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <div>
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="标题区" data-i18n-en="Header Zone">标题区</h3>
+                                        <p class="text-sm text-gray-300 mt-1 leading-relaxed" data-i18n-zh="说明卡片对象，可补充简短状态。" data-i18n-en="Identifies the card subject, with optional concise status.">说明卡片对象，可补充简短状态。</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <span class="w-7 h-7 bg-[#807262]/60 border border-[#E9BD85]/60 text-[#E9BD85] text-sm font-semibold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <div>
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="内容区" data-i18n-en="Content Zone">内容区</h3>
+                                        <p class="text-sm text-gray-300 mt-1 leading-relaxed" data-i18n-zh="呈现关键数值、说明或摘要，保留必要单位。" data-i18n-en="Presents key metrics, descriptions, or summaries with necessary units.">呈现关键数值、说明或摘要，保留必要单位。</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <span class="w-7 h-7 bg-[#807262]/60 border border-[#E9BD85]/60 text-[#E9BD85] text-sm font-semibold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                    <div>
+                                        <h3 class="text-base font-bold text-white" data-i18n-zh="操作区" data-i18n-en="Action Zone">操作区</h3>
+                                        <p class="text-sm text-gray-300 mt-1 leading-relaxed" data-i18n-zh="可选。提供一个主要操作，无操作时省略。" data-i18n-en="Optional. Provides one primary action; omit when no action is needed.">可选。提供一个主要操作，无操作时省略。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 组件规格 ================= -->
+                <section id="module-specs" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件规格" data-i18n-en="Specifications">组件规格</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="根据界面密度、观看距离和输入方式选择小号、常规或大号规格，常规为 TFT 默认规格。材质按内容密度选择，尺寸变化不压缩关键内容与操作热区。" data-i18n-en="Choose small, regular, or large specifications based on UI density, viewing distance, and input method; regular is the default TFT spec. Select surface density by content density without compressing key content or touch targets.">
+                                根据界面密度、观看距离和输入方式选择小号、常规或大号规格，常规为 TFT 默认规格。材质按内容密度选择，尺寸变化不压缩关键内容与操作热区。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-8">
+                        <!-- 选中状态 / 未选中状态 卡萨帝卡片示意 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-black/30 border border-white/10 p-6 flex flex-col items-center justify-center space-y-4">
+                                <div class="w-full max-w-[360px] h-44 cs-card-selected p-6 flex flex-col justify-center">
+                                    <div class="text-lg font-bold text-white" data-i18n-zh="信息卡片" data-i18n-en="Info Card">信息卡片</div>
+                                    <div class="text-sm text-gray-200 mt-1.5" data-i18n-zh="适合数据、设置与长文本" data-i18n-en="Suited for data, settings, and longer copy">适合数据、设置与长文本</div>
+                                </div>
+                                <div class="text-sm font-medium text-[#E9BD85]" data-i18n-zh="选中状态" data-i18n-en="Selected">选中状态</div>
+                            </div>
+
+                            <div class="bg-black/30 border border-white/10 p-6 flex flex-col items-center justify-center space-y-4">
+                                <div class="w-full max-w-[360px] h-44 cs-card-unselected p-6 flex flex-col justify-center">
+                                    <div class="text-lg font-bold text-white" data-i18n-zh="概览卡片" data-i18n-en="Overview Card">概览卡片</div>
+                                    <div class="text-sm text-gray-200 mt-1.5" data-i18n-zh="适合设备概览与简短状态" data-i18n-en="Suited for device overview and brief status">适合设备概览与简短状态</div>
+                                </div>
+                                <div class="text-sm font-medium text-gray-300" data-i18n-zh="未选中状态" data-i18n-en="Unselected">未选中状态</div>
+                            </div>
+                        </div>
+
+                        <!-- 规格参数表 -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm text-gray-300">
+                                <thead>
+                                    <tr class="border-b border-gray-800 text-white bg-white/5">
+                                        <th class="p-4" data-i18n-zh="规格" data-i18n-en="Size">规格</th>
+                                        <th class="p-4" data-i18n-zh="选中卡片尺寸" data-i18n-en="Selected Card Size">选中卡片尺寸</th>
+                                        <th class="p-4" data-i18n-zh="未选中卡片尺寸" data-i18n-en="Unselected Card Size">未选中卡片尺寸</th>
+                                        <th class="p-4" data-i18n-zh="卡片组间距" data-i18n-en="Card Group Spacing">卡片组间距</th>
+                                        <th class="p-4" data-i18n-zh="最小交互热区" data-i18n-en="Min Touch Target">最小交互热区</th>
+                                        <th class="p-4" data-i18n-zh="适用场景" data-i18n-en="Applicable Scenarios">适用场景</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800/50">
+                                    <tr>
+                                        <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="小号" data-i18n-en="Small">小号</td>
+                                        <td class="p-4">352 × 256 dp</td>
+                                        <td class="p-4">320 × 224 dp</td>
+                                        <td class="p-4">16 dp</td>
+                                        <td class="p-4">44 × 44 dp</td>
+                                        <td class="p-4" data-i18n-zh="近距、小尺寸或高密度 TFT 界面" data-i18n-en="Close range, small screens, or high-density TFT UI">近距、小尺寸或高密度 TFT 界面</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="常规" data-i18n-en="Regular">常规</td>
+                                        <td class="p-4">512 × 304 dp</td>
+                                        <td class="p-4">480 × 272 dp</td>
+                                        <td class="p-4">24 dp</td>
+                                        <td class="p-4">48 × 48 dp</td>
+                                        <td class="p-4" data-i18n-zh="常规家电 TFT 触控界面的默认规格" data-i18n-en="Default spec for standard appliance TFT touchscreens">常规家电 TFT 触控界面的默认规格</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="大号" data-i18n-en="Large">大号</td>
+                                        <td class="p-4">640 × 384 dp</td>
+                                        <td class="p-4">608 × 352 dp</td>
+                                        <td class="p-4">32 dp</td>
+                                        <td class="p-4">56 × 56 dp</td>
+                                        <td class="p-4" data-i18n-zh="远距观看、旋钮或遥控器输入" data-i18n-en="Far-distance viewing, knob or remote input">远距观看、旋钮或遥控器输入</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="卡片宽度由栅格决定，高度随内容自适应；同组统一规格，静态卡片不要求交互热区，包含操作时不得小于对应最小值。" data-i18n-en="Card width is determined by the grid while height adapts to content; keep size consistent within a group. Static cards do not require touch targets, while interactive cards must not fall below the minimum target.">
+                            卡片宽度由栅格决定，高度随内容自适应；同组统一规格，静态卡片不要求交互热区，包含操作时不得小于对应最小值。
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 04 网格与分组 ================= -->
+                <section id="module-grid" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="网格与分组" data-i18n-en="Grid & Grouping">网格与分组</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="屏幕划分网格后，左侧先独立划出返回键操作区，右侧再放置卡片组。卡片组默认有一个选中卡片与其余未选中卡片，最右侧卡片需溢出屏幕边缘以提示向右滑动查看更多。" data-i18n-en="After dividing the screen into a grid, allocate a dedicated back-action zone on the left first and place the card group on the right. Keep one card selected by default and the others unselected, with the rightmost card overflowing the screen edge to cue horizontal scrolling.">
+                                屏幕划分网格后，左侧先独立划出返回键操作区，右侧再放置卡片组。卡片组默认有一个选中卡片与其余未选中卡片，最右侧卡片需溢出屏幕边缘以提示向右滑动查看更多。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-8">
+                        <!-- 卡萨帝网格分区与横向溢出示意 -->
+                        <div class="bg-black/30 border border-white/10 p-6 space-y-5 overflow-hidden">
+                            <div class="flex items-center justify-between text-xs text-gray-400">
+                                <span data-i18n-zh="左侧返回键网格区 + 右侧卡片组（默认首张选中，右侧边缘溢出提示滑动）" data-i18n-en="Left Back Zone + Right Card Group (Default First Selected, Right Edge Overflow Cue)">左侧返回键网格区 + 右侧卡片组（默认首张选中，右侧边缘溢出提示滑动）</span>
+                                <span class="text-[#E9BD85]">10.11</span>
+                            </div>
+
+                            <div class="flex items-stretch gap-5 overflow-hidden">
+                                <!-- 左侧返回键独立网格区 -->
+                                <div class="w-16 md:w-20 h-44 bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5 text-white/85" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                                    </svg>
+                                </div>
+
+                                <!-- 右侧卡片组：默认一张选中，其余未选中整体缩小10%，最右侧溢出屏幕 -->
+                                <div class="flex items-center gap-5 min-w-0 flex-1 overflow-hidden">
+                                    <div class="w-72 md:w-80 h-44 cs-card-selected p-5 flex flex-col justify-between shrink-0">
+                                        <span class="text-xs font-medium text-[#E9BD85]" data-i18n-zh="默认选中" data-i18n-en="Selected by Default">默认选中</span>
+                                        <div class="space-y-1">
+                                            <div class="text-base font-bold text-white" data-i18n-zh="当前主卡片" data-i18n-en="Primary Card">当前主卡片</div>
+                                            <div class="text-xs text-gray-200" data-i18n-zh="位于卡片组起始位置并高亮边框" data-i18n-en="Positioned at the start of the group with gold border">位于卡片组起始位置并高亮边框</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="w-72 md:w-80 h-44 cs-card-unselected cs-group-card-unselected p-5 flex flex-col justify-between shrink-0">
+                                        <span class="text-xs text-gray-300" data-i18n-zh="未选中" data-i18n-en="Unselected">未选中</span>
+                                        <div class="space-y-1">
+                                            <div class="text-base font-semibold text-white" data-i18n-zh="后续卡片 02" data-i18n-en="Following Card 02">后续卡片 02</div>
+                                            <div class="text-xs text-gray-200" data-i18n-zh="整体缩小10%并保持未选中样式" data-i18n-en="Scaled 10% smaller in unselected style">整体缩小10%并保持未选中样式</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="w-72 md:w-80 h-44 cs-card-unselected cs-group-card-unselected p-5 flex flex-col justify-between shrink-0">
+                                        <span class="text-xs text-gray-300" data-i18n-zh="溢出提示" data-i18n-en="Overflow Cue">溢出提示</span>
+                                        <div class="space-y-1">
+                                            <div class="text-base font-semibold text-white" data-i18n-zh="更多卡片内容" data-i18n-en="More Content">更多卡片内容</div>
+                                            <div class="text-xs text-gray-200" data-i18n-zh="整体缩小10%，提示向右滑动" data-i18n-en="Scaled 10% smaller to cue right swipe">整体缩小10%，提示向右滑动</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="w-72 md:w-80 h-44 cs-card-unselected cs-group-card-unselected p-5 flex flex-col justify-between shrink-0 -mr-28 md:-mr-40">
+                                        <span class="text-xs text-gray-300" data-i18n-zh="未选中溢出" data-i18n-en="Unselected Overflow">未选中溢出</span>
+                                        <div class="space-y-1">
+                                            <div class="text-base font-semibold text-white" data-i18n-zh="延伸卡片 04" data-i18n-en="Extended Card 04">延伸卡片 04</div>
+                                            <div class="text-xs text-gray-200" data-i18n-zh="进一步溢出屏幕右边界展示滑动形态" data-i18n-en="Further overflows right edge to show scroll cue">进一步溢出屏幕右边界展示滑动形态</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 卡萨帝网格分组规范说明 -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-black/30 border border-white/10 p-6 space-y-2">
+                                <h3 class="text-base font-bold text-[#E9BD85]" data-i18n-zh="1. 左侧返回键优先分格" data-i18n-en="1. Left Back Zone First">1. 左侧返回键优先分格</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="在屏幕网格中先划出左侧返回键区域，再分配右侧卡片组宽度，避免卡片遮挡或挤压返回热区。" data-i18n-en="Carve out the left back-key grid area first before allocating the right card group so cards never crowd or overlap back touch targets.">在屏幕网格中先划出左侧返回键区域，再分配右侧卡片组宽度，避免卡片遮挡或挤压返回热区。</p>
+                            </div>
+
+                            <div class="bg-black/30 border border-white/10 p-6 space-y-2">
+                                <h3 class="text-base font-bold text-[#E9BD85]" data-i18n-zh="2. 默认单张选中态" data-i18n-en="2. Single Default Selection">2. 默认单张选中态</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="进入页面或分组时，卡片组默认保留一张选中卡片，其余卡片保持未选中状态，焦点清晰可控。" data-i18n-en="On entry, keep one card selected by default while others remain unselected so focus is clear and predictable.">进入页面或分组时，卡片组默认保留一张选中卡片，其余卡片保持未选中状态，焦点清晰可控。</p>
+                            </div>
+
+                            <div class="bg-black/30 border border-white/10 p-6 space-y-2">
+                                <h3 class="text-base font-bold text-[#E9BD85]" data-i18n-zh="3. 右侧卡片自然溢出" data-i18n-en="3. Right-Edge Card Overflow">3. 右侧卡片自然溢出</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="当存在可横向浏览的后续卡片时，最右侧未选中卡片需部分溢出屏幕右边界，让用户直观感知向右滑动还有内容。" data-i18n-en="When additional cards exist horizontally, let the rightmost unselected card overflow the right edge so users immediately see more content to swipe right.">当存在可横向浏览的后续卡片时，最右侧未选中卡片需部分溢出屏幕右边界，让用户直观感知向右滑动还有内容。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 05 内容状态与边界 ================= -->
+                <section id="module-states" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="内容状态与边界" data-i18n-en="Content States & Boundaries">内容状态与边界</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="布局在等待、空白与异常时依然稳定；反馈出现在受影响的区域。" data-i18n-en="Layout stays stable during loading, empty, and error states; feedback appears within the affected area.">
+                                布局在等待、空白与异常时依然稳定；反馈出现在受影响的区域。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- 加载中 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="h-44 cs-card-unselected p-6 flex flex-col justify-center gap-4">
+                                <div class="h-2.5 w-28 bg-white/20"></div>
+                                <div class="h-2.5 w-full bg-white/15"></div>
+                                <div class="h-2.5 w-3/4 bg-white/15"></div>
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="加载中" data-i18n-en="Loading">加载中</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="骨架保留内容结构与卡片高度。刷新时保留原数据，标识更新中。" data-i18n-en="Skeleton preserves content structure and card height. Keep existing data during refresh with an updating indicator.">骨架保留内容结构与卡片高度。刷新时保留原数据，标识更新中。</p>
+                            </div>
+                        </div>
+
+                        <!-- 内容为空 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="h-44 cs-card-unselected p-6 flex flex-col items-center justify-center text-center gap-2">
+                                <div class="w-8 h-8 border border-white/40 text-white flex items-center justify-center text-base">+</div>
+                                <div class="text-sm font-medium text-white" data-i18n-zh="暂无设备" data-i18n-en="No Devices">暂无设备</div>
+                                <div class="text-xs text-gray-200" data-i18n-zh="添加后在这里查看" data-i18n-en="Add devices to view them here">添加后在这里查看</div>
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="内容为空" data-i18n-en="Empty">内容为空</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="说明为空的原因，给出下一步。区分首次使用与筛选无结果。" data-i18n-en="Explain why it is empty and provide the next step. Distinguish first-time use from empty filter results.">说明为空的原因，给出下一步。区分首次使用与筛选无结果。</p>
+                            </div>
+                        </div>
+
+                        <!-- 异常或不可用 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="h-44 cs-card-unselected p-6 flex flex-col items-center justify-center text-center gap-2">
+                                <div class="w-8 h-8 border border-[#E9BD85] text-[#E9BD85] flex items-center justify-center text-base font-bold">!</div>
+                                <div class="text-sm font-medium text-white" data-i18n-zh="设备离线" data-i18n-en="Device Offline">设备离线</div>
+                                <div class="text-xs text-gray-200" data-i18n-zh="请检查电源与网络" data-i18n-en="Please check power and network">请检查电源与网络</div>
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="异常或不可用" data-i18n-en="Error or Unavailable">异常或不可用</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="说明原因与恢复方式，仅禁用相关操作。保留状态可读性，不淡化整张卡片。" data-i18n-en="State the cause and recovery steps, disabling only related actions. Keep status legible without dimming the entire card.">说明原因与恢复方式，仅禁用相关操作。保留状态可读性，不淡化整张卡片。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 使用与验收 ================= -->
+                <section id="module-best-practices" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。" data-i18n-en="Key recommendations and items to avoid for designers and developers during creation and QA.">指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="一张卡片聚焦一个对象，优先呈现关键状态与参数" data-i18n-en="Focus each card on one object, prioritizing key status and parameters">一张卡片聚焦一个对象，优先呈现关键状态与参数</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="卡片边缘对齐栅格，跨列与沟槽保持一致" data-i18n-en="Align card edges to the grid with consistent column spans and gutters">卡片边缘对齐栅格，跨列与沟槽保持一致</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="加载、空白和异常时保留布局，并说明原因与下一步" data-i18n-en="Preserve layout during loading, empty, and error states, explaining cause and next steps">加载、空白和异常时保留布局，并说明原因与下一步</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="在目标 TFT 上验证可读性、触控热区与长文本" data-i18n-en="Verify legibility, touch targets, and long copy on target TFT displays">在目标 TFT 上验证可读性、触控热区与长文本</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="将无关内容堆入同一卡片，或反复嵌套容器" data-i18n-en="Stuff unrelated content into one card or nest containers repeatedly">将无关内容堆入同一卡片，或反复嵌套容器</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="随意改变卡片宽度" data-i18n-en="Arbitrarily alter card width">随意改变卡片宽度</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用透明度表达离线，或只用颜色区分状态" data-i18n-en="Use opacity to indicate offline status or rely solely on color to distinguish states">用透明度表达离线，或只用颜色区分状态</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="为容纳内容缩小热区、截断关键参数，或仅在悬停时显示操作" data-i18n-en="Shrink touch targets, truncate key parameters, or hide actions until hover just to fit content">为容纳内容缩小热区、截断关键参数，或仅在悬停时显示操作</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
             </div>
 
@@ -94,5 +478,28 @@
 
     <!-- 引入统一导航脚本 -->
     <script src="haier-nav.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const root = document.getElementById('card-page-root');
+            if (!root) return;
+
+            const applyCardLang = () => {
+                const lang = localStorage.getItem('haier-guideline-language') || 'zh';
+                root.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach((el) => {
+                    el.textContent = el.dataset[lang === 'zh' ? 'i18nZh' : 'i18nEn'];
+                });
+            };
+
+            applyCardLang();
+            window.addEventListener('storage', applyCardLang);
+
+            const toggleBtn = document.getElementById('language-switcher');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    setTimeout(applyCardLang, 50);
+                });
+            }
+        });
+    </script>
 </body>
 </html>

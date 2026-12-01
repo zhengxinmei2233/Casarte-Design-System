@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="module-num text-3xl text-[#E9BD85]">01</span>
                     <div>
                         <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="单选按钮概览" data-i18n-en="Overview & When to Use">单选按钮概览</h2>
-                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="单选框是用于在一组互斥选项中让用户选择唯一答案的交互组件。卡萨帝多终端统一提供清晰的选中与未选中视觉反馈及颜色语义规范。" data-i18n-en="A radio button is an interactive component that allows the user to select a single option from a set of mutually exclusive choices.">单选框是用于在一组互斥选项中让用户选择唯一答案的交互组件[cite: 4]。卡萨帝多终端统一提供清晰的选中与未选中视觉反馈及颜色语义规范。</p>
+                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="单选框是用于在一组互斥选项中让用户选择唯一答案的交互组件。卡萨帝多终端统一提供清晰的选中与未选中视觉反馈及颜色语义规范。" data-i18n-en="A radio button is an interactive component that allows the user to select a single option from a set of mutually exclusive choices.">单选框是用于在一组互斥选项中让用户选择唯一答案的交互组件。卡萨帝多终端统一提供清晰的选中与未选中视觉反馈及颜色语义规范。</p>
                     </div>
                 </div>
 
@@ -74,73 +74,73 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">02</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font">状态与样式</h2>
-                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font">选中状态和可用状态分别表达。单选框没有半选态，也不能通过再次点击清空；需要“无”时将其设为明确选项[cite: 4]。</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="状态与样式" data-i18n-en="States & Styles">状态与样式</h2>
+                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="选中状态和可用状态分别表达。单选框没有半选态，也不能通过再次点击清空；需要“无”时将其设为明确选项。" data-i18n-en="Selection state and availability state are expressed separately. Radio buttons have no indeterminate state and cannot be cleared by clicking again; provide an explicit 'None' option when needed.">选中状态和可用状态分别表达。单选框没有半选态，也不能通过再次点击清空；需要“无”时将其设为明确选项。</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- 默认 -->
                     <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
-                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font">默认</div>
+                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="默认" data-i18n-en="Default">默认</div>
                         <div class="flex items-center gap-3 py-2">
                             <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"></div>
-                            <span class="text-sm text-white btn-custom-font">示例选项</span>
+                            <span class="text-sm text-white btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
                         </div>
                     </div>
                     <!-- 选中 -->
                     <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
-                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font">选中</div>
+                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="选中" data-i18n-en="Selected">选中</div>
                         <div class="flex items-center gap-3 py-2">
                             <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center">
                                 <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full"></div>
                             </div>
-                            <span class="text-sm text-white btn-custom-font">示例选项</span>
+                            <span class="text-sm text-white btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
                         </div>
                     </div>
                     <!-- 悬停示意 -->
                     <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
-                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font">悬停示意</div>
+                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="悬停示意" data-i18n-en="Hover">悬停示意</div>
                         <div class="flex items-center gap-3 py-2">
                             <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"></div>
-                            <span class="text-sm text-white btn-custom-font">示例选项</span>
+                            <span class="text-sm text-white btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
                         </div>
                     </div>
                     <!-- 按下示意 (完美还原截图中的半透明扩散发光晕圈 + 金色实心内点) -->
                     <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
-                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font">按下示意</div>
+                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="按下示意" data-i18n-en="Pressed">按下示意</div>
                         <div class="flex items-center gap-3 py-2">
                             <div class="w-7 h-7 rounded-full bg-[#E9BD85]/15 flex items-center justify-center">
                                 <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center bg-[#2B231D]">
                                     <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full"></div>
                                 </div>
                             </div>
-                            <span class="text-sm text-white btn-custom-font">示例选项</span>
+                            <span class="text-sm text-white btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
                         </div>
                     </div>
                     <!-- 禁用未选 -->
                     <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30 opacity-40">
-                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font">禁用未选</div>
+                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="禁用未选" data-i18n-en="Disabled (Unselected)">禁用未选</div>
                         <div class="flex items-center gap-3 py-2">
                             <div class="w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center"></div>
-                            <span class="text-sm text-gray-400 btn-custom-font">示例选项</span>
+                            <span class="text-sm text-gray-400 btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
                         </div>
                     </div>
                     <!-- 禁用已选 -->
                     <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30 opacity-40">
-                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font">禁用已选</div>
+                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="禁用已选" data-i18n-en="Disabled (Selected)">禁用已选</div>
                         <div class="flex items-center gap-3 py-2">
                             <div class="w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center">
                                 <div class="w-2.5 h-2.5 bg-gray-500 rounded-full"></div>
                             </div>
-                            <span class="text-sm text-gray-400 btn-custom-font">示例选项</span>
+                            <span class="text-sm text-gray-400 btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="p-4 bg-white/5 border border-white/10 rounded-none text-xs text-gray-300 leading-relaxed btn-custom-font">
-                    <span class="text-[#E9BD85] font-bold">提示：</span>
-                    <span>悬停、按下可根据实际场景选用。错误提示放在组下方，说明如何修正；运行锁定需保留已选内点与当前值。</span>
+                    <span class="text-[#E9BD85] font-bold" data-i18n-zh="提示：" data-i18n-en="Note: ">提示：</span>
+                    <span data-i18n-zh="悬停、按下可根据实际场景选用。错误提示放在组下方，说明如何修正；运行锁定需保留已选内点与当前值。" data-i18n-en="Hover and pressed states can be used depending on the scenario. Place error messages below the group with instructions on how to fix them; keep the selected inner dot and current value visible when locked during operation.">悬停、按下可根据实际场景选用。错误提示放在组下方，说明如何修正；运行锁定需保留已选内点与当前值。</span>
                 </div>
             </section>
 
@@ -151,8 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">03</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font">类型与交互</h2>
-                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font">针对基础单选与按钮式单选在智能家电交互上的差异化布局规范。</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="类型与交互" data-i18n-en="Types & Interaction">类型与交互</h2>
+                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="针对基础单选与按钮式单选在智能家电交互上的差异化布局规范。" data-i18n-en="Differentiated layout specifications for standard radio buttons and button-style radio controls in smart appliance interactions.">针对基础单选与按钮式单选在智能家电交互上的差异化布局规范。</p>
                     </div>
                 </div>
 
@@ -160,8 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <!-- 基础单选 -->
                     <div class="gallery-panel p-8 space-y-6 rounded-none border border-white/5 bg-black/30">
                         <div class="space-y-2">
-                            <h3 class="text-lg font-bold text-white btn-custom-font">基础单选</h3>
-                            <p class="text-xs text-gray-400 btn-custom-font">短标签横排；整段文字与圆点共同构成点击区域。</p>
+                            <h3 class="text-lg font-bold text-white btn-custom-font" data-i18n-zh="基础单选" data-i18n-en="Standard Radio">基础单选</h3>
+                            <p class="text-xs text-gray-400 btn-custom-font" data-i18n-zh="短标签横排；整段文字与圆点共同构成点击区域。" data-i18n-en="Short labels arranged horizontally; both the label text and circular indicator form the clickable hit area.">短标签横排；整段文字与圆点共同构成点击区域。</p>
                         </div>
                         <div class="flex items-center gap-8 py-4" id="interactive-basic-radio">
                             <label class="flex items-center gap-2.5 cursor-pointer select-none group">
@@ -169,21 +169,21 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <div class="w-5 h-5 rounded-full border-2 border-gray-500 group-hover:border-[#E9BD85] flex items-center justify-center transition-colors">
                                     <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full hidden"></div>
                                 </div>
-                                <span class="text-sm text-gray-300 group-hover:text-white btn-custom-font">1次</span>
+                                <span class="text-sm text-gray-300 group-hover:text-white btn-custom-font" data-i18n-zh="1次" data-i18n-en="1x">1次</span>
                             </label>
                             <label class="flex items-center gap-2.5 cursor-pointer select-none group">
                                 <input type="radio" name="demo-basic" value="2" checked class="hidden">
                                 <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center transition-colors">
                                     <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full"></div>
                                 </div>
-                                <span class="text-sm text-white font-bold btn-custom-font">2次</span>
+                                <span class="text-sm text-white font-bold btn-custom-font" data-i18n-zh="2次" data-i18n-en="2x">2次</span>
                             </label>
                             <label class="flex items-center gap-2.5 cursor-pointer select-none group">
                                 <input type="radio" name="demo-basic" value="3" class="hidden">
                                 <div class="w-5 h-5 rounded-full border-2 border-gray-500 group-hover:border-[#E9BD85] flex items-center justify-center transition-colors">
                                     <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full hidden"></div>
                                 </div>
-                                <span class="text-sm text-gray-300 group-hover:text-white btn-custom-font">3次</span>
+                                <span class="text-sm text-gray-300 group-hover:text-white btn-custom-font" data-i18n-zh="3次" data-i18n-en="3x">3次</span>
                             </label>
                         </div>
                     </div>
@@ -191,21 +191,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     <!-- 按钮式单选 -->
                     <div class="gallery-panel p-8 space-y-6 rounded-none border border-white/5 bg-black/30">
                         <div class="space-y-2">
-                            <h3 class="text-lg font-bold text-white btn-custom-font">按钮式单选</h3>
-                            <p class="text-xs text-gray-400 btn-custom-font">用于短小、同等权重的档位；保持单选语义，窄屏改为纵排。</p>
+                            <h3 class="text-lg font-bold text-white btn-custom-font" data-i18n-zh="按钮式单选" data-i18n-en="Button Radio">按钮式单选</h3>
+                            <p class="text-xs text-gray-400 btn-custom-font" data-i18n-zh="用于短小、同等权重的档位；保持单选语义，窄屏改为纵排。" data-i18n-en="Used for short, equal-weight levels; maintains single-selection semantics and stacks vertically on narrow screens.">用于短小、同等权重的档位；保持单选语义，窄屏改为纵排。</p>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-2" id="interactive-button-radio">
                             <button type="button" data-val="auto" style="width: 100%; aspect-ratio: 254 / 88;" class="bg-[#30271E] border-2 border-[#E9BD85] text-white text-xs font-bold text-center rounded-none flex items-center justify-center gap-2 transition-all shadow-md btn-custom-font">
-                                <div class="w-4 h-4 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"><div class="w-2 h-2 bg-[#E9BD85] rounded-full"></div></div>自动
+                                <div class="w-4 h-4 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"><div class="w-2 h-2 bg-[#E9BD85] rounded-full"></div></div><span data-i18n-zh="自动" data-i18n-en="Auto">自动</span>
                             </button>
                             <button type="button" data-val="low" style="width: 100%; aspect-ratio: 254 / 88;" class="bg-black/20 border-2 border-gray-600 text-gray-300 text-xs text-center rounded-none hover:border-gray-400 transition-all flex items-center justify-center gap-2 btn-custom-font">
-                                <div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div>低
+                                <div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div><span data-i18n-zh="低" data-i18n-en="Low">低</span>
                             </button>
                             <button type="button" data-val="mid" style="width: 100%; aspect-ratio: 254 / 88;" class="bg-black/20 border-2 border-gray-600 text-gray-300 text-xs text-center rounded-none hover:border-gray-400 transition-all flex items-center justify-center gap-2 btn-custom-font">
-                                <div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div>中
+                                <div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div><span data-i18n-zh="中" data-i18n-en="Mid">中</span>
                             </button>
                             <button type="button" data-val="high" style="width: 100%; aspect-ratio: 254 / 88;" class="bg-black/20 border-2 border-gray-600 text-gray-300 text-xs text-center rounded-none hover:border-gray-400 transition-all flex items-center justify-center gap-2 btn-custom-font">
-                                <div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div>高
+                                <div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div><span data-i18n-zh="高" data-i18n-en="High">高</span>
                             </button>
                         </div>
                     </div>
@@ -219,8 +219,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">04</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font">组成与尺寸</h2>
-                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font">结构由组标题、圆形指示器、选项标签、可选说明和交互热区组成。说明与标签左对齐，多行内容顶对齐；热区之间不得重叠。</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="组成与尺寸" data-i18n-en="Anatomy & Dimensions">组成与尺寸</h2>
+                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="结构由组标题、圆形指示器、选项标签、可选说明和交互热区组成。说明与标签左对齐，多行内容顶对齐；热区之间不得重叠。" data-i18n-en="Composed of a group title, circular indicator, option label, optional description, and touch target. Descriptions align left with labels, multi-line content aligns to top, and touch targets must not overlap.">结构由组标题、圆形指示器、选项标签、可选说明和交互热区组成。说明与标签左对齐，多行内容顶对齐；热区之间不得重叠。</p>
                     </div>
                 </div>
 
@@ -229,26 +229,26 @@ document.addEventListener('DOMContentLoaded', () => {
                         <table class="spec-table">
                             <thead>
                                 <tr>
-                                    <th class="btn-custom-font">要素</th>
-                                    <th class="btn-custom-font">尺寸规格</th>
-                                    <th class="btn-custom-font">应用规则</th>
+                                    <th class="btn-custom-font" data-i18n-zh="要素" data-i18n-en="Element">要素</th>
+                                    <th class="btn-custom-font" data-i18n-zh="尺寸规格" data-i18n-en="Dimensions">尺寸规格</th>
+                                    <th class="btn-custom-font" data-i18n-zh="应用规则" data-i18n-en="Usage Rules">应用规则</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="font-bold text-white btn-custom-font">指示器</td>
-                                    <td class="btn-custom-font">外圈：22 × 22 dp；选中内点：12 × 12 dp</td>
-                                    <td class="btn-custom-font">选中状态使用实心圆点，避免用勾替代，以免与复选框的多选语义混淆。</td>
+                                    <td class="font-bold text-white btn-custom-font" data-i18n-zh="指示器" data-i18n-en="Indicator">指示器</td>
+                                    <td class="btn-custom-font" data-i18n-zh="外圈：22 × 22 dp；选中内点：12 × 12 dp" data-i18n-en="Outer ring: 22 × 22 dp; Selected inner dot: 12 × 12 dp">外圈：22 × 22 dp；选中内点：12 × 12 dp</td>
+                                    <td class="btn-custom-font" data-i18n-zh="选中状态使用实心圆点，避免用勾替代，以免与复选框的多选语义混淆。" data-i18n-en="Use a solid inner dot for the selected state rather than a checkmark to avoid confusion with multi-select checkboxes.">选中状态使用实心圆点，避免用勾替代，以免与复选框的多选语义混淆。</td>
                                 </tr>
                                 <tr>
-                                    <td class="font-bold text-white btn-custom-font">标签与说明</td>
-                                    <td class="btn-custom-font">标签字号：20-24；说明字号：18-20</td>
-                                    <td class="btn-custom-font">TFT 建议标签字号不小于 16 dp，远场场景按真实屏幕验证可读性。</td>
+                                    <td class="font-bold text-white btn-custom-font" data-i18n-zh="标签与说明" data-i18n-en="Label & Description">标签与说明</td>
+                                    <td class="btn-custom-font" data-i18n-zh="标签字号：20-24；说明字号：18-20" data-i18n-en="Label font size: 20–24; Description font size: 18–20">标签字号：20-24；说明字号：18-20</td>
+                                    <td class="btn-custom-font" data-i18n-zh="TFT 建议标签字号不小于 16 dp，远场场景按真实屏幕验证可读性。" data-i18n-en="Recommended minimum label font size on TFT displays is 16 dp; verify legibility on actual screens for far-field scenarios.">TFT 建议标签字号不小于 16 dp，远场场景按真实屏幕验证可读性。</td>
                                 </tr>
                                 <tr>
-                                    <td class="font-bold text-white btn-custom-font">热区</td>
-                                    <td class="btn-custom-font">最小热区：44 × 44 dp</td>
-                                    <td class="btn-custom-font">家电触控建议热区高度为 48-56 dp。</td>
+                                    <td class="font-bold text-white btn-custom-font" data-i18n-zh="热区" data-i18n-en="Touch Target">热区</td>
+                                    <td class="btn-custom-font" data-i18n-zh="最小热区：44 × 44 dp" data-i18n-en="Minimum touch target: 44 × 44 dp">最小热区：44 × 44 dp</td>
+                                    <td class="btn-custom-font" data-i18n-zh="家电触控建议热区高度为 48-56 dp。" data-i18n-en="Recommended touch target height for home appliance touchscreens is 48–56 dp.">家电触控建议热区高度为 48-56 dp。</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -263,8 +263,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">05</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font">交互与反馈规则</h2>
-                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font">明确选择结果的生效时机，并让界面状态与设备真实状态保持一致。</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="交互与反馈规则" data-i18n-en="Interaction & Feedback Rules">交互与反馈规则</h2>
+                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="明确选择结果的生效时机，并让界面状态与设备真实状态保持一致。" data-i18n-en="Clarify when selection results take effect and keep UI states synchronized with actual device states.">明确选择结果的生效时机，并让界面状态与设备真实状态保持一致。</p>
                     </div>
                 </div>
 
@@ -273,26 +273,26 @@ document.addEventListener('DOMContentLoaded', () => {
                         <table class="spec-table">
                             <thead>
                                 <tr>
-                                    <th class="btn-custom-font">维度</th>
-                                    <th class="btn-custom-font">规则说明</th>
+                                    <th class="btn-custom-font" data-i18n-zh="维度" data-i18n-en="Dimension">维度</th>
+                                    <th class="btn-custom-font" data-i18n-zh="规则说明" data-i18n-en="Rule Description">规则说明</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="font-bold text-white btn-custom-font">选择切换</td>
-                                    <td class="btn-custom-font">选择新选项时立即取消同组旧选项；再次点击当前项保持选中，不提供取消选中的空状态。</td>
+                                    <td class="font-bold text-white btn-custom-font" data-i18n-zh="选择切换" data-i18n-en="Selection Switching">选择切换</td>
+                                    <td class="btn-custom-font" data-i18n-zh="选择新选项时立即取消同组旧选项；再次点击当前项保持选中，不提供取消选中的空状态。" data-i18n-en="Selecting a new option immediately deselects the previous option in the same group; clicking the currently active option keeps it selected, with no empty unselected state.">选择新选项时立即取消同组旧选项；再次点击当前项保持选中，不提供取消选中的空状态。</td>
                                 </tr>
                                 <tr>
-                                    <td class="font-bold text-white btn-custom-font">生效方式</td>
-                                    <td class="btn-custom-font">低风险设置可选择后立即生效；启动程序或高风险操作必须通过独立按钮确认。页面需明确说明采用哪种方式。</td>
+                                    <td class="font-bold text-white btn-custom-font" data-i18n-zh="生效方式" data-i18n-en="Application Timing">生效方式</td>
+                                    <td class="btn-custom-font" data-i18n-zh="低风险设置可选择后立即生效；启动程序或高风险操作必须通过独立按钮确认。页面需明确说明采用哪种方式。" data-i18n-en="Low-risk settings may take effect immediately upon selection; starting a program or high-risk actions must require confirmation via a separate button. Clearly indicate which mode applies on the page.">低风险设置可选择后立即生效；启动程序或高风险操作必须通过独立按钮确认。页面需明确说明采用哪种方式。</td>
                                 </tr>
                                 <tr>
-                                    <td class="font-bold text-white btn-custom-font">同步反馈</td>
-                                    <td class="btn-custom-font">选择后立即更新界面[cite: 4]；设备响应超过 300 ms 时显示“正在应用”并阻止重复操作。成功后确认结果，失败则恢复原值并说明原因。</td>
+                                    <td class="font-bold text-white btn-custom-font" data-i18n-zh="同步反馈" data-i18n-en="Sync Feedback">同步反馈</td>
+                                    <td class="btn-custom-font" data-i18n-zh="选择后立即更新界面；设备响应超过 300 ms 时显示“正在应用”并阻止重复操作。成功后确认结果，失败则恢复原值并说明原因。" data-i18n-en="Update the UI immediately upon selection; if device response exceeds 300 ms, display 'Applying...' and block duplicate actions. Confirm the result on success, or revert to the previous value and explain the cause on failure.">选择后立即更新界面；设备响应超过 300 ms 时显示“正在应用”并阻止重复操作。成功后确认结果，失败则恢复原值并说明原因。</td>
                                 </tr>
                                 <tr>
-                                    <td class="font-bold text-white btn-custom-font">不可用状态</td>
-                                    <td class="btn-custom-font">离线、童锁或运行限制导致选项不可用时，保留其位置并说明原因。当前选择失效时要求用户重新选择，不自动替换。</td>
+                                    <td class="font-bold text-white btn-custom-font" data-i18n-zh="不可用状态" data-i18n-en="Unavailable State">不可用状态</td>
+                                    <td class="btn-custom-font" data-i18n-zh="离线、童锁或运行限制导致选项不可用时，保留其位置并说明原因。当前选择失效时要求用户重新选择，不自动替换。" data-i18n-en="When an option is unavailable due to offline status, child lock, or operational limits, preserve its position and state the reason. If the current selection becomes invalid, prompt the user to reselect rather than auto-replacing it.">离线、童锁或运行限制导致选项不可用时，保留其位置并说明原因。当前选择失效时要求用户重新选择，不自动替换。</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -307,27 +307,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">07</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font">使用与验收</h2>
-                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="使用与验收" data-i18n-en="Best Practices & QA">使用与验收</h2>
+                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Core guardrails for designers and engineering teams during UI implementation and QA handoff.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                     </div>
                 </div>
 
                 <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                         <div class="space-y-4">
-                            <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font">✓ 推荐</h3>
+                            <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font">同组只放同一维度且彼此互斥的选项</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font">保留当前选中项，并直接说明禁用原因</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font">使用独立按钮启动程序或设置</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="同组只放同一维度且彼此互斥的选项" data-i18n-en="Include only mutually exclusive options of the same dimension within a group">同组只放同一维度且彼此互斥的选项</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="保留当前选中项，并直接说明禁用原因" data-i18n-en="Preserve the current selection and clearly explain why disabled options are unavailable">保留当前选中项，并直接说明禁用原因</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="使用独立按钮启动程序或设置" data-i18n-en="Use a separate button to start a program or apply settings">使用独立按钮启动程序或设置</span></li>
                             </ul>
                         </div>
                         <div class="space-y-4">
-                            <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font">✕ 避免</h3>
+                            <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 避免" data-i18n-en="✕ Don't">✕ 避免</h3>
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font">将程序、温度和附加功能混在同一组</span></li>
-                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font">点击选项后立即启动高风险设备任务</span></li>
-                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font">使用半选态或无提示地替换用户选择</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="将程序、温度和附加功能混在同一组" data-i18n-en="Mix programs, temperatures, and add-on features in the same group">将程序、温度和附加功能混在同一组</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="点击选项后立即启动高风险设备任务" data-i18n-en="Start high-risk appliance tasks immediately upon clicking an option">点击选项后立即启动高风险设备任务</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="使用半选态或无提示地替换用户选择" data-i18n-en="Use an indeterminate state or replace user selections without notice">使用半选态或无提示地替换用户选择</span></li>
                             </ul>
                         </div>
                     </div>
@@ -377,12 +377,18 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.addEventListener('click', () => {
                 buttons.forEach(b => {
                     b.className = "bg-black/20 border-2 border-gray-600 text-gray-300 text-xs text-center rounded-none hover:border-gray-400 transition-all flex items-center justify-center gap-2 btn-custom-font";
-                    const text = b.textContent.trim();
-                    b.innerHTML = `<div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div>${text}`;
+                    const span = b.querySelector('span');
+                    const zh = span ? span.dataset.i18nZh : b.textContent.trim();
+                    const en = span ? span.dataset.i18nEn : b.textContent.trim();
+                    const currentText = span ? span.textContent : b.textContent.trim();
+                    b.innerHTML = `<div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div><span data-i18n-zh="${zh}" data-i18n-en="${en}">${currentText}</span>`;
                 });
                 btn.className = "bg-[#30271E] border-2 border-[#E9BD85] text-white text-xs font-bold text-center rounded-none flex items-center justify-center gap-2 transition-all shadow-md btn-custom-font";
-                const text = btn.textContent.trim();
-                btn.innerHTML = `<div class="w-4 h-4 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"><div class="w-2 h-2 bg-[#E9BD85] rounded-full"></div></div>${text}`;
+                const span = btn.querySelector('span');
+                const zh = span ? span.dataset.i18nZh : btn.textContent.trim();
+                const en = span ? span.dataset.i18nEn : btn.textContent.trim();
+                const currentText = span ? span.textContent : btn.textContent.trim();
+                btn.innerHTML = `<div class="w-4 h-4 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"><div class="w-2 h-2 bg-[#E9BD85] rounded-full"></div></div><span data-i18n-zh="${zh}" data-i18n-en="${en}">${currentText}</span>`;
             });
         });
     }

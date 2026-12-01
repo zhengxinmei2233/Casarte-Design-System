@@ -3,16 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 图片轮播规范" data-i18n-en="Casarte Design | Image Carousel Specification">Casarte Design | 图片轮播规范</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
             --border-gray: rgba(255, 255, 255, 0.1);
             --text-gold: #E9BD85;
+        }
+
+        * {
+            border-radius: 0px !important;
         }
 
         body {
@@ -34,7 +38,388 @@
             backdrop-filter: blur(40px);
             -webkit-backdrop-filter: blur(40px);
             border: 1px solid var(--border-gray);
-            border-radius: 0;
+        }
+
+        .image-doc {
+            color: #F5F5F7;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+        .image-doc * { box-sizing: border-box; }
+        .image-doc p { margin: 0; color: #D1D5DB; overflow-wrap: anywhere; }
+        .image-doc button { font: inherit; cursor: pointer; }
+
+        .image-doc .im-note { margin-top: 20px; font-size: 12px; line-height: 22px; color: #9CA3AF; }
+
+        .ic-demo-board {
+            padding: 24px;
+            border: none;
+            background: rgba(13, 13, 15, 0.45);
+        }
+        .ic-example {
+            min-width: 0;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .ic-carousel {
+            position: relative;
+            min-width: 0;
+            width: 100%;
+            --index: 0;
+            --total: 3;
+            --indicator-color: #FFFFFF;
+            --indicator-muted: rgba(255, 255, 255, 0.35);
+        }
+
+        .ic-window {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #16161A;
+            border: none;
+            touch-action: pan-y;
+        }
+
+        .ic-track {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            transform: translateX(calc(var(--index) * -100%));
+            transition: transform 280ms cubic-bezier(.34, .69, .1, 1);
+        }
+
+        .ic-slide {
+            position: relative;
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .ic-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            user-select: none;
+        }
+
+        .ic-fallback-card {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(22, 22, 26, 0.94) 55%, rgba(119, 103, 91, 0.14) 100%);
+            pointer-events: none;
+        }
+        .ic-fallback-card .ic-tag {
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 2px 8px;
+            margin-bottom: 10px;
+        }
+        .ic-fallback-card .ic-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+        .ic-fallback-card .ic-desc {
+            font-size: 12px;
+            color: #D1D5DB;
+            max-width: 420px;
+        }
+
+        /* 3. 左右切换按键：可点击为 #807262 60% 透明度 + 白箭头，hover 边框与箭头变 #FFDAAA；不可点击为 #77675B 40% 透明度 + #666666 箭头 */
+        .ic-arrow {
+            position: absolute;
+            top: 50%;
+            z-index: 3;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            padding: 8px;
+            border: 1px solid transparent;
+            background: rgba(128, 114, 98, 0.6);
+            color: #FFFFFF;
+            transition: background-color .2s, border-color .2s, color .2s;
+        }
+        .ic-arrow:hover:not(:disabled) {
+            background: rgba(128, 114, 98, 0.6);
+            border-color: #FFDAAA;
+            color: #FFDAAA;
+        }
+        .ic-arrow svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .ic-prev { left: 12px; }
+        .ic-prev svg { transform: rotate(180deg); }
+        .ic-next { right: 12px; }
+        .ic-arrow:disabled {
+            background: rgba(119, 103, 91, 0.4);
+            border-color: transparent;
+            color: #666666;
+            cursor: default;
+        }
+
+        /* 指示器纯白样式 */
+        .ic-indicator-wrap {
+            position: absolute;
+            inset: auto 0 0;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            height: 48px;
+            padding-bottom: 12px;
+            pointer-events: none;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.35));
+        }
+
+        .ic-indicators {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: max-content;
+            padding: 0;
+            margin: 0;
+            pointer-events: auto;
+            height: 6px;
+        }
+
+        .ic-indicators button {
+            position: relative;
+            display: block;
+            flex: none;
+            width: 6px;
+            height: 6px;
+            min-width: 0;
+            padding: 0;
+            border: 0;
+            background: var(--indicator-muted);
+            transition: background-color .2s;
+        }
+        .ic-indicators button::after { content: ""; position: absolute; inset: -7px -3px; }
+        .ic-indicators button i { display: none; }
+        .ic-indicators button:hover,
+        .ic-indicators button[aria-pressed=true] { background: #FFFFFF; }
+        .ic-slider-thumb { display: none; }
+
+        .ic-carousel[data-indicator=line] .ic-indicators { height: 4px; }
+        .ic-carousel[data-indicator=line] .ic-indicators button { width: 12px; height: 4px; }
+
+        .ic-carousel[data-indicator=slider] .ic-indicators {
+            width: 48px;
+            height: 4px;
+            gap: 0;
+            background: rgba(255, 255, 255, 0.35);
+        }
+        .ic-carousel[data-indicator=slider] .ic-indicators button {
+            height: 4px;
+            width: calc(48px / var(--total));
+            background: none;
+            z-index: 1;
+        }
+        .ic-carousel[data-indicator=slider] .ic-indicators button::after { inset: -8px 0; }
+        .ic-carousel[data-indicator=slider] .ic-slider-thumb {
+            display: block;
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: calc(100% / var(--total));
+            height: 4px;
+            background: #FFFFFF;
+            transform: translateX(calc(var(--index) * 100%));
+            transition: transform .28s ease;
+            pointer-events: none;
+        }
+
+        .ic-carousel[data-position=top] .ic-indicator-wrap {
+            inset: 0 0 auto;
+            align-items: flex-start;
+            padding-top: 12px;
+            padding-bottom: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.35), transparent);
+        }
+        .ic-carousel[data-position=left] .ic-indicator-wrap,
+        .ic-carousel[data-position=right] .ic-indicator-wrap {
+            top: 0;
+            bottom: 0;
+            width: 48px;
+            height: auto;
+            padding: 0;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .ic-carousel[data-position=left] .ic-indicator-wrap { left: 0; right: auto; }
+        .ic-carousel[data-position=right] .ic-indicator-wrap { right: 0; left: auto; }
+        .ic-carousel[data-position=left] .ic-indicators,
+        .ic-carousel[data-position=right] .ic-indicators { transform: rotate(90deg); }
+        .ic-carousel[data-position=left] .ic-prev { left: 56px; }
+        .ic-carousel[data-position=right] .ic-next { right: 56px; }
+
+        .ic-carousel[data-position=outer] {
+            margin-bottom: 28px;
+            --indicator-color: #FFFFFF;
+            --indicator-muted: rgba(255, 255, 255, 0.35);
+        }
+        .ic-carousel[data-position=outer] .ic-indicator-wrap {
+            height: 20px;
+            bottom: -24px;
+            padding: 0;
+            align-items: center;
+            background: none;
+        }
+
+        .ic-config { margin-bottom: 24px; display: grid; gap: 12px; }
+        .ic-option-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .ic-option-row > span { color: #D1D5DB; font-size: 12px; min-width: 36px; }
+        .ic-options { display: inline-flex; gap: 4px; padding: 3px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); flex-wrap: wrap; }
+        .ic-options button {
+            padding: 4px 14px;
+            min-height: 30px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #9CA3AF;
+            font-size: 12px;
+            line-height: 20px;
+        }
+        .ic-options [aria-pressed=true] {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: #FFFFFF;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .im-indicator-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+        .im-indicator-specs h3 { margin: 0 0 6px; font-size: 14px; line-height: 22px; font-weight: 600; color: #FFFFFF; }
+        .ic-spec-visual {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: none;
+        }
+        .ic-static { --index: 0; --total: 3; --indicator-color: #FFFFFF; --indicator-muted: rgba(255, 255, 255, 0.35); }
+        .ic-static > i { display: block; flex: none; width: 6px; height: 6px; background: var(--indicator-muted); }
+        .ic-static > i.is-current { background: #FFFFFF; }
+        .ic-spec-visual[data-indicator=line] .ic-static { height: 4px; }
+        .ic-spec-visual[data-indicator=line] .ic-static > i { width: 12px; height: 4px; }
+        .ic-spec-visual[data-indicator=slider] .ic-static { gap: 0; width: 48px; height: 4px; background: rgba(255, 255, 255, 0.35); }
+        .ic-spec-visual[data-indicator=slider] .ic-static > i { display: none; }
+        .ic-spec-visual[data-indicator=slider] .ic-slider-thumb { display: block; position: relative; width: 16px; height: 4px; background: #FFFFFF; }
+        .im-indicator-specs small { display: block; font-size: 12px; color: #D1D5DB; margin-bottom: 6px; }
+        .im-indicator-specs p { font-size: 13px; line-height: 22px; color: #9CA3AF; margin: 0; }
+
+        .ic-carousel[data-mode=fade] .ic-track { display: block; transform: none; }
+        .ic-carousel[data-mode=fade] .ic-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 280ms ease; pointer-events: none; }
+        .ic-carousel[data-mode=fade] .ic-slide.is-current { opacity: 1; pointer-events: auto; z-index: 1; }
+
+        .ic-card .ic-window { background: transparent; border: none; }
+        .ic-card .ic-track { left: 12%; right: 12%; gap: 16px; transform: translateX(calc(var(--index) * (-100% - 16px))); }
+        .ic-card .ic-slide { height: 85%; margin-block: auto; border: none; transition: opacity 280ms ease; }
+        .ic-card .ic-slide.is-before,
+        .ic-card .ic-slide.is-after {
+            opacity: .5;
+            -webkit-mask-image: linear-gradient(to left, #000, transparent 88px);
+            mask-image: linear-gradient(to left, #000, transparent 88px);
+        }
+        .ic-card .ic-slide.is-after {
+            -webkit-mask-image: linear-gradient(to right, #000, transparent 88px);
+            mask-image: linear-gradient(to right, #000, transparent 88px);
+        }
+        .ic-card .ic-slide.is-current {
+            opacity: 1;
+            border: none;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+
+        /* 1. 产品图片完全填充整个容器，不留中灰色空余 */
+        .ic-product .ic-window { aspect-ratio: 1 / 1; background: #16161A; border: none; }
+        .ic-product .ic-slide { padding: 0; }
+        .ic-product .ic-slide img { width: 100%; height: 100%; object-fit: cover; }
+        .ic-product-example .ic-demo-board { border: none; padding: 0; background: transparent; }
+
+        .im-product-layout { display: grid; gap: 28px; }
+        .im-product-layout .ic-product-example { width: 100%; max-width: 420px; margin-inline: auto; }
+        .im-product-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px; }
+        .im-product-notes h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #FFFFFF; }
+        .im-product-notes p { line-height: 24px; color: #D1D5DB; font-size: 13px; }
+
+        .ic-pagination {
+            margin-top: 12px;
+            text-align: right;
+            color: #FFFFFF;
+            font-size: 12px;
+            line-height: 20px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ic-position-status {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .ic-error {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(13, 13, 15, 0.92);
+        }
+        .ic-error[hidden] { display: none; }
+        .ic-error p { color: #F5F5F7; font-size: 13px; }
+        .ic-error button {
+            border: 1px solid transparent;
+            background: rgba(128, 114, 98, 0.6);
+            padding: 5px 16px;
+            color: #FFFFFF;
+            font-size: 12px;
+        }
+        .ic-error button:hover {
+            border-color: #FFDAAA;
+            color: #FFDAAA;
+        }
+
+        @media (max-width: 767px) {
+            .im-indicator-specs, .im-product-notes { grid-template-columns: 1fr; }
+            .ic-card .ic-track { left: 0; right: 0; gap: 0; transform: translateX(calc(var(--index) * -100%)); }
+            .ic-card .ic-slide { height: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ic-track, .ic-slide, .ic-slider-thumb { transition: none !important; }
         }
 
         ::-webkit-scrollbar { width: 8px; }
@@ -48,51 +433,446 @@
     <div class="ambient-bg"></div>
 
     <!-- 移动端 Header -->
-    <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
+    <header class="md:hidden gallery-panel fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="图片轮播 CAROUSEL" data-i18n-en="IMAGE CAROUSEL">图片轮播</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 text-white" aria-label="打开目录">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <!-- 侧边栏（保持不动） -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
-                    <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
+                    <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与说明 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="图片轮播" data-i18n-en="IMAGE CAROUSEL">图片轮播</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="图片轮播在有限空间内有序展示一组相关图片，支持手动浏览与自动播放，适用于产品外观、细节和生活场景展示。" data-i18n-en="A carousel presents related images in a compact space with manual navigation or automatic playback. Use it for product views, details, and lifestyle imagery.">
+                        图片轮播在有限空间内有序展示一组相关图片，支持手动浏览与自动播放，适用于产品外观、细节和生活场景展示。
                     </p>
-                </div>
+                </section>
+
+                <!-- 图片轮播组件内容容器 -->
+                <div id="component_image_carousel"></div>
 
             </div>
 
-            <!-- 页脚 -->
             <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
                 <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
             </footer>
         </main>
     </div>
 
-    <!-- 引入统一导航脚本 -->
+    <script>
+        function renderCasarteImageGuideline(language = 'zh') {
+            const zh = language === 'zh';
+            const t = (cn, en) => zh ? cn : en;
+
+            const module1To6Items = [
+                ['component_divider-1.png', t('场景图 01', 'Scene 01'), t('轮播占位图 1（component_divider-1）', 'Carousel placeholder 1 (component_divider-1)')],
+                ['component_divider-2.png', t('场景图 02', 'Scene 02'), t('轮播占位图 2（component_divider-2）', 'Carousel placeholder 2 (component_divider-2)')],
+                ['component_divider-3.png', t('场景图 03', 'Scene 03'), t('轮播占位图 3（component_divider-3）', 'Carousel placeholder 3 (component_divider-3)')]
+            ];
+
+            const paginationItems = [...module1To6Items, ...module1To6Items];
+
+            const module7Items = [
+                ['component_divider-4.png', t('产品图 01', 'Product 01'), t('产品轮播占位图 4（component_divider-4）', 'Product carousel placeholder 4 (component_divider-4)')],
+                ['component_divider-5.png', t('产品图 02', 'Product 02'), t('产品轮播占位图 5（component_divider-5）', 'Product carousel placeholder 5 (component_divider-5)')],
+                ['component_divider-6.png', t('产品图 03', 'Product 03'), t('产品轮播占位图 6（component_divider-6）', 'Product carousel placeholder 6 (component_divider-6)')]
+            ];
+
+            const moduleHeader = (num, title, enTitle, copy = '', enCopy = '') => `
+                <div class="flex items-baseline gap-4">
+                    <span class="module-num text-3xl text-[#E9BD85]">${num}</span>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="${title}" data-i18n-en="${enTitle}">${t(title, enTitle)}</h2>
+                        ${copy ? `<p class="text-sm text-gray-300 mt-3 leading-relaxed" data-i18n-zh="${copy}" data-i18n-en="${enCopy}">${t(copy, enCopy)}</p>` : ''}
+                    </div>
+                </div>`;
+
+            const rule = (title, en, copy, encopy) => `
+                <div>
+                    <h3>${t(title, en)}</h3>
+                    <p>${t(copy, encopy)}</p>
+                </div>`;
+
+            const chevron = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+
+            const gallery = (id, { mode = 'slide', type = 'dot', position = 'bottom', product = false, autoplay = false, items = null } = {}) => {
+                const pictures = items || (product ? module7Items : module1To6Items);
+                const showPagination = pictures.length > 5;
+                return `
+                <div class="ic-demo-board">
+                    <div class="ic-example">
+                        <div class="ic-carousel ic-${mode === 'slide' ? 'horizontal' : mode}${product ? ' ic-product' : ''}"
+                             data-carousel="${id}"
+                             ${autoplay ? 'data-autoplay="true"' : ''}
+                             data-mode="${mode}"
+                             data-indicator="${type}"
+                             data-position="${position}"
+                             role="region"
+                             aria-roledescription="${t('轮播', 'carousel')}"
+                             aria-label="${t('图片浏览：', 'Image gallery: ')}${t(product ? '产品外观' : '洗护空间', product ? 'Product views' : 'Laundry spaces')}">
+                            <div class="ic-window">
+                                <div class="ic-track">
+                                    ${pictures.map(([src, name, alt], i) => `
+                                        <div class="ic-slide${i === 0 ? ' is-current' : ''}"
+                                             role="group"
+                                             aria-roledescription="${t('幻灯片', 'slide')}"
+                                             aria-label="${i + 1} / ${pictures.length} · ${name}"
+                                             aria-hidden="${i !== 0}"
+                                             data-title="${name}">
+                                            <img src="assets/component_divider/${src}" alt="${alt}" width="1200" height="800" decoding="async" draggable="false"
+                                                 onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+                                            <div class="ic-fallback-card" style="display:none;">
+                                                <span class="ic-tag">CASARTE · ${String(i + 1).padStart(2, '0')} / ${String(pictures.length).padStart(2, '0')}</span>
+                                                <div class="ic-title">${name}</div>
+                                                <div class="ic-desc">${alt}</div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="ic-error" hidden>
+                                    <p>${t('图片暂不可用', 'Image unavailable')}</p>
+                                    <button type="button" data-retry>${t('重试', 'Retry')}</button>
+                                </div>
+                            </div>
+                            <button type="button" class="ic-arrow ic-prev" data-prev aria-label="${t('上一张图片', 'Previous image')}" disabled>${chevron}</button>
+                            <button type="button" class="ic-arrow ic-next" data-next aria-label="${t('下一张图片', 'Next image')}">${chevron}</button>
+                            ${!showPagination ? `
+                                <div class="ic-indicator-wrap">
+                                    <div class="ic-indicators" role="group" aria-label="${t('选择图片', 'Choose an image')}">
+                                        ${pictures.map(([, name], i) => `
+                                            <button type="button" data-index="${i}" aria-label="${t('查看', 'View ')}${name}" aria-pressed="${i === 0}"><i></i></button>
+                                        `).join('')}
+                                        <span class="ic-slider-thumb" aria-hidden="true"></span>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                        ${showPagination ? `<div class="ic-pagination" data-count aria-hidden="true">1 / ${pictures.length}</div>` : ''}
+                        <span class="ic-position-status" data-position-status aria-live="polite" aria-atomic="true">${t(`第 1 张，共 ${pictures.length} 张`, `Image 1 of ${pictures.length}`)}</span>
+                    </div>
+                </div>`;
+            };
+
+            const options = (name, items) => `
+                <div class="ic-option-row">
+                    <span>${t(name[0], name[1])}</span>
+                    <div class="ic-options" role="group" aria-label="${t(name[0], name[1])}">
+                        ${items.map(([attr, value, cn, en], i) => `
+                            <button type="button" ${attr}="${value}" aria-pressed="${i === 0}">${t(cn, en)}</button>
+                        `).join('')}
+                    </div>
+                </div>`;
+
+            return `
+            <article class="image-doc space-y-20" lang="${zh ? 'zh-CN' : 'en'}">
+
+                <!-- 01 基础用法 -->
+                <section class="space-y-8">
+                    ${moduleHeader('01', '基础用法', 'Basic usage', '一组图片围绕同一主题展开，保持统一的比例与色调。默认横向手动切换，箭头与指示器共同提供浏览入口。', 'Build each image set around one theme with consistent proportions and color. Default to horizontal, manual navigation with arrows and indicators.')}
+                    <div class="gallery-panel p-8">
+                        ${gallery('basic')}
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- 02 指示器 -->
+                <section class="space-y-8">
+                    ${moduleHeader('02', '指示器', 'Indicators')}
+                    <div class="gallery-panel p-8">
+                        <div class="ic-config">
+                            ${options(['样式', 'Style'], [['data-indicator-choice', 'dot', '圆点', 'Dot'], ['data-indicator-choice', 'line', '短线', 'Line'], ['data-indicator-choice', 'slider', '滑块', 'Slider']])}
+                            ${options(['位置', 'Position'], [['data-position-choice', 'bottom', '底部', 'Bottom'], ['data-position-choice', 'top', '顶部', 'Top'], ['data-position-choice', 'left', '左侧', 'Left'], ['data-position-choice', 'right', '右侧', 'Right'], ['data-position-choice', 'outer', '外置', 'Outer']])}
+                        </div>
+                        ${gallery('indicators')}
+                        <div class="im-indicator-specs">
+                            ${[
+                                ['dot', '圆点', 'Dot', '6 × 6 dp · 间距 8 dp', '6 × 6dp · 8dp gaps', '等大圆点，以明暗区分当前位置。', 'Equal-size dots use contrast to show the current image.'],
+                                ['line', '短线', 'Line', '12 × 4 dp · 间距 8 dp', '12 × 4dp · 8dp gaps', '等宽短线，突出当前项。', 'Equal-width lines emphasize the current image.'],
+                                ['slider', '滑块', 'Slider', '48 × 4 dp · 连续轨道', '48 × 4dp · Continuous track', '滑块沿连续轨道移动，标记当前图序。', 'A sliding segment marks the current position along a continuous track.']
+                            ].map(([type, title, en, size, enSize, desc, enDesc]) => `
+                                <div>
+                                    <div class="ic-spec-visual" data-indicator="${type}">
+                                        <div class="ic-indicators ic-static"><i class="is-current"></i><i></i><i></i><span class="ic-slider-thumb"></span></div>
+                                    </div>
+                                    <h3>${t(title, en)}</h3>
+                                    <small>${t(size, enSize)}</small>
+                                    <p>${t(desc, enDesc)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- 03 轮播分页 -->
+                <section class="space-y-8">
+                    ${moduleHeader('03', '轮播分页', 'Pagination', '图片多于 5 张时显示分页，以“当前张数 / 图片总数”标记浏览位置；5 张及以下不显示分页。', 'Show pagination for more than 5 images, using current / total to indicate position. Hide pagination for 5 or fewer images.')}
+                    <div class="gallery-panel p-8">
+                        ${gallery('pagination', { items: paginationItems })}
+                        <p class="im-note">${t('分页位于图片外右下方，切换时同步更新。保持数字清晰；分页只展示位置，浏览通过箭头或滑动完成。', 'Place pagination below the image, aligned right, and update it on navigation. Keep numerals clear; pagination shows position while browsing uses arrows or swipes.')}</p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- 04 自动切换 -->
+                <section class="space-y-8">
+                    ${moduleHeader('04', '自动切换', 'Automatic playback', '适用于品牌与生活场景展示。设备控制、告警和操作步骤保持手动浏览。', 'Autoplay suits brand and lifestyle presentations. Keep device controls, alerts, and task instructions manual.')}
+                    <div class="gallery-panel p-8">
+                        ${gallery('autoplay', { type: 'dot', autoplay: true })}
+                        <p class="im-note">${t('切到后台、轮播离开视口或开启减少动态效果时停止自动播放。展示型轮播可循环，设备图片默认首尾停止。', 'Stop autoplay when the page is hidden, the carousel leaves the viewport, or reduced motion is enabled. Presentations may loop; device browsing stops at the ends by default.')}</p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- 05 卡片化 -->
+                <section class="space-y-8">
+                    ${moduleHeader('05', '卡片化', 'Card presentation', '通过露出相邻画面提示还有内容，适合宽屏的场景浏览。当前图片保持完整与清晰，不叠加强透视或重阴影。', 'Reveal neighboring images to suggest more content on wide layouts. Keep the current image complete and clear without strong perspective or heavy shadows.')}
+                    <div class="gallery-panel p-8">
+                        ${gallery('cards', { mode: 'card', type: 'line', position: 'outer' })}
+                        <p class="im-note">${t('相邻卡片间距 16 dp，当前项居中；候选图从靠近主图的一侧向外渐隐。窄屏退回单图横向轮播。', 'Keep 16dp between cards and center the current image. Fade neighboring previews outward, away from the main image. On narrow screens, use a single-image horizontal carousel.')}</p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- 06 渐隐切换 -->
+                <section class="space-y-8">
+                    ${moduleHeader('06', '渐隐切换', 'Fade transition', '构图变化较大时，使用轻量渐隐衔接画面。同组只采用一种动效，减少视觉干扰。', 'Use a restrained fade for images with different compositions. Choose one transition style per set to limit visual distraction.')}
+                    <div class="gallery-panel p-8">
+                        ${gallery('fade', { mode: 'fade', type: 'line' })}
+                        <p class="im-note">${t('切换时长建议 200–300 ms，画面不缩放、不弹跳。减少动态效果开启时直接替换图片，保留当前位置反馈。', 'Use a 200–300ms transition without zoom or bounce. Replace images immediately under reduced motion while preserving position feedback.')}</p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- 07 产品图片 -->
+                <section class="space-y-8">
+                    ${moduleHeader('07', '产品图片', 'Product images', '完整呈现产品外观与细节，保持比例、颜色与型号一致。', 'Show the product and its details clearly, preserving its proportions, color, and model identity.')}
+                    <div class="gallery-panel p-8">
+                        <div class="im-product-layout">
+                            <div class="ic-product-example">
+                                ${gallery('product', { product: true, type: 'dot', position: 'outer' })}
+                            </div>
+                            <div class="im-product-notes">
+                                ${rule('比例与裁切', 'Ratio and cropping', '使用 1:1 容器等比展示，完整保留机身与控制面板。同组图片统一视角与留白，避免拉伸或裁切产品。', 'Fit the complete product within a 1:1 frame, keeping its body and control panel visible. Use consistent perspectives and spacing without stretching or cropping the product.')}
+                                ${rule('加载与反馈', 'Loading and feedback', '优先加载当前图，按需预载相邻图。加载时保持容器尺寸，失败时提供重试；单图或无图时隐藏轮播控件。', 'Load the current image first and preload adjacent images as needed. Keep the frame size stable while loading and offer an inline retry on failure. Hide carousel controls for one or no images.')}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- 08 使用与验收 -->
+                <section id="module-best-practices" class="space-y-10">
+                    ${moduleHeader('08', '使用与验收', 'Usage & Acceptance', '指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。', "Key do's and don'ts for designers and developers during creation and QA.")}
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span>${t('真实品牌影像，色调自然，主体清晰', 'Authentic brand imagery, natural color, clear subjects')}</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span>${t('小尺寸指示器紧凑成组，选中态稳定', 'Compact indicators with stable selected shapes')}</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span>${t('图片切换与设备状态、操作相互独立', 'Keep image navigation separate from device state and controls')}</span></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span>${t('使用虚拟插画或错误型号代替产品实图', 'Use fictional illustrations or the wrong product model')}</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span>${t('拉长圆点、放大间距或将滑块做成数字按钮', 'Stretch dots, spread indicators apart, or use numbers as sliders')}</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span>${t('用快速轮播承载告警或必须阅读的步骤', 'Use rapid carousels for alerts or required instructions')}</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </article>`;
+        }
+
+        function initCasarteImageExamples(root, language = 'zh') {
+            const t = (cn, en) => language === 'zh' ? cn : en;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            root.querySelectorAll('[data-carousel]').forEach(gallery => {
+                const example = gallery.closest('.ic-example');
+                const slides = [...gallery.querySelectorAll('.ic-slide')];
+                const prev = gallery.querySelector('[data-prev]');
+                const next = gallery.querySelector('[data-next]');
+                const autoplay = gallery.dataset.autoplay === 'true';
+                const count = example.querySelector('[data-count]');
+                const positionStatus = example.querySelector('[data-position-status]');
+
+                let index = 0, timer = null, revision = 0, failedIndex = 0, visible = false, manualPaused = false;
+
+                const render = () => {
+                    gallery.style.setProperty('--index', index);
+                    gallery.style.setProperty('--total', slides.length);
+                    slides.forEach((slide, i) => {
+                        slide.classList.toggle('is-current', i === index);
+                        slide.classList.toggle('is-before', i < index);
+                        slide.classList.toggle('is-after', i > index);
+                        slide.setAttribute('aria-hidden', String(i !== index));
+                    });
+                    gallery.querySelectorAll('[data-index]').forEach((button, i) => {
+                        button.setAttribute('aria-pressed', String(i === index));
+                    });
+                    prev.disabled = !timer && index === 0;
+                    next.disabled = !timer && index === slides.length - 1;
+                    if (count) count.textContent = `${index + 1} / ${slides.length}`;
+                    if (positionStatus) {
+                        positionStatus.textContent = t(`第 ${index + 1} 张，共 ${slides.length} 张`, `Image ${index + 1} of ${slides.length}`);
+                    }
+                };
+
+                const stop = () => {
+                    clearInterval(timer);
+                    timer = null;
+                    if (positionStatus) positionStatus.setAttribute('aria-live', 'polite');
+                    render();
+                };
+
+                const go = async (value, manual = true) => {
+                    if (manual) { manualPaused = true; stop(); }
+                    const target = Math.max(0, Math.min(slides.length - 1, value));
+                    const token = ++revision;
+                    const img = slides[target].querySelector('img');
+                    gallery.setAttribute('aria-busy', 'true');
+                    try {
+                        if (img && typeof img.decode === 'function' && img.src && img.complete && img.naturalWidth > 0) {
+                            await img.decode().catch(() => {});
+                        }
+                    } catch {}
+                    if (token !== revision) return;
+                    gallery.querySelector('.ic-error').hidden = true;
+                    gallery.setAttribute('aria-busy', 'false');
+                    index = target;
+                    render();
+                };
+
+                prev.addEventListener('click', () => go(index - 1));
+                next.addEventListener('click', () => go(index + 1));
+                gallery.querySelectorAll('[data-index]').forEach(button => {
+                    button.addEventListener('click', () => go(Number(button.dataset.index)));
+                });
+
+                const retryBtn = gallery.querySelector('[data-retry]');
+                if (retryBtn) {
+                    retryBtn.addEventListener('click', () => {
+                        const image = slides[failedIndex].querySelector('img');
+                        if (image && image.src) {
+                            const url = new URL(image.src, window.location.href);
+                            url.searchParams.set('retry', Date.now());
+                            image.src = url.href;
+                        }
+                        go(failedIndex);
+                    });
+                }
+
+                gallery.addEventListener('keydown', event => {
+                    const vertical = gallery.dataset.mode === 'vertical';
+                    if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) { event.preventDefault(); go(index + 1); }
+                    if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) { event.preventDefault(); go(index - 1); }
+                });
+
+                let touchStart = null;
+                const win = gallery.querySelector('.ic-window');
+                win.addEventListener('pointerdown', event => {
+                    if (event.pointerType !== 'mouse') touchStart = { x: event.clientX, y: event.clientY };
+                });
+                win.addEventListener('pointerup', event => {
+                    if (!touchStart) return;
+                    const x = event.clientX - touchStart.x, y = event.clientY - touchStart.y;
+                    touchStart = null;
+                    const vertical = gallery.dataset.mode === 'vertical';
+                    const distance = vertical ? y : x, cross = vertical ? x : y;
+                    if (Math.abs(distance) > 40 && Math.abs(distance) > Math.abs(cross) * 1.5) {
+                        go(index + (distance < 0 ? 1 : -1));
+                    }
+                });
+                win.addEventListener('pointercancel', () => { touchStart = null; });
+
+                if (autoplay) {
+                    const start = () => {
+                        if (timer || manualPaused || !visible || document.hidden || reduced.matches || gallery.matches(':hover') || gallery.contains(document.activeElement)) return;
+                        timer = setInterval(() => go((index + 1) % slides.length, false), 2000);
+                        if (positionStatus) positionStatus.setAttribute('aria-live', 'off');
+                        render();
+                    };
+                    gallery.addEventListener('pointerenter', stop);
+                    gallery.addEventListener('pointerleave', start);
+                    gallery.addEventListener('focusin', stop);
+                    gallery.addEventListener('focusout', () => queueMicrotask(start));
+                    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+
+                    const rect = gallery.getBoundingClientRect();
+                    visible = rect.top < window.innerHeight && rect.bottom > 0;
+                    if (visible) start();
+
+                    new IntersectionObserver(entries => {
+                        visible = entries[0].isIntersecting;
+                        visible ? start() : stop();
+                    }).observe(gallery);
+                    reduced.addEventListener('change', () => reduced.matches ? stop() : start());
+                }
+
+                gallery.updateCarousel = render;
+                render();
+            });
+
+            const choose = (selector, attribute, callback) => {
+                root.querySelectorAll(selector).forEach(button => {
+                    button.addEventListener('click', () => {
+                        root.querySelectorAll(selector).forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+                        callback(button.dataset[attribute]);
+                    });
+                });
+            };
+
+            choose('[data-indicator-choice]', 'indicatorChoice', value => {
+                const target = root.querySelector('[data-carousel="indicators"]');
+                if (target) target.dataset.indicator = value;
+            });
+            choose('[data-position-choice]', 'positionChoice', value => {
+                const target = root.querySelector('[data-carousel="indicators"]');
+                if (target) target.dataset.position = value;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const root = document.getElementById('component_image_carousel');
+            const currentLang = (localStorage.getItem('haier-guideline-language') || document.documentElement.lang || 'zh-CN').toLowerCase().startsWith('en') ? 'en' : 'zh';
+            root.innerHTML = renderCasarteImageGuideline(currentLang);
+            initCasarteImageExamples(root, currentLang);
+        });
+    </script>
+
+    <!-- 引入统一导航脚本（侧边栏不动） -->
     <script src="haier-nav.js"></script>
 </body>
 </html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-zh="Casarte Design | 全局提醒" data-i18n-en="Casarte Design | Global Message">Casarte Design | 全局提醒</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #0D0D0F;
+            --panel-bg: rgba(22, 22, 26, 0.75);
+            --border-gray: rgba(255, 255, 255, 0.1);
+            --text-gold: #E9BD85;
+            --msg-dark-brown: rgba(128, 114, 98, 0.6);
+            --msg-ochre: #D49E5A;
+            --msg-ochre-50: rgba(212, 158, 90, 0.5);
+            --msg-success: #10B981;
+            --msg-error: #EF4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-deep);
+            color: #F5F5F7;
+            overflow-x: hidden;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 0%, #1E1812 0%, #0D0D0F 70%);
+        }
+
+        .gallery-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--border-gray);
+            border-radius: 0;
+        }
+
+        .casarte-toast-dark {
+            background-color: var(--msg-dark-brown);
+            color: #F6F6F6;
+            border-radius: 0;
+            min-height: 48px;
+            padding: 10px 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @keyframes casarteSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .casarte-spinner-rotate {
+            animation: casarteSpin 1s linear infinite;
+            transform-origin: center;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #2A2A30; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-gold); }
+    </style>
+</head>
+
+<body class="antialiased">
+    <div class="ambient-bg"></div>
+
+    <!-- 移动端 Header -->
+    <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
+        <div class="flex items-center">
+            <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="全局提醒" data-i18n-en="GLOBAL MESSAGE">全局提醒</h1>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <div class="flex h-screen pt-16 md:pt-0">
+        <!-- 侧边栏导航 -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
+                <div class="hidden md:flex items-center mb-8">
+                    <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
+                        <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
+                    </a>
+                </div>
+
+                <!-- 大标题与说明 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="全局提醒" data-i18n-en="GLOBAL MESSAGE">全局提醒</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="对操作结果或系统状态提供简短反馈，在保持当前任务连续的同时，让用户明确发生了什么。" data-i18n-en="Provide brief feedback on action results or system states so users clearly know what happened while keeping the current task continuous.">
+                        对操作结果或系统状态提供简短反馈，在保持当前任务连续的同时，让用户明确发生了什么。
+                    </p>
+                </section>
+
+                <!-- 全局提醒组件内容容器 -->
+                <div id="component_message_content"></div>
+
+            </div>
+
+            <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
+                <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('component_message_content');
+            if (!container) return;
+
+            const iconSuccess = `
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="11" fill="#10B981"/>
+                    <path d="M7.5 12.2l3 3 6-6.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            `;
+
+            const iconError = `
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="11" fill="#EF4444"/>
+                    <path d="M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            `;
+
+            const iconInfo = `
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="11" fill="#D49E5A"/>
+                    <circle cx="12" cy="7.6" r="1.15" fill="#FFFFFF"/>
+                    <path d="M12 11v6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            `;
+
+            const iconLoading = `
+                <svg class="w-6 h-6 shrink-0 casarte-spinner-rotate" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9.5" stroke="rgba(212, 158, 90, 0.5)" stroke-width="2.5"/>
+                    <path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5" stroke="#D49E5A" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            `;
+
+            const renderToast = ({ iconHtml, zhText, enText }) => `
+                <div class="casarte-toast-dark">
+                    ${iconHtml}
+                    <span class="text-sm md:text-base font-medium leading-snug" data-i18n-zh="${zhText}" data-i18n-en="${enText}">${zhText}</span>
+                </div>
+            `;
+
+            container.innerHTML = `
+                <div class="space-y-20">
+
+                    <!-- ================= 01 概览与何时使用 ================= -->
+                    <section id="module-overview" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览与何时使用" data-i18n-en="Overview & When to Use">概览与何时使用</h2>
+                            </div>
+                        </div>
+
+                        <!-- 01 全景概览图（同根目录 assets/component_message/component_message-1.png，比例与01模块一致） -->
+                        <div class="w-full aspect-[1364/511] bg-black/30 flex items-center justify-center p-8 overflow-hidden">
+                            <img src="assets/component_message/component_message-1.png" alt="component_message-1" class="w-full h-full object-contain">
+                        </div>
+
+                        <div class="gallery-panel p-8 space-y-3">
+                            <h3 class="text-lg font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="用于保存设置、同步设备、提交操作等轻量反馈。提示不遮罩页面、不阻断操作。字段错误在输入项旁说明；需要确认、授权或处理安全风险时，使用可持续呈现的页面提示或确认流程。" data-i18n-en="Used for lightweight feedback such as saving settings, syncing devices, or submitting actions. Messages do not mask the page or block operations. Explain field errors beside the input; when confirmation, authorization, or safety risks are involved, use persistent page alerts or confirmation flows.">
+                                用于保存设置、同步设备、提交操作等轻量反馈。提示不遮罩页面、不阻断操作。字段错误在输入项旁说明；需要确认、授权或处理安全风险时，使用可持续呈现的页面提示或确认流程。
+                            </p>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 02 状态与样式 ================= -->
+                    <section id="module-status-style" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="状态与样式" data-i18n-en="Status & Style">状态与样式</h2>
+                                <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="容器采用 Solid 材质，根据实际背景选择明暗模式。文案简短清晰，图标置于文字左侧，多行文本时与首行对齐。" data-i18n-en="Containers use Solid material, choosing light or dark mode based on the actual background. Copy is brief and clear, icons sit to the left of text, and multi-line text aligns with the first line.">容器采用 Solid 材质，根据实际背景选择明暗模式。文案简短清晰，图标置于文字左侧，多行文本时与首行对齐。</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- 成功 -->
+                            <div class="gallery-panel p-8 space-y-5">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="成功" data-i18n-en="Success">成功</h3>
+                                <div class="py-2">
+                                    ${renderToast({
+                                        iconHtml: iconSuccess,
+                                        zhText: '设置已保存',
+                                        enText: 'Settings saved'
+                                    })}
+                                </div>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="操作已完成且结果已确认。" data-i18n-en="The action is complete and the result is confirmed.">操作已完成且结果已确认。</p>
+                            </div>
+
+                            <!-- 失败 -->
+                            <div class="gallery-panel p-8 space-y-5">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="失败" data-i18n-en="Failure">失败</h3>
+                                <div class="py-2">
+                                    ${renderToast({
+                                        iconHtml: iconError,
+                                        zhText: '设置未保存，请重试',
+                                        enText: 'Settings not saved, please retry'
+                                    })}
+                                </div>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="说明未完成的结果，并给出可执行的修正方式。" data-i18n-en="Explain the incomplete outcome and provide actionable remediation steps.">说明未完成的结果，并给出可执行的修正方式。</p>
+                            </div>
+
+                            <!-- 一般信息 -->
+                            <div class="gallery-panel p-8 space-y-5">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="一般信息" data-i18n-en="Information">一般信息</h3>
+                                <div class="py-2">
+                                    ${renderToast({
+                                        iconHtml: iconInfo,
+                                        zhText: '设备已离线，暂时无法同步',
+                                        enText: 'Device is offline, unable to sync right now'
+                                    })}
+                                </div>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="说明当前变化或操作限制，不打断用户。" data-i18n-en="Explain current changes or operational limits without interrupting the user.">说明当前变化或操作限制，不打断用户。</p>
+                            </div>
+
+                            <!-- 处理中 -->
+                            <div class="gallery-panel p-8 space-y-5">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="处理中" data-i18n-en="Processing">处理中</h3>
+                                <div class="py-2">
+                                    ${renderToast({
+                                        iconHtml: iconLoading,
+                                        zhText: '正在同步设置…',
+                                        enText: 'Syncing settings…'
+                                    })}
+                                </div>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="表示任务仍在处理，不提前承诺成功。" data-i18n-en="Indicates the task is still in progress without promising success prematurely.">表示任务仍在处理，不提前承诺成功。</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 03 组成与尺寸 ================= -->
+                    <section id="module-structure-size" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组成与尺寸" data-i18n-en="Composition & Dimensions">组成与尺寸</h2>
+                                <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="全局提示由状态图标与反馈文本组成，不添加独立标题或复杂操作。以下为本规范尺寸，硬件按实际像素密度换算。" data-i18n-en="Global messages consist of a status icon and feedback text without standalone titles or complex actions. Dimensions below follow this spec and scale by hardware pixel density.">全局提示由状态图标与反馈文本组成，不添加独立标题或复杂操作。以下为本规范尺寸，硬件按实际像素密度换算。</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm text-gray-300">
+                                <thead>
+                                    <tr class="border-b border-gray-800 text-white bg-white/5">
+                                        <th class="p-4 w-1/5" data-i18n-zh="要素" data-i18n-en="Element">要素</th>
+                                        <th class="p-4 w-1/4" data-i18n-zh="尺寸规格" data-i18n-en="Dimensions">尺寸规格</th>
+                                        <th class="p-4" data-i18n-zh="应用规则" data-i18n-en="Usage Rules">应用规则</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800/50">
+                                    <tr>
+                                        <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="容器" data-i18n-en="Container">容器</td>
+                                        <td class="p-4" data-i18n-zh="最小高度：48 dp" data-i18n-en="Min height: 48 dp">最小高度：48 dp</td>
+                                        <td class="p-4" data-i18n-zh="宽度随内容变化，最大 480 dp；窄屏距两侧至少 16 dp。" data-i18n-en="Width adapts to content up to 480 dp; keep at least 16 dp side margin on narrow screens.">宽度随内容变化，最大 480 dp；窄屏距两侧至少 16 dp。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="图标" data-i18n-en="Icon">图标</td>
+                                        <td class="p-4">36 × 36 dp</td>
+                                        <td class="p-4" data-i18n-zh="使用提供的对勾、叉号、信息图标；保持原始比例，不拉伸。" data-i18n-en="Use the provided check, cross, and info icons; preserve original aspect ratio without stretching.">使用提供的对勾、叉号、信息图标；保持原始比例，不拉伸。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="反馈文本" data-i18n-en="Feedback Text">反馈文本</td>
+                                        <td class="p-4" data-i18n-zh="字号：24–32 dp；行高：160%" data-i18n-en="Font size: 24–32 dp; line height: 160%">字号：24–32 dp；行高：160%</td>
+                                        <td class="p-4" data-i18n-zh="以一句话表达结果，优先单行；必要时最多两行，更多内容移到页面内。" data-i18n-en="Express the outcome in one sentence, preferring a single line; up to two lines when necessary, moving more content into the page.">以一句话表达结果，优先单行；必要时最多两行，更多内容移到页面内。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="内部间距" data-i18n-en="Padding & Spacing">内部间距</td>
+                                        <td class="p-4" data-i18n-zh="左右：32 dp；图文间距：16 dp" data-i18n-en="Horizontal: 32 dp; icon-text gap: 16 dp">左右：32 dp；图文间距：16 dp</td>
+                                        <td class="p-4" data-i18n-zh="文字左对齐，图标不随文本压缩；避免大面积彩色背景。" data-i18n-en="Left-align text, keep icons from shrinking with text, and avoid large colored backgrounds.">文字左对齐，图标不随文本压缩；避免大面积彩色背景。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 04 组件布局 ================= -->
+                    <section id="module-layout" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件布局" data-i18n-en="Component Layout">组件布局</h2>
+                                <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="默认位于当前应用内容区顶部居中，距顶部安全区域 24 dp，避开导航和主要操作。多屏或弹层任务中，提示跟随操作所在区域。" data-i18n-en="Centered at the top of the current app content area by default, 24 dp below the top safe area, clear of navigation and primary actions. In multi-screen or modal tasks, follow the active action area.">默认位于当前应用内容区顶部居中，距顶部安全区域 24 dp，避开导航和主要操作。多屏或弹层任务中，提示跟随操作所在区域。</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-10 space-y-5">
+                            <div class="min-h-[220px] bg-black/25 border border-white/10 pt-6 px-6 pb-10 flex justify-center items-start">
+                                ${renderToast({
+                                    iconHtml: iconSuccess,
+                                    zhText: '设置已保存',
+                                    enText: 'Settings saved'
+                                })}
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="位置示例：不遮罩、不改变页面布局，不抢占当前焦点。" data-i18n-en="Placement example: does not mask, alter page layout, or steal current focus.">位置示例：不遮罩、不改变页面布局，不抢占当前焦点。</p>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 05 显示与交互 ================= -->
+                    <section id="module-display-interaction" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="显示与交互" data-i18n-en="Display & Interaction">显示与交互</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm text-gray-300">
+                                <tbody class="divide-y divide-gray-800/50">
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85]" data-i18n-zh="停留时间" data-i18n-en="Duration">停留时间</td>
+                                        <td class="p-4" data-i18n-zh="成功与一般信息默认显示 3 秒，失败显示 5 秒；重要失败原因同时留在页面内，便于查看与重试。" data-i18n-en="Success and general info show for 3 seconds by default, and failures show for 5 seconds; keep critical failure reasons in the page for review and retry.">成功与一般信息默认显示 3 秒，失败显示 5 秒；重要失败原因同时留在页面内，便于查看与重试。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85]" data-i18n-zh="处理中更新" data-i18n-en="Processing Updates">处理中更新</td>
+                                        <td class="p-4" data-i18n-zh="处理超过 300 ms 时显示处理中；收到设备确认后，在原提示位置更新成功或失败。设置超时与失败出口，避免永久等待。" data-i18n-en="Show processing when an operation takes over 300 ms; update to success or failure in place upon device confirmation. Provide timeout and failure exits to avoid infinite waiting.">处理超过 300 ms 时显示处理中；收到设备确认后，在原提示位置更新成功或失败。设置超时与失败出口，避免永久等待。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85]" data-i18n-zh="合并与数量" data-i18n-en="Merging & Count">合并与数量</td>
+                                        <td class="p-4" data-i18n-zh="同一任务复用一条提示，相同消息不重复堆叠；最多同时展示 3 条，提示之间间隔 8 dp，优先保留失败信息。" data-i18n-en="Reuse one message per task without stacking duplicate messages; show up to 3 messages at once with 8 dp spacing, prioritizing failure messages.">同一任务复用一条提示，相同消息不重复堆叠；最多同时展示 3 条，提示之间间隔 8 dp，优先保留失败信息。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85]" data-i18n-zh="关闭与阅读" data-i18n-en="Dismissal & Reading">关闭与阅读</td>
+                                        <td class="p-4" data-i18n-zh="简短结果到时自动关闭；需要持续阅读或用户处理的信息移入页面。支持悬停或键盘访问时暂停计时，避免阅读中消失。" data-i18n-en="Brief results auto-dismiss when time expires; move information requiring sustained reading or user action into the page. Pause the timer on hover or keyboard focus so it does not disappear while reading.">简短结果到时自动关闭；需要持续阅读或用户处理的信息移入页面。支持悬停或键盘访问时暂停计时，避免阅读中消失。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85]" data-i18n-zh="辅助反馈" data-i18n-en="Assistive Feedback">辅助反馈</td>
+                                        <td class="p-4" data-i18n-zh="一般结果以温和方式播报，紧急失败才即时播报；不抢焦点，不仅靠颜色表达结果，动效遵循减少动态效果偏好。" data-i18n-en="Announce general results gently and urgent failures immediately; do not steal focus, do not rely on color alone to convey results, and respect reduced-motion preferences.">一般结果以温和方式播报，紧急失败才即时播报；不抢焦点，不仅靠颜色表达结果，动效遵循减少动态效果偏好。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 06 文案规范 ================= -->
+                    <section id="module-copy-spec-1" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="文案规范" data-i18n-en="Copy Guidelines">文案规范</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm text-gray-300">
+                                <tbody class="divide-y divide-gray-800/50">
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85]" data-i18n-zh="结果清晰" data-i18n-en="Clear Outcome">结果清晰</td>
+                                        <td class="p-4" data-i18n-zh="优先使用“设置已保存”“同步失败，请重试”，说明对象、结果和必要的下一步。避免“成功”“错误”等孤立词语。" data-i18n-en="Prefer phrases like 'Settings saved' or 'Sync failed, please retry' that state the target, outcome, and necessary next step. Avoid standalone words like 'Success' or 'Error'.">优先使用“设置已保存”“同步失败，请重试”，说明对象、结果和必要的下一步。避免“成功”“错误”等孤立词语。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85]" data-i18n-zh="状态真实" data-i18n-en="Accurate Status">状态真实</td>
+                                        <td class="p-4" data-i18n-zh="设备尚未确认时使用“正在同步”，不能将发送成功写成执行完成；部分设备失败时明确说明，不用整体成功掩盖。" data-i18n-en="Use 'Syncing' before device confirmation rather than reporting a sent command as completed; explicitly state partial device failures instead of masking them as overall success.">设备尚未确认时使用“正在同步”，不能将发送成功写成执行完成；部分设备失败时明确说明，不用整体成功掩盖。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85]" data-i18n-zh="信息克制" data-i18n-en="Restrained Information">信息克制</td>
+                                        <td class="p-4" data-i18n-zh="只呈现与当前任务相关的信息，不堆叠技术错误码、长篇解释或多项按钮。恢复操作保留在原页面。" data-i18n-en="Show only information relevant to the current task without stacking technical error codes, long explanations, or multiple buttons. Keep recovery actions on the page.">只呈现与当前任务相关的信息，不堆叠技术错误码、长篇解释或多项按钮。恢复操作保留在原页面。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 07 使用与验收 ================= -->
+                    <section id="module-best-practices" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">07</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-12 space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                                <div class="space-y-4">
+                                    <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                    <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="使用一句简短文案说明结果" data-i18n-en="Use a single brief sentence to explain the result">使用一句简短文案说明结果</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="等待设备确认后再反馈成功" data-i18n-en="Report success only after device confirmation">等待设备确认后再反馈成功</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="在同一位置更新同一任务的状态" data-i18n-en="Update the status of the same task in place">在同一位置更新同一任务的状态</span></li>
+                                    </ul>
+                                </div>
+                                <div class="space-y-4">
+                                    <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                    <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用短暂提示承载安全告警或必要操作" data-i18n-en="Use brief messages for safety alerts or required actions">用短暂提示承载安全告警或必要操作</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="重复堆叠消息或遮挡主要操作" data-i18n-en="Stack duplicate messages or obscure primary actions">重复堆叠消息或遮挡主要操作</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="把指令已发送描述为设备执行成功" data-i18n-en="Describe a sent command as completed execution">把指令已发送描述为设备执行成功</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            `;
+
+            const applyLang = () => {
+                const lang = localStorage.getItem('haier-guideline-language') || 'zh';
+                container.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach((el) => {
+                    el.textContent = el.dataset[lang === 'zh' ? 'i18nZh' : 'i18nEn'];
+                });
+            };
+
+            applyLang();
+
+            window.addEventListener('storage', applyLang);
+            const toggleBtn = document.getElementById('language-switcher');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    setTimeout(applyLang, 50);
+                });
+            }
+        });
+    </script>
+
+    <!-- 引入统一导航脚本 -->
+    <script src="haier-nav.js"></script>
+</body>
+</html>

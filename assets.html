@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 资产与推行" data-i18n-en="Casarte Design | Assets & Adoption">Casarte Design | 资产与推行</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
@@ -52,9 +52,11 @@
         <div class="flex items-center">
             <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="资产与推行" data-i18n-en="ASSETS & ADOPTION">资产与推行</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
@@ -64,8 +66,8 @@
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
                 <!-- 顶部返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
@@ -73,15 +75,16 @@
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与说明 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="资产与推行" data-i18n-en="ASSETS & ADOPTION">资产与推行</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="集团内 Haier Design System 组件库的访问、订阅与分发规则。" data-i18n-en="Access, subscription, and distribution rules for the internal Haier Design System component library.">
+                        集团内 Haier Design System 组件库的访问、订阅与分发规则。
                     </p>
-                </div>
+                </section>
+
+                <!-- 资产与推行内容容器 -->
+                <div id="assets_content"></div>
 
             </div>
 
@@ -91,6 +94,99 @@
             </footer>
         </main>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('assets_content');
+            if (!container) return;
+
+            container.innerHTML = `
+                <div class="space-y-20">
+
+                    <!-- ================= 01 设计资源 ================= -->
+                    <section id="module-design-resources" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="设计资源" data-i18n-en="Design Resources">设计资源</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 md:p-10 relative overflow-hidden space-y-6">
+                            <div class="absolute right-0 top-0 w-64 h-64 bg-amber-500/10 rounded-full mix-blend-overlay filter blur-3xl opacity-20 pointer-events-none"></div>
+
+                            <div class="relative z-10 space-y-2">
+                                <h3 class="text-lg font-bold text-white" data-i18n-zh="Casarte Design System 控件库" data-i18n-en="Casarte Design System Component Library">Casarte Design System 控件库</h3>
+                                <p id="figmakit-desc" class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="请先使用海尔企业邮箱注册并登录 Figma，再点击下方链接查看文件。若无法打开，请联系组件库管理员核验账号并开通查看权限。" data-i18n-en="Please register and sign in to Figma using your Haier corporate email first, then click the link below to view the file. If you cannot open it, please contact the library administrator to verify your account and grant view permissions.">
+                                    请先使用海尔企业邮箱注册并登录 Figma，再点击下方链接查看文件。若无法打开，请联系组件库管理员核验账号并开通查看权限。
+                                </p>
+                            </div>
+
+                            <div class="p-8 bg-black/30 rounded-none border border-gray-800 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative z-10">
+                                <div class="space-y-1 text-center md:text-left">
+                                    <div class="text-base md:text-lg font-bold text-white">Casarte Design System</div>
+                                    <div class="text-xs text-gray-400" data-i18n-zh="卡萨帝&Figma官方设计资产与组件库" data-i18n-en="Casarte & Figma Official Design Assets & Component Library">卡萨帝&Figma官方设计资产与组件库</div>
+                                </div>
+                                <a href="https://www.figma.com/design/xDuxxe1l0tPDAcUV9hVljs/Casarte-Design-System?node-id=19-2&t=JK7oBNEgqlGnYhA5-1" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-2.5 bg-[#E9BD85] hover:bg-[#D49E5A] !text-black hover:!text-black text-sm font-bold rounded-none transition-all shadow-lg flex items-center">
+                                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    <span data-i18n-zh="打开Figma Kit" data-i18n-en="打开Figma Kit">打开Figma Kit</span>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-t border-gray-800">
+
+                    <!-- ================= 02 组件库权限管理 ================= -->
+                    <section id="module-permission-management" class="space-y-10">
+                        <div class="flex items-baseline gap-4">
+                            <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件库权限管理" data-i18n-en="Component Library Permission Management">组件库权限管理</h2>
+                            </div>
+                        </div>
+
+                        <div class="gallery-panel p-8 overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm text-gray-300">
+                                <tbody class="divide-y divide-gray-800/50">
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85] align-top" data-i18n-zh="组件库订阅" data-i18n-en="Library Subscription">组件库订阅</td>
+                                        <td class="p-4 leading-relaxed" data-i18n-zh="获得组件库查看权限后，在自己有编辑权限的集团项目文件中，通过 Assets → Libraries 添加已发布的 Haier Design System 组件库。收到更新提示时，先确认变更对项目的影响，再应用更新。" data-i18n-en="After obtaining view access to the component library, add the published Haier Design System library via Assets → Libraries inside a group project file where you have edit access. When prompted with updates, confirm the impact of changes on your project before applying them.">获得组件库查看权限后，在自己有编辑权限的集团项目文件中，通过 Assets → Libraries 添加已发布的 Haier Design System 组件库。收到更新提示时，先确认变更对项目的影响，再应用更新。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85] align-top" data-i18n-zh="源文件编辑权限" data-i18n-en="Source File Edit Permission">源文件编辑权限</td>
+                                        <td class="p-4 leading-relaxed" data-i18n-zh="查看和订阅组件库只需该库的查看权限。源文件编辑须占用付费坐席，仅向承担组件维护职责且经审批的人员开放。请勿随意申请编辑权限。" data-i18n-en="Viewing and subscribing to the component library only requires view permission. Editing the source file occupies a paid seat and is strictly open to approved personnel responsible for component maintenance. Do not request edit permissions casually.">查看和订阅组件库只需该库的查看权限。源文件编辑须占用付费坐席，仅向承担组件维护职责且经审批的人员开放。请勿随意申请编辑权限。</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-4 w-1/4 font-medium text-[#E9BD85] align-top" data-i18n-zh="发布与分发" data-i18n-en="Release & Distribution">发布与分发</td>
+                                        <td class="p-4 leading-relaxed" data-i18n-zh="授权维护人员统一发布正式版本并附上变更说明。组件库管理员按项目需要将查看权限分配给集团内指定团队或成员，并在项目结束或人员离开时回收相应权限。集团内分发请使用官方链接，禁止公开分享、对外转发或另行发布组件库副本。" data-i18n-en="Authorized maintainers uniformly publish official releases with changelogs. Library administrators assign view permissions to designated internal teams or members as needed by projects, and revoke permissions when projects conclude or personnel leave. Use official links for internal distribution; public sharing, external forwarding, or republishing copies of the library is strictly prohibited.">授权维护人员统一发布正式版本并附上变更说明。组件库管理员按项目需要将查看权限分配给集团内指定团队或成员，并在项目结束或人员离开时回收相应权限。集团内分发请使用官方链接，禁止公开分享、对外转发或另行发布组件库副本。</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                </div>
+            `;
+
+            const applyLang = () => {
+                const lang = localStorage.getItem('haier-guideline-language') || 'zh';
+                container.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach((el) => {
+                    el.textContent = el.dataset[lang === 'zh' ? 'i18nZh' : 'i18nEn'];
+                });
+            };
+
+            applyLang();
+
+            window.addEventListener('storage', applyLang);
+            const toggleBtn = document.getElementById('language-switcher');
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    setTimeout(applyLang, 50);
+                });
+            }
+        });
+    </script>
 
     <!-- 引入统一导航脚本 -->
     <script src="haier-nav.js"></script>

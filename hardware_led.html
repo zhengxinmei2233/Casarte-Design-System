@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | LED 屏幕" data-i18n-en="Casarte Design | LED Displays">Casarte Design | LED 屏幕</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
@@ -37,6 +37,68 @@
             border-radius: 0;
         }
 
+        /* 05 结构与栅格：大底框采用卡萨帝深色面板与描边 */
+        .led-grid-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-gray);
+            border-radius: 0;
+        }
+
+        /* 8 个圆角为 2px 的正方形方块，填充 #807262 透明度 60% */
+        .led-square-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 2px;
+            background-color: rgba(128, 114, 98, 0.6);
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 768px) {
+            .led-square-btn {
+                width: 52px;
+                height: 52px;
+            }
+        }
+
+        /* 参考 typography_details.html 的七段斜切双八数码管（纯白高亮） */
+        .seg-display {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .seg-digit, .seg-blank {
+            position: relative;
+            width: var(--seg-w, 32px);
+            height: var(--seg-h, 64px);
+            display: inline-block;
+            margin: 0 calc(var(--seg-w, 32px) * 0.1);
+            vertical-align: middle;
+        }
+        .seg-digit i {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.14);
+            transition: background 0.15s;
+            will-change: transform;
+        }
+        .seg-digit i.on { background: #FFFFFF; }
+        .seg-a { clip-path: polygon(13.71% 0%, 86.29% 0%, 91.79% 2.72%, 80.94% 6.82%, 0% 6.82%); }
+        .seg-b { clip-path: polygon(95.36% 4.51%, 100% 6.82%, 100% 48.75%, 96.71% 48.75%, 86.29% 44.13%, 86.29% 7.93%); }
+        .seg-f { clip-path: polygon(0% 9.31%, 13.74% 9.31%, 13.73% 44.13%, 3.30% 48.75%, 0% 48.75%); }
+        .seg-e { clip-path: polygon(0% 51.25%, 3.30% 51.25%, 13.72% 55.87%, 13.72% 90.68%, 0% 90.68%); }
+        .seg-g { clip-path: polygon(8.03% 50%, 15.72% 46.59%, 84.28% 46.59%, 91.97% 50%, 84.28% 53.41%, 15.72% 53.41%); }
+        .seg-c { clip-path: polygon(96.71% 51.25%, 100% 51.25%, 100% 93.18%, 95.36% 95.49%, 86.29% 92.07%, 86.29% 55.87%); }
+        .seg-d { clip-path: polygon(0% 93.18%, 80.94% 93.18%, 91.79% 97.28%, 86.29% 100%, 13.71% 100%); }
+        .seg-colon { position: relative; width: calc(var(--seg-h, 64px) * 0.22); height: var(--seg-h, 64px); display: inline-block; vertical-align: middle; }
+        .seg-colon i { position: absolute; left: 35%; width: 30%; height: 12.5%; background: #FFFFFF; }
+        .seg-colon i:first-child { top: 30%; }
+        .seg-colon i:last-child { top: 58%; }
+        .seg-dotslot { position: relative; width: calc(var(--seg-h, 64px) * 0.22); height: var(--seg-h, 64px); display: inline-block; vertical-align: middle; }
+        .seg-dotslot i { position: absolute; left: 35%; bottom: 0; width: 30%; height: 12.5%; background: #FFFFFF; }
+        .seg-space { position: relative; width: calc(var(--seg-h, 64px) * 0.25); height: var(--seg-h, 64px); display: inline-block; vertical-align: middle; }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -50,49 +112,455 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="LED 屏幕" data-i18n-en="LED DISPLAYS">LED 屏幕</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white" aria-label="打开目录" data-i18n-aria-label-zh="打开目录" data-i18n-aria-label-en="Open navigation">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <!-- 侧边栏导航（内容由 haier-nav.js 注入，结构未改动） -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与导语 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="LED 屏幕" data-i18n-en="LED Displays">LED 屏幕</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed"
+                       data-i18n-zh="面向段码屏、盘膜/印刷按键与 LED 亮灯按键的设计规范。以真实硬件上的可识别、可触达和可理解为首要标准。"
+                       data-i18n-en="Guidelines for segment displays, membrane/printed buttons, and LED-illuminated buttons, prioritizing recognition, reachability, and comprehension on real hardware.">
+                        面向段码屏、盘膜/印刷按键与 LED 亮灯按键的设计规范。以真实硬件上的可识别、可触达和可理解为首要标准。
                     </p>
-                </div>
+                </section>
+
+                <!-- ================= 01 设计原则 ================= -->
+                <section id="module-design-principles" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="设计原则" data-i18n-en="Design Principles">设计原则</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-9">
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="轮廓必须清晰" data-i18n-en="Use Clear Boundaries">轮廓必须清晰</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="按键需具有可辨识的边界或独立亮灯区域，不把装饰图形当作操作边界。测试显示，明确轮廓能帮助用户快速定位控制区。"
+                                   data-i18n-en="Buttons must have recognizable boundaries or independent illuminated areas. Do not treat decorative graphics as interaction boundaries. Clear outlines help users locate controls quickly.">
+                                    按键需具有可辨识的边界或独立亮灯区域，不把装饰图形当作操作边界。测试显示，明确轮廓能帮助用户快速定位控制区。
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="语义不能只靠图形" data-i18n-en="Do Not Rely on Graphics Alone">语义不能只靠图形</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="温度、预约等参数键必须提供清晰标签；首次使用或存在歧义时，使用图标与文字组合。"
+                                   data-i18n-en="Parameter buttons such as temperature and scheduling must have clear labels. Combine icons with text for first-time use or whenever meaning may be ambiguous.">
+                                    温度、预约等参数键必须提供清晰标签；首次使用或存在歧义时，使用图标与文字组合。
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="低频参数键不抢占焦点" data-i18n-en="Keep Infrequent Controls Subdued">低频参数键不抢占焦点</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="参数键属于低频操作，默认不使用持续高亮。仅在选中、编辑或反馈状态点亮。"
+                                   data-i18n-en="Parameter buttons are used infrequently and should not remain highlighted by default. Illuminate them only when selected, edited, or providing feedback.">
+                                    参数键属于低频操作，默认不使用持续高亮。仅在选中、编辑或反馈状态点亮。
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="启动与程序切换须区分" data-i18n-en="Differentiate Start from Program Selection">启动与程序切换须区分</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="启动键避免使用易被理解为“程序切换”的表达；采用独立的启动图标，并与程序选择区拉开距离。"
+                                   data-i18n-en="Avoid expressions on Start that could be mistaken for program selection. Use a distinct Start icon and separate it from program controls.">
+                                    启动键避免使用易被理解为“程序切换”的表达；采用独立的启动图标，并与程序选择区拉开距离。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 显示亮度与色温标准 ================= -->
+                <section id="module-luminance" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="显示亮度与色温标准" data-i18n-en="Display Luminance and Color Temperature">显示亮度与色温标准</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-12 items-center">
+
+                            <!-- 左侧封面图：assets/hardware_led/hardware_led-1 -->
+                            <div class="w-full max-w-[280px] aspect-[3/4] border border-white/15 bg-white/[0.03] overflow-hidden relative flex items-center justify-center">
+                                <img id="led-cover-img"
+                                     src="assets/hardware_led/hardware_led-1.png"
+                                     alt="显示亮度与色温标准封面"
+                                     data-i18n-alt-zh="显示亮度与色温标准封面"
+                                     data-i18n-alt-en="Display Luminance and Color Temperature Cover"
+                                     class="w-full h-full object-cover block">
+                                <div id="led-cover-fallback" class="hidden absolute inset-0 flex-col items-center justify-center gap-2 p-4 text-center text-xs text-gray-400">
+                                    <span>assets/hardware_led/hardware_led-1</span>
+                                    <span class="text-[11px] text-gray-500">请确认文件已放入同级目录 assets/hardware_led/</span>
+                                </div>
+                            </div>
+
+                            <!-- 右侧标准参数：整体上下居中 -->
+                            <div class="self-center divide-y divide-white/10">
+                                <div class="flex flex-wrap items-baseline justify-between gap-3 pb-5">
+                                    <span class="text-sm text-gray-300" data-i18n-zh="企标号" data-i18n-en="Company standard">企标号</span>
+                                    <span class="text-base font-semibold text-white tracking-wide">Q/HCK J0008010 010—2024</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-baseline justify-between gap-3 py-5">
+                                    <span class="text-sm text-gray-300" data-i18n-zh="覆盖面板的显示文字亮度" data-i18n-en="Text luminance with a cover panel">覆盖面板的显示文字亮度</span>
+                                    <span class="text-lg font-semibold text-[#E9BD85]">≥ 80 cd/m<sup class="text-xs">2</sup></span>
+                                </div>
+
+                                <div class="flex flex-wrap items-baseline justify-between gap-3 py-5">
+                                    <span class="text-sm text-gray-300" data-i18n-zh="菲林裸板的显示文字亮度" data-i18n-en="Text luminance on a bare film panel">菲林裸板的显示文字亮度</span>
+                                    <span class="text-lg font-semibold text-[#E9BD85]">≥ 600 cd/m<sup class="text-xs">2</sup></span>
+                                </div>
+
+                                <div class="flex flex-wrap items-baseline justify-between gap-3 pt-5">
+                                    <span class="text-sm text-gray-300" data-i18n-zh="正白光 LED 灯珠色温" data-i18n-en="Color temperature of pure white LEDs">正白光 LED 灯珠色温</span>
+                                    <span class="text-lg font-semibold text-[#E9BD85]">6500–12000 K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 设计元素尺寸要求 ================= -->
+                <section id="module-element-size" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="设计元素尺寸要求" data-i18n-en="Design Element Size Requirements">设计元素尺寸要求</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="以下为真实成品上的可见尺寸，不是设计稿像素值；需在打样件上复核丝印、透光与观看距离。"
+                               data-i18n-en="These are visible dimensions on the finished product, not design-file pixels. Verify printing, light transmission, and viewing distance on prototypes.">
+                                以下为真实成品上的可见尺寸，不是设计稿像素值；需在打样件上复核丝印、透光与观看距离。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full min-w-[720px] text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4 w-1/3" data-i18n-zh="内容类型" data-i18n-en="Content Type">内容类型</th>
+                                    <th class="p-4" data-i18n-zh="信息展示（非按键）" data-i18n-en="Information Display (Non-button)">信息展示（非按键）</th>
+                                    <th class="p-4" data-i18n-zh="作为按键" data-i18n-en="As a Button">作为按键</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="中文" data-i18n-en="Chinese">中文</td>
+                                    <td class="p-4" data-i18n-zh="字高 ≥ 3.5 mm" data-i18n-en="Character height ≥ 3.5 mm">字高 ≥ 3.5 mm</td>
+                                    <td class="p-4" data-i18n-zh="字高 ≥ 4.5 mm" data-i18n-en="Character height ≥ 4.5 mm">字高 ≥ 4.5 mm</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="数字" data-i18n-en="Numerals">数字</td>
+                                    <td class="p-4" data-i18n-zh="字高 ≥ 4 mm" data-i18n-en="Character height ≥ 4 mm">字高 ≥ 4 mm</td>
+                                    <td class="p-4" data-i18n-zh="字高 ≥ 4.5 mm" data-i18n-en="Character height ≥ 4.5 mm">字高 ≥ 4.5 mm</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="英文" data-i18n-en="English">英文</td>
+                                    <td class="p-4" data-i18n-zh="字高 ≥ 3.5 mm" data-i18n-en="Character height ≥ 3.5 mm">字高 ≥ 3.5 mm</td>
+                                    <td class="p-4" data-i18n-zh="字高 ≥ 4.5 mm" data-i18n-en="Character height ≥ 4.5 mm">字高 ≥ 4.5 mm</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="写实彩色图标" data-i18n-en="Realistic Color Icon">写实彩色图标</td>
+                                    <td class="p-4" data-i18n-zh="≥ 5.5 mm" data-i18n-en="≥ 5.5 mm">≥ 5.5 mm</td>
+                                    <td class="p-4" data-i18n-zh="≥ 8.5 mm" data-i18n-en="≥ 8.5 mm">≥ 8.5 mm</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="彩色线性图标" data-i18n-en="Color Line Icon">彩色线性图标</td>
+                                    <td class="p-4" data-i18n-zh="≥ 5 mm" data-i18n-en="≥ 5 mm">≥ 5 mm</td>
+                                    <td class="p-4" data-i18n-zh="≥ 7 mm" data-i18n-en="≥ 7 mm">≥ 7 mm</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="单色线性图标" data-i18n-en="Monochrome Line Icon">单色线性图标</td>
+                                    <td class="p-4" data-i18n-zh="≥ 4.5 mm" data-i18n-en="≥ 4.5 mm">≥ 4.5 mm</td>
+                                    <td class="p-4" data-i18n-zh="≥ 6 mm" data-i18n-en="≥ 6 mm">≥ 6 mm</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="border border-amber-500/30 bg-amber-500/10 p-5">
+                        <p class="text-sm text-amber-200/90 leading-relaxed">
+                            <span class="font-semibold" data-i18n-zh="注意：" data-i18n-en="Note:">注意：</span><span data-i18n-zh="不得为塞入有限空间而缩小到下限以下；空间不足时应减少同屏选项或分页。" data-i18n-en="Never shrink content below the minimum to fit. Reduce on-screen options or paginate when space is insufficient.">不得为塞入有限空间而缩小到下限以下；空间不足时应减少同屏选项或分页。</span>
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 04 按键间距尺寸要求 ================= -->
+                <section id="module-spacing" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="按键间距尺寸要求" data-i18n-en="Button Spacing Requirements">按键间距尺寸要求</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+
+                            <div class="space-y-3">
+                                <p class="text-sm text-gray-300" data-i18n-zh="相邻按键中心间距" data-i18n-en="Center-to-center distance between adjacent buttons">相邻按键中心间距</p>
+                                <p class="text-4xl md:text-5xl font-bold text-[#E9BD85] tracking-tight">a ≥ 14 mm</p>
+                                <p class="text-sm text-gray-400 leading-relaxed" data-i18n-zh="保留足够的中心间距，防止误触发。" data-i18n-en="Allow enough space between button centers to prevent accidental activation.">保留足够的中心间距，防止误触发。</p>
+                            </div>
+
+                            <div class="bg-black/25 border border-white/10 p-4 md:p-6">
+                                <svg viewBox="0 0 480 220" class="w-full h-auto" role="img" aria-label="相邻按键中心间距示意：两个按键圆心之间距离为 a">
+                                    <defs>
+                                        <marker id="arrow-led" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                            <path d="M 0 0 L 10 5 L 0 10 Z" fill="#E9BD85"></path>
+                                        </marker>
+                                    </defs>
+
+                                    <circle cx="140" cy="80" r="40" fill="rgba(233,189,133,0.10)" stroke="rgba(233,189,133,0.45)"></circle>
+                                    <circle cx="300" cy="80" r="40" fill="rgba(233,189,133,0.10)" stroke="rgba(233,189,133,0.45)"></circle>
+                                    <circle cx="440" cy="80" r="40" fill="rgba(233,189,133,0.06)" stroke="rgba(233,189,133,0.25)"></circle>
+
+                                    <circle cx="140" cy="80" r="3.5" fill="#E9BD85"></circle>
+                                    <circle cx="300" cy="80" r="3.5" fill="#E9BD85"></circle>
+
+                                    <line x1="140" y1="122" x2="140" y2="172" stroke="rgba(233,189,133,0.5)" stroke-width="1" stroke-dasharray="4 4"></line>
+                                    <line x1="300" y1="122" x2="300" y2="172" stroke="rgba(233,189,133,0.5)" stroke-width="1" stroke-dasharray="4 4"></line>
+
+                                    <line x1="140" y1="170" x2="292" y2="170" stroke="#E9BD85" stroke-width="1.4" marker-end="url(#arrow-led)"></line>
+                                    <line x1="300" y1="170" x2="148" y2="170" stroke="#E9BD85" stroke-width="1.4" marker-end="url(#arrow-led)"></line>
+
+                                    <text x="220" y="205" text-anchor="middle" fill="#E9BD85" font-size="18" font-family="Inter, sans-serif">a</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 05 结构与栅格 ================= -->
+                <section id="module-structure" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="结构与栅格" data-i18n-en="Structure & Grid">结构与栅格</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="适用于仅配置 LED 与双八数码管的面板。"
+                               data-i18n-en="For panels equipped only with LEDs and a dual 7-segment display.">
+                                适用于仅配置 LED 与双八数码管的面板。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="核心功能键 ≤ 8" data-i18n-en="Core Function Buttons ≤ 8">核心功能键 ≤ 8</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="核心功能按键总数不得超过 8 个，避免同层级选项过多。"
+                                   data-i18n-en="Limit core function buttons to eight to avoid too many peer-level options.">
+                                    核心功能按键总数不得超过 8 个，避免同层级选项过多。
+                                </p>
+                            </div>
+                            <div class="border-l-2 border-[#E9BD85]/60 pl-5 space-y-2">
+                                <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="双排保持单行逻辑" data-i18n-en="Preserve One Reading Flow Across Two Rows">双排保持单行逻辑</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed"
+                                   data-i18n-zh="空间不足时可使用两排，需保持明确的阅读与操作路径。"
+                                   data-i18n-en="Two rows may be used when space is limited while maintaining a clear reading and interaction path.">
+                                    空间不足时可使用两排，需保持明确的阅读与操作路径。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 双八居中 -->
+                    <div class="space-y-4">
+                        <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="双八居中" data-i18n-en="Centered Dual 7-segment Display">双八居中</h3>
+                        <div class="led-grid-panel px-5 md:px-10 py-11 flex items-center justify-center gap-3.5 md:gap-5 overflow-x-auto">
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+
+                            <div class="seg-display mx-1 md:mx-2" data-text="88:88." data-h="56" data-w="28"></div>
+
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                        </div>
+                        <p class="text-sm text-gray-400 leading-relaxed"
+                           data-i18n-zh="双八位于界面中心时，左右按键数量、间距与排列节奏需要保持对称。"
+                           data-i18n-en="When centered, keep the number, spacing, and rhythm of buttons symmetrical on both sides.">
+                            双八位于界面中心时，左右按键数量、间距与排列节奏需要保持对称。
+                        </p>
+                    </div>
+
+                    <!-- 双八居左 -->
+                    <div class="space-y-4">
+                        <h3 class="text-base md:text-lg font-bold text-white" data-i18n-zh="双八居左" data-i18n-en="Left-aligned Dual 7-segment Display">双八居左</h3>
+                        <div class="led-grid-panel px-5 md:px-10 py-11 flex items-center justify-center gap-3.5 md:gap-5 overflow-x-auto">
+                            <div class="seg-display mr-1 md:mr-2" data-text="88:88." data-h="56" data-w="28"></div>
+
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                            <span class="led-square-btn"></span>
+                        </div>
+                        <p class="text-sm text-gray-400 leading-relaxed"
+                           data-i18n-zh="双八位于左侧时，按键集中排列在右侧，并保持连续、清晰的单向操作路径。"
+                           data-i18n-en="When placed left, group buttons on the right in a continuous, clear, one-way path.">
+                            双八位于左侧时，按键集中排列在右侧，并保持连续、清晰的单向操作路径。
+                        </p>
+                    </div>
+
+                    <div class="border border-rose-500/30 bg-rose-500/10 p-5">
+                        <p class="text-sm text-rose-200/90 leading-relaxed">
+                            <span class="font-semibold" data-i18n-zh="禁止：" data-i18n-en="Do not:">禁止：</span><span data-i18n-zh="不得将双八插入按键序列中间，也不得在同一界面中分散设置多个核心元素，避免破坏连续栅格与操作路径。" data-i18n-en="Do not insert the display into a button sequence or scatter core elements across one interface; this breaks the grid and interaction path.">不得将双八插入按键序列中间，也不得在同一界面中分散设置多个核心元素，避免破坏连续栅格与操作路径。</span>
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 使用与验收 ================= -->
+                <section id="module-best-practices" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 设计与验收清单" data-i18n-en="✓ Design & Acceptance Checklist">✓ 设计与验收清单</h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+                            <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="按键边界在熄屏、点亮和强环境光下均可识别" data-i18n-en="Button boundaries remain recognizable when off, illuminated, and under strong ambient light">按键边界在熄屏、点亮和强环境光下均可识别</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="温度、预约等参数键含清晰标签" data-i18n-en="Parameter buttons have clear labels">温度、预约等参数键含清晰标签</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="电源、启动与程序切换的图标语义不混淆" data-i18n-en="Power, Start, and program-selection icons are unambiguous">电源、启动与程序切换的图标语义不混淆</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="按键间距、可触区域不小于控件实体范围" data-i18n-en="Button spacing and touch areas are no smaller than physical controls">按键间距、可触区域不小于控件实体范围</span></li>
+                            </ul>
+                            <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="文字与图标成品尺寸达到对应毫米下限" data-i18n-en="Finished text and icons meet their minimum physical dimensions">文字与图标成品尺寸达到对应毫米下限</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="非选中低频参数键不持续高亮" data-i18n-en="Unselected, infrequent controls do not remain highlighted">非选中低频参数键不持续高亮</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="电源默认位于右上，最终启动位于右下" data-i18n-en="Power defaults to upper right and final Start to lower right">电源默认位于右上，最终启动位于右下</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="在真实面板材质、亮度、视距与主手操作下验证" data-i18n-en="Validate with real materials, brightness, viewing distance, and dominant-hand operation">在真实面板材质、亮度、视距与主手操作下验证</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
 
             </div>
 
-            <!-- 页脚 -->
             <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
                 <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
             </footer>
         </main>
     </div>
 
-    <!-- 引入统一导航脚本 -->
+    <script>
+        (function () {
+            const img = document.getElementById('led-cover-img');
+            const fallback = document.getElementById('led-cover-fallback');
+            if (!img) return;
+            const candidates = [
+                'assets/hardware_led/hardware_led-1.png',
+                'assets/hardware_led/hardware_led-1.jpg',
+                'assets/hardware_led/hardware_led-1.jpeg',
+                'assets/hardware_led/hardware_led-1.webp',
+                'assets/hardware_led/hardware_led-1.svg'
+            ];
+            let idx = 0;
+            img.addEventListener('error', function () {
+                idx += 1;
+                if (idx < candidates.length) {
+                    img.src = candidates[idx];
+                } else if (fallback) {
+                    img.classList.add('hidden');
+                    fallback.classList.remove('hidden');
+                    fallback.classList.add('flex');
+                }
+            });
+        })();
+
+        (function () {
+            const SEG_MAP = {
+                '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc',
+                '5': 'afgcd', '6': 'afgecd', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg'
+            };
+
+            function renderSegDisplay(el) {
+                const text = el.getAttribute('data-text') || '';
+                const h = el.getAttribute('data-h');
+                const w = el.getAttribute('data-w');
+
+                if (h && w) {
+                    el.style.setProperty('--seg-h', h + 'px');
+                    el.style.setProperty('--seg-w', w + 'px');
+                }
+
+                let html = '';
+                for (const ch of text) {
+                    if (ch === ' ') {
+                        html += '<span class="seg-space"></span>';
+                    } else if (ch === ':') {
+                        html += '<span class="seg-colon"><i></i><i></i></span>';
+                    } else if (ch === '.') {
+                        html += '<span class="seg-dotslot"><i></i></span>';
+                    } else if (ch === '-') {
+                        html += '<span class="seg-digit"><i class="seg-a"></i><i class="seg-b"></i><i class="seg-c"></i><i class="seg-d"></i><i class="seg-e"></i><i class="seg-f"></i><i class="seg-g on"></i></span>';
+                    } else if (SEG_MAP[ch]) {
+                        const on = SEG_MAP[ch];
+                        let segs = '';
+                        'abcdefg'.split('').forEach(s => {
+                            segs += `<i class="seg-${s}${on.includes(s) ? ' on' : ''}"></i>`;
+                        });
+                        html += `<span class="seg-digit">${segs}</span>`;
+                    }
+                }
+                el.innerHTML = html;
+            }
+
+            document.querySelectorAll('.seg-display').forEach(renderSegDisplay);
+        })();
+    </script>
+
+    <!-- 导航脚本负责：侧边栏注入、返回主页、语言切换、主题覆盖 -->
     <script src="haier-nav.js"></script>
 </body>
 </html>

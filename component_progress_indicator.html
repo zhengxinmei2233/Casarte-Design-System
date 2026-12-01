@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 进度条" data-i18n-en="Casarte Design | Progress Indicator">Casarte Design | 进度条</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
@@ -37,6 +37,37 @@
             border-radius: 0;
         }
 
+        /* ===== 卡萨帝进度条组件（直角，无圆角） ===== */
+        .pb-track { background: rgba(119, 103, 91, 0.4); }
+        .pb-fill { background: #E9BD85; transition: width .35s ease, background-color .2s ease; }
+        .pb-fill-warning { background: #F7AB48; }
+        .pb-fill-danger { background: #E5484D; }
+        .pb-fill-done { background: #34D399; }
+        .pb-fill-paused { background: #666666; }
+
+        /* 加载中：循环跑动 */
+        .pb-indeterminate { position: relative; overflow: hidden; background: rgba(119, 103, 91, 0.4); }
+        .pb-indeterminate::after {
+            content: ""; position: absolute; top: 0; bottom: 0; width: 32%;
+            background: #E9BD85;
+            animation: pb-slide 1.6s ease-in-out infinite;
+        }
+        @keyframes pb-slide {
+            0%   { left: -32%; }
+            100% { left: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pb-indeterminate::after { animation: none; left: 34%; }
+        }
+
+        /* 交互示例按钮 */
+        .pb-btn {
+            border-radius: 2px; padding: 6px 18px; font-size: 12.5px;
+            background: rgba(128, 114, 98, 0.6); color: #FFFFFF;
+            border: 1px solid transparent; transition: all .2s ease;
+        }
+        .pb-btn.is-active { border-color: #FFDAAA; color: #FFDAAA; }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -50,49 +81,490 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="进度条" data-i18n-en="PROGRESS">进度条</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white" aria-label="打开目录" data-i18n-aria-label-zh="打开目录" data-i18n-aria-label-en="Open navigation">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <!-- 侧边栏导航（内容由 haier-nav.js 注入，结构未改动） -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与导语 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="进度条" data-i18n-en="Progress Indicator">进度条</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed"
+                       data-i18n-zh="给予用户当前系统执行中任务运行状态的反馈，多用于运行一段时间的场景，有效减轻用户在等待中产生的焦虑感。"
+                       data-i18n-en="Gives users feedback on the running state of an in-progress system task. Used mostly for long-running scenarios, it effectively reduces the anxiety users feel while waiting.">
+                        给予用户当前系统执行中任务运行状态的反馈，多用于运行一段时间的场景，有效减轻用户在等待中产生的焦虑感。
                     </p>
-                </div>
+                </section>
+
+                <!-- ================= 01 概览与何时使用 ================= -->
+                <section id="module-overview" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览与何时使用" data-i18n-en="Overview & When to Use">概览与何时使用</h2>
+                        </div>
+                    </div>
+
+                    <div class="w-full aspect-[1364/511] bg-black/30 border border-white/5 flex items-center justify-center p-8 overflow-hidden">
+                        <img src="assets/component_progress_indicator/component_progress_indicator-1.png" alt="component_progress_indicator-1" class="w-full h-full object-contain">
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10 space-y-4">
+                        <h3 class="text-lg font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed max-w-4xl"
+                           data-i18n-zh="用于需要持续反馈的任务。先判断任务是否可量化，再选择反馈形式。"
+                           data-i18n-en="For tasks that need continuous feedback. First decide whether the task is quantifiable, then choose the feedback form.">
+                            用于需要持续反馈的任务。先判断任务是否可量化，再选择反馈形式。
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 组件构成 ================= -->
+                <section id="module-anatomy" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件构成" data-i18n-en="Anatomy">组件构成</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="以总进度轨道、当前进度与进度描述构成基本表达，任务名称和操作按需补充。"
+                               data-i18n-en="The baseline expression consists of the total track, current progress, and a progress description; task names and actions are added as needed.">
+                                以总进度轨道、当前进度与进度描述构成基本表达，任务名称和操作按需补充。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
+                            <div class="border border-white/10 bg-black/25 p-6 md:p-10">
+                                <div class="pb-track h-1.5 w-full">
+                                    <div class="pb-fill h-full" style="width: 40%"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col justify-center gap-5">
+                                <div class="flex items-center gap-4">
+                                    <span class="flex-shrink-0 w-7 h-7 border border-[#E9BD85]/40 text-[#E9BD85] text-xs font-bold flex items-center justify-center">1</span>
+                                    <h3 class="text-sm font-bold text-white" data-i18n-zh="总进度轨道" data-i18n-en="Total Track">总进度轨道</h3>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="flex-shrink-0 w-7 h-7 border border-[#E9BD85]/40 text-[#E9BD85] text-xs font-bold flex items-center justify-center">2</span>
+                                    <h3 class="text-sm font-bold text-white" data-i18n-zh="当前进度" data-i18n-en="Current Progress">当前进度</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 组件类型 ================= -->
+                <section id="module-types" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件类型" data-i18n-en="Component Types">组件类型</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="默认选择线形；单项任务需要集中展示时使用环形，紧凑列表中使用微型。相同页面保持类型一致。"
+                               data-i18n-en="Use the linear form by default; use the circular form for a single focused task, and the micro form in compact lists. Keep the type consistent within a page.">
+                                默认选择线形；单项任务需要集中展示时使用环形，紧凑列表中使用微型。相同页面保持类型一致。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- 线形 -->
+                        <div class="space-y-4">
+                            <div class="gallery-panel p-6 h-[180px] flex items-center justify-center">
+                                <div class="w-full max-w-[240px]">
+                                    <div class="pb-track h-1.5 w-full">
+                                        <div class="pb-fill h-full" style="width: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="线形进度条" data-i18n-en="Linear Progress">线形进度条</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed" data-i18n-zh="适合常规任务，便于比较多个进度。" data-i18n-en="Suits routine tasks and makes multiple progress values easy to compare.">适合常规任务，便于比较多个进度。</p>
+                            </div>
+                        </div>
+
+                        <!-- 环形 -->
+                        <div class="space-y-4">
+                            <div class="gallery-panel p-6 h-[180px] flex items-center justify-center">
+                                <div class="relative w-[110px] h-[110px]">
+                                    <svg viewBox="0 0 96 96" class="w-full h-full -rotate-90">
+                                        <circle cx="48" cy="48" r="42" fill="none" stroke="rgba(119,103,91,.4)" stroke-width="6"></circle>
+                                        <circle cx="48" cy="48" r="42" fill="none" stroke="#E9BD85" stroke-width="6"
+                                                stroke-dasharray="263.89" stroke-dashoffset="92.36"></circle>
+                                    </svg>
+                                    <span class="absolute inset-0 flex items-center justify-center text-lg font-semibold text-[#E9BD85]">65%</span>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="环形进度条" data-i18n-en="Circular Progress">环形进度条</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed" data-i18n-zh="适合单个重点任务，读数居中。" data-i18n-en="Suits a single key task, with the reading centered.">适合单个重点任务，读数居中。</p>
+                            </div>
+                        </div>
+
+                        <!-- 微型 -->
+                        <div class="space-y-4">
+                            <div class="gallery-panel p-6 h-[180px] flex flex-col items-center justify-center gap-6">
+                                <svg width="40" height="40" viewBox="0 0 24 24" class="-rotate-90">
+                                    <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(119,103,91,.4)" stroke-width="3"></circle>
+                                    <circle cx="12" cy="12" r="9" fill="none" stroke="#E9BD85" stroke-width="3"
+                                            stroke-dasharray="56.55" stroke-dashoffset="33.93"></circle>
+                                </svg>
+                                <div class="w-full max-w-[200px]">
+                                    <div class="pb-track h-[3px] w-full">
+                                        <div class="pb-fill h-full" style="width: 70%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="微型进度条" data-i18n-en="Micro Progress">微型进度条</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed" data-i18n-zh="适合紧凑列表，读数相邻展示。" data-i18n-en="Suits compact lists, with the reading shown beside the bar.">适合紧凑列表，读数相邻展示。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 04 组件状态 ================= -->
+                <section id="module-states" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件状态" data-i18n-en="Component States">组件状态</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="通过颜色与文案区分任务状态。"
+                               data-i18n-en="Distinguish task states through color and copy.">
+                                通过颜色与文案区分任务状态。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- 进行中 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <p class="text-sm font-semibold text-white" data-i18n-zh="进行中" data-i18n-en="In Progress">进行中</p>
+                            <div class="pb-track h-1.5 w-full">
+                                <div class="pb-fill h-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 已完成 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <p class="text-sm font-semibold text-white" data-i18n-zh="已完成" data-i18n-en="Completed">已完成</p>
+                            <div class="pb-track h-1.5 w-full">
+                                <div class="pb-fill pb-fill-done h-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 加载中（循环跑动） -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <p class="text-sm font-semibold text-white" data-i18n-zh="加载中" data-i18n-en="Loading">加载中</p>
+                            <div class="pb-indeterminate h-1.5 w-full"></div>
+                        </div>
+
+                        <!-- 已暂停 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <p class="text-sm font-semibold text-white" data-i18n-zh="已暂停" data-i18n-en="Paused">已暂停</p>
+                            <div class="pb-track h-1.5 w-full">
+                                <div class="pb-fill pb-fill-paused h-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 异常提醒 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <p class="text-sm font-semibold text-white" data-i18n-zh="异常提醒" data-i18n-en="Warning">异常提醒</p>
+                            <div class="pb-track h-1.5 w-full">
+                                <div class="pb-fill pb-fill-warning h-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 任务失败 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <p class="text-sm font-semibold text-white" data-i18n-zh="任务失败" data-i18n-en="Failed">任务失败</p>
+                            <div class="pb-track h-1.5 w-full">
+                                <div class="pb-fill pb-fill-danger h-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 05 组件规格 ================= -->
+                <section id="module-specs" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件规格" data-i18n-en="Component Specs">组件规格</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="以下为本规范建议规格，硬件需按实际观看距离校准。"
+                               data-i18n-en="These are recommended specs; calibrate against the actual viewing distance on hardware.">
+                                以下为本规范建议规格，硬件需按实际观看距离校准。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full min-w-[860px] text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4 w-[12%]" data-i18n-zh="规格" data-i18n-en="Size">规格</th>
+                                    <th class="p-4 w-[16%]" data-i18n-zh="线形高度" data-i18n-en="Linear Height">线形高度</th>
+                                    <th class="p-4 w-[22%]" data-i18n-zh="环形外径 / 线宽" data-i18n-en="Ring Diameter / Stroke">环形外径 / 线宽</th>
+                                    <th class="p-4 w-[20%]" data-i18n-zh="环形读取字号" data-i18n-en="Ring Reading Size">环形读取字号</th>
+                                    <th class="p-4" data-i18n-zh="适用场景" data-i18n-en="Use Case">适用场景</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="小号" data-i18n-en="Small">小号</td>
+                                    <td class="p-4" data-i18n-zh="12 px" data-i18n-en="12 px">12 px</td>
+                                    <td class="p-4" data-i18n-zh="128 / 6 px" data-i18n-en="128 / 6 px">128 / 6 px</td>
+                                    <td class="p-4" data-i18n-zh="32 px" data-i18n-en="32 px">32 px</td>
+                                    <td class="p-4" data-i18n-zh="列表行、空间受限区域" data-i18n-en="List rows and space-constrained areas">列表行、空间受限区域</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="常规" data-i18n-en="Regular">常规</td>
+                                    <td class="p-4" data-i18n-zh="16 px" data-i18n-en="16 px">16 px</td>
+                                    <td class="p-4" data-i18n-zh="192 / 10 px" data-i18n-en="192 / 10 px">192 / 10 px</td>
+                                    <td class="p-4" data-i18n-zh="48 px" data-i18n-en="48 px">48 px</td>
+                                    <td class="p-4" data-i18n-zh="常规任务与内容区" data-i18n-en="Routine tasks and content areas">常规任务与内容区</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="大号" data-i18n-en="Large">大号</td>
+                                    <td class="p-4" data-i18n-zh="20 px" data-i18n-en="20 px">20 px</td>
+                                    <td class="p-4" data-i18n-zh="256 / 12 px" data-i18n-en="256 / 12 px">256 / 12 px</td>
+                                    <td class="p-4" data-i18n-zh="64 px" data-i18n-en="64 px">64 px</td>
+                                    <td class="p-4" data-i18n-zh="独立任务、重点反馈" data-i18n-en="Standalone tasks and key feedback">独立任务、重点反馈</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 交互示例 ================= -->
+                <section id="module-demo" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="交互示例" data-i18n-en="Interactive Example">交互示例</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="可预览进行、暂停、失败、重试和完成状态。示例不执行真实上传。"
+                               data-i18n-en="Preview in-progress, paused, failed, retry, and completed states. The example does not perform a real upload.">
+                                可预览进行、暂停、失败、重试和完成状态。示例不执行真实上传。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="flex flex-col md:flex-row gap-10 items-center">
+                            <div class="flex-1 w-full space-y-6">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="上传文件" data-i18n-en="Upload File">上传文件</p>
+
+                                <div class="pb-track h-1.5 w-full">
+                                    <div id="demo-fill" class="pb-fill h-full" style="width: 40%"></div>
+                                </div>
+
+                                <p id="demo-status" class="text-xs text-gray-400" data-i18n-zh="准备就绪，可以开始模拟上传。" data-i18n-en="Ready. You can start the simulated upload.">准备就绪，可以开始模拟上传。</p>
+
+                                <div class="flex items-center gap-3">
+                                    <button type="button" class="pb-btn is-active" data-action="start" data-i18n-zh="开始" data-i18n-en="Start">开始</button>
+                                    <button type="button" class="pb-btn" data-action="fail" data-i18n-zh="失败" data-i18n-en="Fail">失败</button>
+                                    <button type="button" class="pb-btn" data-action="reset" data-i18n-zh="重置" data-i18n-en="Reset">重置</button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-center md:w-[160px] flex-shrink-0">
+                                <div class="relative w-[120px] h-[120px]">
+                                    <svg viewBox="0 0 96 96" class="w-full h-full -rotate-90">
+                                        <circle cx="48" cy="48" r="42" fill="none" stroke="rgba(119,103,91,.4)" stroke-width="6"></circle>
+                                        <circle id="demo-ring-arc" cx="48" cy="48" r="42" fill="none" stroke="#E9BD85" stroke-width="6"
+                                                stroke-dasharray="263.89" stroke-dashoffset="158.33"></circle>
+                                    </svg>
+                                    <span id="demo-ring-text" class="absolute inset-0 flex items-center justify-center text-lg font-semibold text-[#E9BD85]">40%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 07 交互与文案 ================= -->
+                <section id="module-interaction" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">07</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="交互与文案" data-i18n-en="Interaction & Copy">交互与文案</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="让反馈随任务真实变化。进度提供信息，旁侧操作负责控制任务。"
+                               data-i18n-en="Let feedback follow the real task state. Progress provides information; adjacent actions control the task.">
+                                让反馈随任务真实变化。进度提供信息，旁侧操作负责控制任务。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="divide-y divide-white/10">
+                            <div class="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-2 md:gap-8 py-5 first:pt-0">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="真实反馈" data-i18n-en="Truthful Feedback">真实反馈</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="确定进度按实际完成量更新，不用定时器伪造百分比。任务重新开始或总量变化时，明确说明进度重置的原因。" data-i18n-en="Update progress from the actual completed amount; never fake percentages with a timer. When a task restarts or its total changes, explain clearly why progress was reset.">确定进度按实际完成量更新，不用定时器伪造百分比。任务重新开始或总量变化时，明确说明进度重置的原因。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-2 md:gap-8 py-5">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="动效节奏" data-i18n-en="Motion Rhythm">动效节奏</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="进度平滑过渡，加载循环舒缓连贯；暂停、失败或完成时停止动效。" data-i18n-en="Transitions should be smooth and loading loops calm and continuous; stop motion when paused, failed, or completed.">进度平滑过渡，加载循环舒缓连贯；暂停、失败或完成时停止动效。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-2 md:gap-8 py-5">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="等待与异常" data-i18n-en="Waiting & Exceptions">等待与异常</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="长时间未更新时补充当前阶段及原因；超时后说明处理方式，避免无限加载。不要把耗时较长直接当作失败。" data-i18n-en="When progress stalls, add the current stage and the reason; after a timeout, explain what happens next and avoid indefinite loading. Do not treat a long duration as failure.">长时间未更新时补充当前阶段及原因；超时后说明处理方式，避免无限加载。不要把耗时较长直接当作失败。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-2 md:gap-8 py-5">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="操作能力" data-i18n-en="Available Actions">操作能力</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="仅当任务支持时提供暂停、继续、取消或重试；失败重试沿用业务实际支持的续传或重启方式。设备安装等不可中断阶段不提供取消入口，并明确提示。" data-i18n-en="Offer pause, resume, cancel, or retry only when the task supports it; retry should use the resume or restart method the business actually supports. Non-interruptible stages such as device installation provide no cancel entry and must say so clearly.">仅当任务支持时提供暂停、继续、取消或重试；失败重试沿用业务实际支持的续传或重启方式。设备安装等不可中断阶段不提供取消入口，并明确提示。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-2 md:gap-8 py-5 last:pb-0">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="扩展形式" data-i18n-en="Extended Forms">扩展形式</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="等量子任务可按需使用分段进度；具有名称、顺序和操作的流程使用步骤条。缓冲区仅用于确有缓冲数据的场景，并与已完成量区分，不作为默认装饰。" data-i18n-en="Use segmented progress for equal-weight subtasks as needed; use a stepper for flows with names, order, and actions. Use a buffer only when buffering data truly exists, distinguish it from completed amount, and never use it as default decoration.">等量子任务可按需使用分段进度；具有名称、顺序和操作的流程使用步骤条。缓冲区仅用于确有缓冲数据的场景，并与已完成量区分，不作为默认装饰。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 08 使用与验收 ================= -->
+                <section id="module-best-practices" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">08</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="将进度放在对应任务附近，提供明确的任务名称。" data-i18n-en="Place progress near its task and give the task a clear name.">将进度放在对应任务附近，提供明确的任务名称。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="比较多个任务时统一总量口径、尺寸与对齐方式。" data-i18n-en="When comparing tasks, unify the total basis, size, and alignment.">比较多个任务时统一总量口径、尺寸与对齐方式。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="失败保留上下文，给出原因和可用的下一步。" data-i18n-en="Preserve context on failure and give the cause plus an available next step.">失败保留上下文，给出原因和可用的下一步。</span></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="在无法量化时显示虚构百分比，或一直停留在 99%。" data-i18n-en="Showing invented percentages when progress cannot be quantified, or stalling at 99%.">在无法量化时显示虚构百分比，或一直停留在 99%。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用闪烁、复杂渐变或多个循环动画争抢注意。" data-i18n-en="Competing for attention with flashing, complex gradients, or multiple looping animations.">用闪烁、复杂渐变或多个循环动画争抢注意。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="把进度条当作可拖动控件，或只靠颜色表示失败。" data-i18n-en="Treating the progress bar as a draggable control, or signaling failure by color alone.">把进度条当作可拖动控件，或只靠颜色表示失败。</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
             </div>
 
-            <!-- 页脚 -->
             <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
                 <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
             </footer>
         </main>
     </div>
 
-    <!-- 引入统一导航脚本 -->
+    <!-- 导航脚本负责：侧边栏注入、返回主页、语言切换、主题覆盖 -->
     <script src="haier-nav.js"></script>
+
+    <!-- 06 交互示例：仅操作示例状态，不做真实上传 -->
+    <script>
+        (function () {
+            var fill = document.getElementById('demo-fill');
+            var status = document.getElementById('demo-status');
+            var arc = document.getElementById('demo-ring-arc');
+            var ringText = document.getElementById('demo-ring-text');
+            var buttons = document.querySelectorAll('[data-action]');
+            if (!fill || !arc) return;
+
+            var C = 2 * Math.PI * 42;
+            var value = 40;
+            var timer = null;
+
+            function setActive(action) {
+                buttons.forEach(function (b) {
+                    b.classList.toggle('is-active', b.dataset.action === action);
+                });
+            }
+
+            function render(text, fillClass, color, action) {
+                fill.style.width = value + '%';
+                ringText.textContent = Math.round(value) + '%';
+                arc.setAttribute('stroke-dashoffset', String(C * (1 - value / 100)));
+                arc.setAttribute('stroke', color);
+                fill.className = 'pb-fill h-full' + (fillClass ? ' ' + fillClass : '');
+                if (text) status.textContent = text;
+                if (action !== undefined) setActive(action);
+            }
+
+            function stop() {
+                if (timer) { clearInterval(timer); timer = null; }
+            }
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var action = btn.dataset.action;
+                    stop();
+
+                    if (action === 'start') {
+                        render('正在上传…', '', '#E9BD85', 'start');
+                        timer = setInterval(function () {
+                            value = Math.min(100, value + 4);
+                            render(null, value >= 100 ? 'pb-fill-done' : '', value >= 100 ? '#34D399' : '#E9BD85', value >= 100 ? 'none' : 'start');
+                            if (value >= 100) {
+                                stop();
+                                status.textContent = '上传完成。';
+                                setActive('none');
+                            }
+                        }, 260);
+                    }
+
+                    if (action === 'fail') {
+                        render('上传失败，请重试。', 'pb-fill-danger', '#E5484D', 'fail');
+                    }
+
+                    if (action === 'reset') {
+                        value = 0;
+                        render('已重置，可以重新开始。', '', '#E9BD85', 'start');
+                    }
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
+

@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 音效" data-i18n-en="Casarte Design | Audio">Casarte Design | 音效</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
@@ -41,6 +41,210 @@
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
         ::-webkit-scrollbar-thumb:hover { background: var(--text-gold); }
+
+        /* ========== Tab（键盘页同款 1px 分隔线 + 金色选中态） ========== */
+        .audio-tablist {
+            display: flex; gap: 2.5rem;
+            border-bottom: 1px solid #1F2937;
+        }
+        .audio-tab {
+            flex: 0 0 auto; min-width: 56px; padding: 0 0 14px;
+            border-bottom: 2px solid transparent;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 14px; font-weight: 500; white-space: nowrap;
+            background: none; cursor: pointer;
+            transition: color .2s, border-color .2s;
+        }
+        .audio-tab:hover { color: rgba(255, 255, 255, 0.8); }
+        .audio-tab[aria-selected="true"] {
+            color: var(--text-gold);
+            border-bottom-color: var(--text-gold);
+            font-weight: 600;
+        }
+
+        /* ========== 音效卡片（audio-page.js 生成） ========== */
+        .audio-library :focus-visible { outline: 2px solid var(--text-gold); outline-offset: 3px; }
+
+        .audio-card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .audio-card {
+            display: flex; flex-direction: column; gap: 1rem;
+            min-width: 0; min-height: 184px; padding: 1.5rem;
+            border: 1px solid #1F2937;
+            border-radius: 0;
+            background: rgba(255, 255, 255, 0.03);
+            transition: border-color .2s, background .2s;
+        }
+        .audio-card:hover {
+            border-color: rgba(233, 189, 133, 0.3);
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        /* 对齐键盘页 h3「text-base font-bold text-white」 */
+        .audio-label {
+            font-family: 'Inter', 'Microsoft YaHei', sans-serif;
+            font-size: 1rem; line-height: 1.5rem; font-weight: 700;
+            letter-spacing: .01em; color: #FFFFFF;
+        }
+        .audio-card-description { color: #D1D5DB; }
+
+        .audio-card-actions {
+            display: flex; flex-wrap: wrap; align-items: center;
+            gap: .5rem; margin-top: auto;
+        }
+
+        .audio-action {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            min-height: 40px; padding: 8px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 0;
+            background: rgba(255, 255, 255, 0.04);
+            color: #D1D5DB;
+            font-size: 13px; font-weight: 600;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+        .audio-action:hover {
+            background: rgba(233, 189, 133, 0.12);
+            border-color: rgba(233, 189, 133, 0.45);
+            color: var(--text-gold);
+        }
+        .audio-action:disabled { cursor: wait; opacity: .55; }
+        .audio-action-play {
+            background: rgba(233, 189, 133, 0.14);
+            border-color: rgba(233, 189, 133, 0.45);
+            color: var(--text-gold);
+        }
+        .audio-action svg { width: 16px; height: 16px; flex: none; }
+
+        .audio-tone-sequence {
+            display: flex; flex-wrap: wrap; gap: .375rem; list-style: none; padding: 0; margin: 0;
+            font-variant-numeric: tabular-nums;
+        }
+        .audio-tone {
+            display: grid; place-content: center; gap: 2px;
+            flex: 0 0 48px; height: 44px; padding: 4px;
+            border: 1px solid #1F2937;
+            border-radius: 0;
+            background: rgba(255, 255, 255, 0.03);
+            color: #9CA3AF;
+            font-size: 11px; line-height: 1.35; text-align: center; white-space: nowrap;
+        }
+        .audio-tone strong { color: var(--text-gold); font-size: 13px; font-weight: 600; }
+
+        /* ========== 表格：1:1 复刻键盘页 input-type-table ========== */
+        .audio-spec-table {
+            width: 100%; border-collapse: collapse; text-align: left;
+            font-size: .875rem; line-height: 1.7;
+            color: #D1D5DB;
+            font-variant-numeric: tabular-nums;
+        }
+        .audio-spec-table th,
+        .audio-spec-table td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+        .audio-spec-table thead th {
+            color: #FFFFFF; font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid #1F2937;
+        }
+        .audio-spec-table tbody th,
+        .audio-spec-table tbody td {
+            border-bottom: 1px solid rgba(31, 41, 55, 0.5);
+        }
+        .audio-spec-table tbody th {
+            color: var(--text-gold); font-weight: 500; white-space: nowrap;
+        }
+        .audio-spec-table tbody tr:last-child > * { border-bottom: 0; }
+
+        /* JS 生成的频率表：代码列改为金色（对齐键盘页首列） */
+        #audio-frequency-reference td:first-child,
+        #audio-frequency-reference td:nth-child(3) {
+            color: var(--text-gold); font-weight: 500;
+        }
+
+        .audio-library [hidden] { display: none !important; }
+
+        /* ========== JS 注入分组：外壳归零 + 序号 + 键盘页同款 5rem/1px 节奏 ========== */
+        #speaker-library { counter-reset: audioGroup 4; }   /* 05 起 */
+        #buzzer-library  { counter-reset: audioGroup 10; }  /* 11 起 */
+
+        #speaker-library > section,
+        #buzzer-library > section {
+            padding: 0 !important;
+            margin: 0 !important;
+            background: transparent !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+        }
+        #speaker-library > section:first-child,
+        #buzzer-library > section:first-child {
+            padding-top: 5rem !important;
+            border-top: 1px solid #1F2937 !important;
+        }
+        #speaker-library > section + section,
+        #buzzer-library > section + section {
+            margin-top: 5rem !important;
+            padding-top: 5rem !important;
+            border-top: 1px solid #1F2937 !important;
+        }
+
+        /* 注入的 h2 复刻「module-num + h2」 */
+        #speaker-library > section h2,
+        #buzzer-library > section h2 {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            column-gap: 1rem;
+            align-items: baseline;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 1.5rem;
+            line-height: 2rem;
+            margin-bottom: 2.5rem !important;
+        }
+        #speaker-library > section h2::before,
+        #buzzer-library > section h2::before {
+            counter-increment: audioGroup;
+            content: counter(audioGroup, decimal-leading-zero);
+            color: var(--text-gold);
+            font-size: 1.875rem;   /* = text-3xl */
+            line-height: 2.25rem;
+            font-weight: 400;
+        }
+        @media (min-width: 768px) {
+            #speaker-library > section h2,
+            #buzzer-library > section h2 { font-size: 1.875rem; line-height: 2.25rem; }
+        }
+
+        /* 蜂鸣音卡片更紧凑 */
+        #buzzer-library .audio-card-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: stretch;
+        }
+        #buzzer-library .audio-card { min-height: 0; padding: 18px; gap: 12px; }
+
+        @media (min-width: 1280px) {
+            .audio-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 1023px) {
+            .audio-card-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 767px) {
+            .audio-tablist { gap: 1.5rem; }
+            .audio-card { padding: 1.25rem; }
+            #buzzer-library .audio-card-grid { gap: .5rem; }
+            #buzzer-library .audio-card { padding: .75rem; }
+            #buzzer-library .audio-action { max-width: 100%; padding-inline: .5rem; gap: .375rem; }
+            #buzzer-library .audio-action span { min-width: 0; overflow-wrap: anywhere; }
+            #buzzer-library .audio-tone-sequence { gap: .25rem; }
+            #buzzer-library .audio-tone { flex-basis: 40px; }
+        }
     </style>
 </head>
 
@@ -50,49 +254,220 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="音效" data-i18n-en="AUDIO">音效</h1>
         </div>
         <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <!-- 侧边栏导航（不动） -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
-                    </p>
+                <!-- 大标题 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="音效" data-i18n-en="AUDIO">音效</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="以柔和、克制且可识别的声音表达操作、完成、提醒与故障，并与灯光及界面状态同步。" data-i18n-en="Use soft, restrained, recognizable sounds for actions, completion, alerts, and faults. Keep them in sync with lighting and on-screen states.">以柔和、克制且可识别的声音表达操作、完成、提醒与故障，并与灯光及界面状态同步。</p>
+                </section>
+
+                <!-- 音效库 -->
+                <div class="audio-library">
+                    <div class="audio-tablist mb-16" role="tablist" aria-label="音效类型 Sound type">
+                        <button class="audio-tab" type="button" role="tab" id="speaker-tab" aria-controls="speaker-panel" aria-selected="true">
+                            <span data-i18n-zh="喇叭音" data-i18n-en="Speaker tones">喇叭音</span>
+                        </button>
+                        <button class="audio-tab" type="button" role="tab" id="buzzer-tab" aria-controls="buzzer-panel" aria-selected="false" tabindex="-1">
+                            <span data-i18n-zh="蜂鸣音" data-i18n-en="Buzzer tones">蜂鸣音</span>
+                        </button>
+                    </div>
+
+                    <!-- ================= 喇叭音 ================= -->
+                    <div id="speaker-panel" role="tabpanel" aria-labelledby="speaker-tab" tabindex="0" class="space-y-20">
+
+                        <!-- 01 品牌调性 -->
+                        <section id="module-brand-tonality" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="品牌调性" data-i18n-en="Brand Tonality">品牌调性</h2>
+                                </div>
+                            </div>
+                            <div class="gallery-panel p-8 space-y-3">
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="以表现典雅、轻奢质感为核心调性。" data-i18n-en="Elegance and quiet luxury form the core tonality.">以表现典雅、轻奢质感为核心调性。</p>
+                            </div>
+                        </section>
+
+                        <hr class="border-t border-gray-800">
+
+                        <!-- 02 音区选择策略 -->
+                        <section id="module-register" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="音区选择策略" data-i18n-en="Register Strategy">音区选择策略</h2>
+                                </div>
+                            </div>
+                            <div class="gallery-panel p-8 overflow-x-auto">
+                                <table class="audio-spec-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="w-1/4" data-i18n-zh="项目" data-i18n-en="Item">项目</th>
+                                            <th data-i18n-zh="标准" data-i18n-en="Specification">标准</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row" data-i18n-zh="频率" data-i18n-en="Frequency">频率</th>
+                                            <td data-i18n-zh="523Hz–1046Hz" data-i18n-en="523Hz–1046Hz">523Hz–1046Hz</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row" data-i18n-zh="音色" data-i18n-en="Timbre">音色</th>
+                                            <td data-i18n-zh="艺术感、高级感" data-i18n-en="Artistic and refined">艺术感、高级感</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row" data-i18n-zh="风格" data-i18n-en="Style">风格</th>
+                                            <td data-i18n-zh="新古典主义与印象派结合" data-i18n-en="Neoclassicism blended with Impressionism">新古典主义与印象派结合</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <hr class="border-t border-gray-800">
+
+                        <!-- 03 乐器选择策略 -->
+                        <section id="module-instrument" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="乐器选择策略" data-i18n-en="Instrument Choice">乐器选择策略</h2>
+                                </div>
+                            </div>
+                            <div class="gallery-panel p-8 space-y-3">
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="卡萨帝选择竖琴。竖琴的音色具有天然的空灵感，泛音丰富，常被用于表现仙境、流水等意象，每个音符的尾音可持续数秒，形成独特的“呼吸感”，适合表现抒情段落或自然场景（如月光、湖波），属于弹拨乐器，比钢琴用木槌敲击更有韵味和氛围感。竖琴以最小认知负荷传递了优雅感知，同时满足家电交互的实用需求。这种选择反映了高端家电从“工具”到“生活艺术”的转型策略，与卡萨帝音效的设计方向相符。" data-i18n-en="Casarte chooses the harp. Its timbre has a natural ethereality and rich overtones, and is often used to evoke wonderlands and flowing water; each note’s tail can last several seconds, creating a distinctive sense of breath. It suits lyrical passages and natural scenes such as moonlight or rippling lakes. As a plucked instrument, it carries more nuance and atmosphere than the felt-hammer strikes of a piano. The harp conveys elegance with minimal cognitive load while meeting the practical needs of home-appliance interaction. This choice reflects the shift of premium appliances from “tools” to “living art”, in line with Casarte’s sound direction.">卡萨帝选择竖琴。竖琴的音色具有天然的空灵感，泛音丰富，常被用于表现仙境、流水等意象，每个音符的尾音可持续数秒，形成独特的“呼吸感”，适合表现抒情段落或自然场景（如月光、湖波），属于弹拨乐器，比钢琴用木槌敲击更有韵味和氛围感。竖琴以最小认知负荷传递了优雅感知，同时满足家电交互的实用需求。这种选择反映了高端家电从“工具”到“生活艺术”的转型策略，与卡萨帝音效的设计方向相符。</p>
+                            </div>
+                        </section>
+
+                        <hr class="border-t border-gray-800">
+
+                        <!-- 04 品牌创作《星辰之音》 -->
+                        <section id="module-brand-sound" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="品牌创作《星辰之音》" data-i18n-en="Brand Sound · “Sound of the Stars”">品牌创作《星辰之音》</h2>
+                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="Casarte《星辰之音》" data-i18n-en="Casarte · “Sound of the Stars”">Casarte《星辰之音》</p>
+                                </div>
+                            </div>
+                            <div class="gallery-panel p-8 overflow-x-auto">
+                                <table class="audio-spec-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="w-1/4" data-i18n-zh="声音层次" data-i18n-en="Layer">声音层次</th>
+                                            <th data-i18n-zh="设计说明" data-i18n-en="Design Notes">设计说明</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row" data-i18n-zh="核心音色层（上层）" data-i18n-en="Core Timbre (Upper)">核心音色层（上层）</th>
+                                            <td data-i18n-zh="以通透、高洁的竖琴音色勾勒出旋律主线，开关机采用流行调式，注入 Swing 节奏，传递通透、空灵、宁静感。" data-i18n-en="A transparent, pure harp timbre draws the main melodic line. Power on/off uses a popular mode with a Swing rhythm, conveying clarity, ethereality, and calm.">以通透、高洁的竖琴音色勾勒出旋律主线，开关机采用流行调式，注入 Swing 节奏，传递通透、空灵、宁静感。</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row" data-i18n-zh="和声层（中间层）" data-i18n-en="Harmony (Middle)">和声层（中间层）</th>
+                                            <td data-i18n-zh="弦乐组和木管组音色，高端厚重、柔雅轻奢、仪式感。" data-i18n-en="Strings and woodwinds: premium weight, soft understated luxury, and a sense of ceremony.">弦乐组和木管组音色，高端厚重、柔雅轻奢、仪式感。</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row" data-i18n-zh="和声层（底层）" data-i18n-en="Harmony (Lower)">和声层（底层）</th>
+                                            <td data-i18n-zh="低频合成器。" data-i18n-en="Low-frequency synthesizer.">低频合成器。</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row" data-i18n-zh="现代装饰层（音效）" data-i18n-en="Modern Decorative (SFX)">现代装饰层（音效）</th>
+                                            <td data-i18n-zh="流行音束乐器增添星光质感。" data-i18n-en="Pop sound-beam instruments add a starlit shimmer.">流行音束乐器增添星光质感。</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <!-- 05–08 由 audio-page.js 注入 -->
+                        <div id="speaker-library"></div>
+                    </div>
+
+                    <!-- ================= 蜂鸣音 ================= -->
+                    <div id="buzzer-panel" role="tabpanel" aria-labelledby="buzzer-tab" tabindex="0" class="space-y-20" hidden>
+
+                        <!-- 09 频率对照标准表 -->
+                        <section id="module-frequency" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">09</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="频率对照标准表" data-i18n-en="Frequency Reference">频率对照标准表</h2>
+                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="每个交互音由一个或多个音符组成。下表列出各音符代码及其对应频率。" data-i18n-en="Each feedback sound consists of one or more notes. The table lists each note code and its frequency.">每个交互音由一个或多个音符组成。下表列出各音符代码及其对应频率。</p>
+                                </div>
+                            </div>
+                            <div class="gallery-panel p-8 overflow-x-auto">
+                                <table class="audio-spec-table audio-frequency-table">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2" data-i18n-zh="Casarte 单音白键" data-i18n-en="Casarte White Keys">Casarte 单音白键</th>
+                                            <th colspan="2" data-i18n-zh="Casarte 单音黑键" data-i18n-en="Casarte Black Keys">Casarte 单音黑键</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="w-1/4" data-i18n-zh="代码" data-i18n-en="Code">代码</th>
+                                            <th data-i18n-zh="频率 (Hz)" data-i18n-en="Frequency (Hz)">频率 (Hz)</th>
+                                            <th class="w-1/4" data-i18n-zh="代码" data-i18n-en="Code">代码</th>
+                                            <th data-i18n-zh="频率 (Hz)" data-i18n-en="Frequency (Hz)">频率 (Hz)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="audio-frequency-reference"></tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <hr class="border-t border-gray-800">
+
+                        <!-- 10 标准频谱 -->
+                        <section id="module-sequences" class="space-y-10">
+                            <div class="flex items-baseline gap-4">
+                                <span class="module-num text-3xl text-[#E9BD85]">10</span>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="标准频谱" data-i18n-en="Standard Tone Sequences">标准频谱</h2>
+                                    <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="音符按从左到右、从上到下的顺序显示代码和时长。复制后可直接粘贴到表格中。" data-i18n-en="Note codes and durations appear in order from left to right, then top to bottom. Paste copied sequences directly into a spreadsheet.">音符按从左到右、从上到下的顺序显示代码和时长。复制后可直接粘贴到表格中。</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 11–14 由 audio-page.js 注入 -->
+                        <div id="buzzer-library"></div>
+                    </div>
+
+                    <p id="audio-status" class="sr-only" role="status"></p>
                 </div>
 
             </div>
 
             <!-- 页脚 -->
             <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
-                <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
+                <p class="font-light" data-i18n-zh="© 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="© 2026 Casarte Design Lab. Internal Confidential.">© 2026 Casarte Design Lab. Internal Confidential.</p>
             </footer>
         </main>
     </div>
 
-    <!-- 引入统一导航脚本 -->
+    <!-- 注意：haier-nav.js 必须在 audio-page.js 之前 -->
     <script src="haier-nav.js"></script>
+    <script src="audio-page.js"></script>
 </body>
 </html>
+

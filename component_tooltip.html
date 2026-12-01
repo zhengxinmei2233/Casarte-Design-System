@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 弹窗" data-i18n-en="Casarte Design | Dialog">Casarte Design | 弹窗</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
@@ -37,6 +37,39 @@
             border-radius: 0;
         }
 
+        /* ===== 卡萨帝弹窗组件（按组件库比例重建） ===== */
+        .ct-stage { background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .ct-dialog { position: relative; background: rgba(128, 114, 98, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; }
+        .ct-dialog-head { padding: 24px 28px 0; }
+        .ct-title { font-size: 16px; line-height: 24px; font-weight: 600; color: #fff; text-align: center; }
+        .ct-body { margin-top: 12px; font-size: 12.5px; line-height: 21px; color: rgba(255, 255, 255, 0.75); text-align: center; }
+        .ct-close { position: absolute; right: 18px; top: 16px; font-size: 16px; line-height: 1; color: rgba(255, 255, 255, 0.6); }
+
+        .ct-actions { padding: 24px 28px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+        .ct-btn,
+        .ct-btn-gold,
+        .ct-btn-danger {
+            width: 116px; height: 34px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 12.5px; line-height: 1;
+        }
+        .ct-btn { background: rgba(255, 255, 255, 0.10); color: #fff; }
+        .ct-btn-gold { background: rgba(255, 255, 255, 0.16); color: #FFDAAA; }
+        .ct-btn-danger { background: #E5484D; color: #fff; }
+
+        /* 文字按钮变体：底部通栏 + 上分割线 + 中间竖分割线 */
+        .ct-footer { margin-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.15); display: flex; }
+        .ct-footer > span { flex: 1; display: flex; align-items: center; justify-content: center; height: 46px; font-size: 12.5px; }
+        .ct-footer .ct-footer-divider { flex: 0 0 1px; width: 1px; height: 22px; align-self: center; background: rgba(255, 255, 255, 0.15); }
+
+        .ct-cancel { color: #CCCCCC; }
+        .ct-save { color: #FFDAAA; font-weight: 600; }
+        .ct-input {
+            display: flex; align-items: center; width: 100%; height: 34px; padding: 0 12px;
+            font-size: 12.5px; background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.85);
+        }
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: #2A2A30; }
@@ -50,49 +83,507 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="弹窗" data-i18n-en="DIALOG">弹窗</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white" aria-label="打开目录" data-i18n-aria-label-zh="打开目录" data-i18n-aria-label-en="Open navigation">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <!-- 侧边栏导航（内容由 haier-nav.js 注入，结构未改动） -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与导语 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="弹窗" data-i18n-en="Dialog">弹窗</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed"
+                       data-i18n-zh="在当前页面打开浮层，承载相关信息与操作。"
+                       data-i18n-en="Opens a floating layer within the current page to carry related information and actions.">
+                        在当前页面打开浮层，承载相关信息与操作。
                     </p>
-                </div>
+                </section>
+
+                <!-- ================= 01 概览与何时使用 ================= -->
+                <section id="module-overview" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览与何时使用" data-i18n-en="Overview & When to Use">概览与何时使用</h2>
+                        </div>
+                    </div>
+
+                    <div class="w-full aspect-[1364/511] bg-black/30 border border-white/5 flex items-center justify-center p-8 overflow-hidden">
+                        <img src="assets/component_tooltip/component_tooltip-1.png" alt="component_tooltip-1" class="w-full h-full object-contain">
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10 space-y-4">
+                        <h3 class="text-lg font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed max-w-4xl"
+                           data-i18n-zh="对话框用于关键信息录入或信息确认，唤出弹窗时会中断用户当前的任务流程，所以请谨慎使用弹窗以避免对用户过度干扰。"
+                           data-i18n-en="Dialogs are used for critical data entry or confirmation. Opening one interrupts the user's current flow, so use dialogs sparingly to avoid over-interrupting users.">
+                            对话框用于关键信息录入或信息确认，唤出弹窗时会中断用户当前的任务流程，所以请谨慎使用弹窗以避免对用户过度干扰。
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 组件构成 ================= -->
+                <section id="module-anatomy" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件构成" data-i18n-en="Anatomy">组件构成</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="以留白划分标题、正文与操作区，保持信息层级清晰。"
+                               data-i18n-en="Use whitespace to separate title, body, and actions so the information hierarchy stays clear.">
+                                以留白划分标题、正文与操作区，保持信息层级清晰。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                            <div class="ct-stage aspect-[16/10] flex items-center justify-center p-6">
+                                <div class="ct-dialog w-[420px] max-w-full">
+                                    <span class="ct-close">✕</span>
+                                    <div class="ct-dialog-head">
+                                        <p class="ct-title" data-i18n-zh="设备设置" data-i18n-en="Device Settings">设备设置</p>
+                                        <p class="ct-body" data-i18n-zh="保存后，新的设置将在设备上生效。" data-i18n-en="New settings take effect on the device after saving.">保存后，新的设置将在设备上生效。</p>
+                                    </div>
+                                    <div class="ct-actions">
+                                        <span class="ct-btn" data-i18n-zh="取消" data-i18n-en="Cancel">取消</span>
+                                        <span class="ct-btn-gold" data-i18n-zh="保存" data-i18n-en="Save">保存</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-5">
+                                <div class="flex items-start gap-4">
+                                    <span class="flex-shrink-0 w-7 h-7 border border-[#E9BD85]/40 text-[#E9BD85] text-xs font-bold flex items-center justify-center">1</span>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n-zh="标题" data-i18n-en="Title">标题</h3>
+                                        <p class="text-sm text-gray-400 mt-1 leading-relaxed" data-i18n-zh="必备。居中对齐，直接说明任务或决策。" data-i18n-en="Required. Center-aligned; states the task or decision directly.">必备。居中对齐，直接说明任务或决策。</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <span class="flex-shrink-0 w-7 h-7 border border-[#E9BD85]/40 text-[#E9BD85] text-xs font-bold flex items-center justify-center">2</span>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n-zh="正文" data-i18n-en="Body">正文</h3>
+                                        <p class="text-sm text-gray-400 mt-1 leading-relaxed" data-i18n-zh="按需提供说明或表单，说明文字居中，只保留完成任务必要的信息。" data-i18n-en="Provide explanations or forms as needed; center explanatory text and keep only what the task requires.">按需提供说明或表单，说明文字居中，只保留完成任务必要的信息。</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <span class="flex-shrink-0 w-7 h-7 border border-[#E9BD85]/40 text-[#E9BD85] text-xs font-bold flex items-center justify-center">3</span>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n-zh="操作区" data-i18n-en="Actions">操作区</h3>
+                                        <p class="text-sm text-gray-400 mt-1 leading-relaxed" data-i18n-zh="按钮组位于容器居中，取消在左，主操作在右，只突出一个动作。" data-i18n-en="Center the button group; Cancel on the left, primary action on the right, emphasizing only one action.">按钮组位于容器居中，取消在左，主操作在右，只突出一个动作。</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <span class="flex-shrink-0 w-7 h-7 border border-[#E9BD85]/40 text-[#E9BD85] text-xs font-bold flex items-center justify-center">4</span>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n-zh="关闭入口" data-i18n-en="Close Entry">关闭入口</h3>
+                                        <p class="text-sm text-gray-400 mt-1 leading-relaxed" data-i18n-zh="右上角关闭与取消含义一致，不执行或保存操作。" data-i18n-en="The top-right close behaves like Cancel and performs no action or save.">右上角关闭与取消含义一致，不执行或保存操作。</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <span class="flex-shrink-0 w-7 h-7 border border-[#E9BD85]/40 text-[#E9BD85] text-xs font-bold flex items-center justify-center">5</span>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white" data-i18n-zh="遮罩" data-i18n-en="Scrim">遮罩</h3>
+                                        <p class="text-sm text-gray-400 mt-1 leading-relaxed" data-i18n-zh="覆盖当前应用区域，背景不响应点击、滚动或悬停。" data-i18n-en="Covers the current app area; the background does not respond to tap, scroll, or hover.">覆盖当前应用区域，背景不响应点击、滚动或悬停。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 弹窗样式 ================= -->
+                <section id="module-styles" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="弹窗样式" data-i18n-en="Dialog Styles">弹窗样式</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="按操作的视觉层级选择按钮或文字按钮，按钮组均匀相对弹窗容器居中。"
+                               data-i18n-en="Choose buttons or text buttons by the action hierarchy; the button group is centered within the dialog.">
+                                按操作的视觉层级选择按钮或文字按钮，按钮组均匀相对弹窗容器居中。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- 按钮弹窗 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="ct-stage aspect-[16/9] flex items-center justify-center p-6">
+                                <div class="ct-dialog w-[420px] max-w-full">
+                                    <span class="ct-close">✕</span>
+                                    <div class="ct-dialog-head">
+                                        <p class="ct-title" data-i18n-zh="设备设置" data-i18n-en="Device Settings">设备设置</p>
+                                        <p class="ct-body" data-i18n-zh="保存后，新的设置将在设备上生效。" data-i18n-en="New settings take effect on the device after saving.">保存后，新的设置将在设备上生效。</p>
+                                    </div>
+                                    <div class="ct-actions">
+                                        <span class="ct-btn" data-i18n-zh="取消" data-i18n-en="Cancel">取消</span>
+                                        <span class="ct-btn-gold" data-i18n-zh="保存" data-i18n-en="Save">保存</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="按钮弹窗" data-i18n-en="Button Dialog">按钮弹窗</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed" data-i18n-zh="沿用按钮组件的人号规格，使用主次按钮区分操作层级。" data-i18n-en="Reuse button component sizing and distinguish action hierarchy with primary and secondary buttons.">沿用按钮组件的人号规格，使用主次按钮区分操作层级。</p>
+                            </div>
+                        </div>
+
+                        <!-- 文字按钮弹窗 -->
+                        <div class="gallery-panel p-6 space-y-5">
+                            <div class="ct-stage aspect-[16/9] flex items-center justify-center p-6">
+                                <div class="ct-dialog w-[420px] max-w-full">
+                                    <span class="ct-close">✕</span>
+                                    <div class="ct-dialog-head">
+                                        <p class="ct-title" data-i18n-zh="设备设置" data-i18n-en="Device Settings">设备设置</p>
+                                        <p class="ct-body" data-i18n-zh="保存后，新的设置将在设备上生效。" data-i18n-en="New settings take effect on the device after saving.">保存后，新的设置将在设备上生效。</p>
+                                    </div>
+                                    <div class="ct-footer">
+                                        <span class="ct-cancel" data-i18n-zh="取消" data-i18n-en="Cancel">取消</span>
+                                        <span class="ct-footer-divider"></span>
+                                        <span class="ct-save" data-i18n-zh="保存" data-i18n-en="Save">保存</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-base font-bold text-white" data-i18n-zh="文字按钮弹窗" data-i18n-en="Text Button Dialog">文字按钮弹窗</h3>
+                                <p class="text-sm text-gray-400 leading-relaxed" data-i18n-zh="两项文字按钮等宽排列，中间使用竖向分割线；分割线与文字按钮等高。" data-i18n-en="Two text buttons share equal width with a vertical divider between them, matching the buttons' height.">两项文字按钮等宽排列，中间使用竖向分割线；分割线与文字按钮等高。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 04 组件类型 ================= -->
+                <section id="module-types" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件类型" data-i18n-en="Component Types">组件类型</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="功能、确认、消息共用一套容器与操作顺序。状态色只用于表达语义，不铺满弹窗。"
+                               data-i18n-en="Function, confirmation, and message dialogs share one container and action order. Status colors express semantics only and never fill the dialog.">
+                                功能、确认、消息共用一套容器与操作顺序。状态色只用于表达语义，不铺满弹窗。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- 功能弹窗 -->
+                        <div class="gallery-panel p-6 md:p-8">
+                            <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-center">
+                                <div class="ct-stage aspect-[16/9] flex items-center justify-center p-6">
+                                    <div class="ct-dialog w-[420px] max-w-full">
+                                        <span class="ct-close">✕</span>
+                                        <div class="ct-dialog-head">
+                                            <p class="ct-title" data-i18n-zh="重命名设备" data-i18n-en="Rename Device">重命名设备</p>
+                                            <p class="ct-body" data-i18n-zh="为设备设置一个容易识别的名称。" data-i18n-en="Give the device an easy-to-recognize name.">为设备设置一个容易识别的名称。</p>
+                                            <div class="ct-input mt-5" data-i18n-zh="客厅空调" data-i18n-en="Living Room AC">客厅空调</div>
+                                        </div>
+                                        <div class="ct-actions">
+                                            <span class="ct-btn" data-i18n-zh="取消" data-i18n-en="Cancel">取消</span>
+                                            <span class="ct-btn-gold" data-i18n-zh="保存" data-i18n-en="Save">保存</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="text-base font-bold text-white" data-i18n-zh="功能弹窗" data-i18n-en="Function Dialog">功能弹窗</h3>
+                                    <p class="text-sm text-gray-400 leading-relaxed" data-i18n-zh="承载轻量编辑，保存前校验，失败时保留输入。" data-i18n-en="Carries light editing; validate before saving and keep the input on failure.">承载轻量编辑，保存前校验，失败时保留输入。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 确认弹窗 -->
+                        <div class="gallery-panel p-6 md:p-8">
+                            <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-center">
+                                <div class="ct-stage aspect-[16/9] flex items-center justify-center p-6">
+                                    <div class="ct-dialog w-[420px] max-w-full">
+                                        <span class="ct-close">✕</span>
+                                        <div class="ct-dialog-head">
+                                            <p class="ct-title" data-i18n-zh="删除预约" data-i18n-en="Delete Schedule">删除预约</p>
+                                            <p class="ct-body" data-i18n-zh="将删除明天 07:30 的洗涤预约，删除后无法恢复。" data-i18n-en="This deletes tomorrow's 07:30 wash schedule. It cannot be undone.">将删除明天 07:30 的洗涤预约，删除后无法恢复。</p>
+                                        </div>
+                                        <div class="ct-actions">
+                                            <span class="ct-btn" data-i18n-zh="取消" data-i18n-en="Cancel">取消</span>
+                                            <span class="ct-btn-danger" data-i18n-zh="删除预约" data-i18n-en="Delete Schedule">删除预约</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="text-base font-bold text-white" data-i18n-zh="确认弹窗" data-i18n-en="Confirmation Dialog">确认弹窗</h3>
+                                    <p class="text-sm text-gray-400 leading-relaxed" data-i18n-zh="用于有损决策，危险操作使用红色按钮，默认聚焦取消。" data-i18n-en="For destructive decisions; use a red button for the dangerous action and focus Cancel by default.">用于有损决策，危险操作使用红色按钮，默认聚焦取消。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 消息弹窗 -->
+                        <div class="gallery-panel p-6 md:p-8">
+                            <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-center">
+                                <div class="ct-stage aspect-[16/9] flex items-center justify-center p-6">
+                                    <div class="ct-dialog w-[420px] max-w-full">
+                                        <span class="ct-close">✕</span>
+                                        <div class="ct-dialog-head">
+                                            <p class="ct-title" data-i18n-zh="设备连接已中断" data-i18n-en="Device Disconnected">设备连接已中断</p>
+                                            <p class="ct-body" data-i18n-zh="设置未同步，请检查网络后重试。" data-i18n-en="Settings were not synced. Check the network and try again.">设置未同步，请检查网络后重试。</p>
+                                        </div>
+                                        <div class="ct-actions">
+                                            <span class="ct-btn-gold" data-i18n-zh="知道了" data-i18n-en="Got it">知道了</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <h3 class="text-base font-bold text-white" data-i18n-zh="消息弹窗" data-i18n-en="Message Dialog">消息弹窗</h3>
+                                    <p class="text-sm text-gray-400 leading-relaxed" data-i18n-zh="表达一般信息、成功、警告或错误。仅在需要确认知晓时使用。" data-i18n-en="Communicates general information, success, warnings, or errors. Use only when acknowledgement is required.">表达一般信息、成功、警告或错误。仅在需要确认知晓时使用。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 05 组件规格 ================= -->
+                <section id="module-specs" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件规格" data-i18n-en="Component Specs">组件规格</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="以下为本规范建议规格，硬件需按实际观看距离校准。"
+                               data-i18n-en="These are recommended specs; calibrate against the actual viewing distance on hardware.">
+                                以下为本规范建议规格，硬件需按实际观看距离校准。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full min-w-[820px] text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4 w-[14%]" data-i18n-zh="要素" data-i18n-en="Element">要素</th>
+                                    <th class="p-4 w-[26%]" data-i18n-zh="规格" data-i18n-en="Spec">规格</th>
+                                    <th class="p-4" data-i18n-zh="应用规则" data-i18n-en="Application Rules">应用规则</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="宽度" data-i18n-en="Width">宽度</td>
+                                    <td class="p-4" data-i18n-zh="420 / 600 / 800" data-i18n-en="420 / 600 / 800">420 / 600 / 800</td>
+                                    <td class="p-4" data-i18n-zh="小号用于确认和消息；常规用于短表单；大号用于必填的表格或选择。" data-i18n-en="Small for confirmations and messages; medium for short forms; large for required tables or selections.">小号用于确认和消息；常规用于短表单；大号用于必填的表格或选择。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="高度与位置" data-i18n-en="Height & Position">高度与位置</td>
+                                    <td class="p-4" data-i18n-zh="随内容" data-i18n-en="Content-driven">随内容</td>
+                                    <td class="p-4" data-i18n-zh="默认居中，超长时仅正文纵向滚动，标题和操作保持可见；不出现横向滚动。" data-i18n-en="Centered by default; when too tall, only the body scrolls vertically, keeping title and actions visible. No horizontal scrolling.">默认居中，超长时仅正文纵向滚动，标题和操作保持可见；不出现横向滚动。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="容器" data-i18n-en="Container">容器</td>
+                                    <td class="p-4" data-i18n-zh="深棕色 List/BG-Dark，圆角 2" data-i18n-en="Dark brown List/BG-Dark, 2 radius">深棕色 List/BG-Dark，圆角 2</td>
+                                    <td class="p-4" data-i18n-zh="正文使用不透明底色，避免背景透出干扰阅读。" data-i18n-en="Use an opaque background so the page behind does not interfere with reading.">正文使用不透明底色，避免背景透出干扰阅读。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="留白" data-i18n-en="Spacing">留白</td>
+                                    <td class="p-4" data-i18n-zh="至少 32" data-i18n-en="At least 32">至少 32</td>
+                                    <td class="p-4" data-i18n-zh="标题至正文 32，正文至按钮 40，按钮间距 32；文字按钮的分割线居中于间距内。" data-i18n-en="Title to body 32, body to buttons 40, button gap 32; center the text-button divider within the gap.">标题至正文 32，正文至按钮 40，按钮间距 32；文字按钮的分割线居中于间距内。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="文字" data-i18n-en="Typography">文字</td>
+                                    <td class="p-4" data-i18n-zh="标题28/36 · 正文 20/28" data-i18n-en="Title 28/36 · Body 20/28">标题28/36 · 正文 20/28</td>
+                                    <td class="p-4" data-i18n-zh="标题中等字重，正文常规字重；辅助信息 14/24。长标题可换行，不截断关键信息。" data-i18n-en="Medium weight for titles, regular for body; auxiliary text 14/24. Long titles may wrap; never truncate critical information.">标题中等字重，正文常规字重；辅助信息 14/24。长标题可换行，不截断关键信息。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="深色组件底框效果" data-i18n-en="Dark Component Backdrop Effect">深色组件底框效果</td>
+                                    <td class="p-4" data-i18n-zh="Hierarchy Material/Blur/Focus" data-i18n-en="Hierarchy Material/Blur/Focus">Hierarchy Material/Blur/Focus</td>
+                                    <td class="p-4" data-i18n-zh="与抽屉保持一致，减少透明效果时关闭模糊并适度加深遮罩，弹窗正文始终清晰。" data-i18n-en="Stay consistent with drawers: when reducing transparency, disable blur and deepen the scrim slightly so dialog text stays clear.">与抽屉保持一致，减少透明效果时关闭模糊并适度加深遮罩，弹窗正文始终清晰。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 组件状态 ================= -->
+                <section id="module-states" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件状态" data-i18n-en="Component States">组件状态</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
+                               data-i18n-zh="所有关闭入口使用同一规则，弹窗不自动消失。不可将关闭等同于确认。"
+                               data-i18n-en="All closing entries follow one rule; the dialog never disappears on its own. Closing must not be treated as confirming.">
+                                所有关闭入口使用同一规则，弹窗不自动消失。不可将关闭等同于确认。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full min-w-[820px] text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4 w-[16%]" data-i18n-zh="场景" data-i18n-en="Scenario">场景</th>
+                                    <th class="p-4 w-[16%]" data-i18n-zh="点击遮罩" data-i18n-en="Scrim Tap">点击遮罩</th>
+                                    <th class="p-4" data-i18n-zh="关闭 / 取消 / Esc / 返回" data-i18n-en="Close / Cancel / Esc / Back">关闭 / 取消 / Esc / 返回</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="只读信息" data-i18n-en="Read-only Info">只读信息</td>
+                                    <td class="p-4" data-i18n-zh="允许关闭" data-i18n-en="Allows closing">允许关闭</td>
+                                    <td class="p-4" data-i18n-zh="关闭并将焦点返回触发入口。" data-i18n-en="Close and return focus to the entry point.">关闭并将焦点返回触发入口。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="编辑表单" data-i18n-en="Editing Form">编辑表单</td>
+                                    <td class="p-4" data-i18n-zh="默认不关闭" data-i18n-en="Does not close by default">默认不关闭</td>
+                                    <td class="p-4" data-i18n-zh="无修改可直接退出；有修改则在前弹窗内询问是否放弃，默认继续编辑。" data-i18n-en="Exit directly if unchanged; if changed, ask inside the current dialog whether to discard, defaulting to keep editing.">无修改可直接退出；有修改则在前弹窗内询问是否放弃，默认继续编辑。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="关键确认" data-i18n-en="Critical Confirmation">关键确认</td>
+                                    <td class="p-4" data-i18n-zh="不关闭" data-i18n-en="Does not close">不关闭</td>
+                                    <td class="p-4" data-i18n-zh="按取消处理，保留原数据；危险操作不能由 Enter 意外触发。" data-i18n-en="Treat as Cancel and keep the original data; dangerous actions must not be triggered accidentally by Enter.">按取消处理，保留原数据；危险操作不能由 Enter 意外触发。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="提交中" data-i18n-en="Submitting">提交中</td>
+                                    <td class="p-4" data-i18n-zh="不关闭" data-i18n-en="Does not close">不关闭</td>
+                                    <td class="p-4" data-i18n-zh="避免重复提交。不可取消的请求暂时阻止退出并说明原因；必须有超时与失败恢复。" data-i18n-en="Prevent duplicate submission. Block exit temporarily for non-cancellable requests and explain why; always provide timeout and failure recovery.">避免重复提交。不可取消的请求暂时阻止退出并说明原因；必须有超时与失败恢复。</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="校验或提交失败" data-i18n-en="Validation or Submit Failure">校验或提交失败</td>
+                                    <td class="p-4" data-i18n-zh="不关闭" data-i18n-en="Does not close">不关闭</td>
+                                    <td class="p-4" data-i18n-zh="保留内容，在字段旁或正文说明原因与恢复方式，允许修正、重试或安全退出。" data-i18n-en="Keep content, explain the cause and recovery inline or in the body, and allow fixing, retrying, or safe exit.">保留内容，在字段旁或正文说明原因与恢复方式，允许修正、重试或安全退出。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 07 组件交互 ================= -->
+                <section id="module-interaction" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">07</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件交互" data-i18n-en="Component Interaction">组件交互</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="divide-y divide-white/10">
+                            <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-8 py-5 first:pt-0">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="动效" data-i18n-en="Motion">动效</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="进入建议 200 ms，退出 160 ms，遮罩同步淡入淡出；避免弹跳和大幅缩放，尊重减少动态效果设置。" data-i18n-en="Enter at 200 ms and exit at 160 ms, with the scrim fading in sync. Avoid bounce and large scaling; respect reduced-motion settings.">进入建议 200 ms，退出 160 ms，遮罩同步淡入淡出；避免弹跳和大幅缩放，尊重减少动态效果设置。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-8 py-5">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="异步提交" data-i18n-en="Async Submit">异步提交</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="先校验，再显示“正在保存…”并阻止重复触发。仅在设备确认后关闭并反馈成功；失败或超时留在原处，保留输入并提供重试。" data-i18n-en="Validate first, then show “Saving…” and block duplicate triggers. Close and confirm only after device acknowledgement; on failure or timeout, stay in place, keep input, and offer retry.">先校验，再显示“正在保存…”并阻止重复触发。仅在设备确认后关闭并反馈成功；失败或超时留在原处，保留输入并提供重试。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-8 py-5">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="加载与布局" data-i18n-en="Loading & Layout">加载与布局</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="加载前后保持容器宽度、位置与主要高度稳定。内容区预留骨架空间，不让按钮随加载跳动。" data-i18n-en="Keep width, position, and main height stable before and after loading. Reserve skeleton space in the content area so buttons do not jump.">加载前后保持容器宽度、位置与主要高度稳定。内容区预留骨架空间，不让按钮随加载跳动。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-8 py-5 last:pb-0">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="层级与返回" data-i18n-en="Layering & Return">层级与返回</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="避免多层弹窗叠加。补充信息在当前弹窗内展开，复杂任务使用独立页面。关闭后恢复原页面的浏览位置，并将焦点返回触发入口，便于继续当前任务。" data-i18n-en="Avoid stacking multiple dialogs. Expand supporting information inside the current dialog and use a dedicated page for complex tasks. After closing, restore the previous scroll position and return focus to the entry point.">避免多层弹窗叠加。补充信息在当前弹窗内展开，复杂任务使用独立页面。关闭后恢复原页面的浏览位置，并将焦点返回触发入口，便于继续当前任务。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 08 文案规范 ================= -->
+                <section id="module-copy" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">08</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="文案规范" data-i18n-en="Copy Guidelines">文案规范</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-10">
+                        <div class="divide-y divide-white/10">
+                            <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-8 py-5 first:pt-0">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="标题说明目的" data-i18n-en="Title States Purpose">标题说明目的</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="使用“重命名设备”“删除预约”等具体任务，避免“温馨提示”“系统消息”等泛化标题。" data-i18n-en="Use specific tasks such as “Rename Device” or “Delete Schedule”; avoid generic titles like “Reminder” or “System Message”.">使用“重命名设备”“删除预约”等具体任务，避免“温馨提示”“系统消息”等泛化标题。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-8 py-5">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="正文说明后果" data-i18n-en="Body Explains Consequences">正文说明后果</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="先说影响，再说明必要条件与下一步。例如“将删除明天 07:30 的洗涤预约，删除后无法恢复。”不堆叠技术错误码。" data-i18n-en="State the impact first, then the prerequisites and next step, e.g. “This deletes tomorrow's 07:30 wash schedule and cannot be undone.” Do not stack technical error codes.">先说影响，再说明必要条件与下一步。例如“将删除明天 07:30 的洗涤预约，删除后无法恢复。”不堆叠技术错误码。</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-2 md:gap-8 py-5 last:pb-0">
+                                <p class="text-sm font-semibold text-white" data-i18n-zh="按钮描述结果" data-i18n-en="Buttons Describe Outcomes">按钮描述结果</p>
+                                <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="使用“保存”“删除预约”“继续编辑”等明确动作。消息确认可用“知道了”；不使用两个含义接近的选项。" data-i18n-en="Use explicit actions such as “Save”, “Delete Schedule”, or “Keep Editing”. Message acknowledgement can use “Got it”; never offer two near-identical options.">使用“保存”“删除预约”“继续编辑”等明确动作。消息确认可用“知道了”；不使用两个含义接近的选项。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 09 使用与验收 ================= -->
+                <section id="module-best-practices" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">09</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="只为必要决定打断任务" data-i18n-en="Interrupt only for necessary decisions">只为必要决定打断任务</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="用留白、清晰标题与单一主操作建立层级" data-i18n-en="Build hierarchy with whitespace, a clear title, and one primary action">用留白、清晰标题与单一主操作建立层级</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="保护编辑内容，让退出与重试可预期" data-i18n-en="Protect edits so exit and retry are predictable">保护编辑内容，让退出与重试可预期</span></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="每次保存都再弹出成功确认" data-i18n-en="Showing a success dialog after every save">每次保存都再弹出成功确认</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="堆叠多层弹窗或加入复杂流程" data-i18n-en="Stacking multiple dialogs or adding complex flows">堆叠多层弹窗或加入复杂流程</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="误触即丢失输入，或指令发出就提示成功" data-i18n-en="Losing input on an accidental tap, or reporting success before confirmation">误触即丢失输入，或指令发出就提示成功</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
             </div>
 
-            <!-- 页脚 -->
             <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
                 <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
             </footer>
         </main>
     </div>
 
-    <!-- 引入统一导航脚本 -->
+    <!-- 导航脚本负责：侧边栏注入、返回主页、语言切换、主题覆盖 -->
     <script src="haier-nav.js"></script>
 </body>
 </html>

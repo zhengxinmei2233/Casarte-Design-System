@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 应用栏规范" data-i18n-en="Casarte Design | App Bar Specification">Casarte Design | 应用栏规范</title>
+    <title data-i18n-zh="Casarte Design | 菜单" data-i18n-en="Casarte Design | Menu">Casarte Design | 菜单</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
             --border-gray: rgba(255, 255, 255, 0.1);
             --text-gold: #E9BD85;
+            --gold-accent: #D49E5A;
+            --casarte-brown: #593619;
         }
 
         body {
@@ -50,38 +52,390 @@
     <!-- 移动端 Header -->
     <header class="md:hidden gallery-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center border-b border-amber-900/30">
         <div class="flex items-center">
-            <a href="haier_os_design_system.html" class="mr-3 p-2 bg-white/5 hover:bg-white/10 transition-colors flex items-center text-gray-300"></a>
             <div class="w-8 h-8 mr-2 bg-[#E9BD85] text-black flex items-center justify-center font-bold text-sm">C</div>
-            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="应用栏" data-i18n-en="App Bar">应用栏</h1>
+            <h1 class="font-bold text-base text-white tracking-widest" data-i18n-zh="菜单 MENU" data-i18n-en="MENU">菜单 MENU</h1>
         </div>
-        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+        <button id="mobile-menu-btn" class="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
     </header>
 
     <div class="flex h-screen pt-16 md:pt-0">
-        <!-- 侧边栏（卡萨帝暗色材质风格） -->
-        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Haier OS 设计规范导航" aria-hidden="true"></aside>
+        <!-- 侧边栏导航（保持原样） -->
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 gallery-panel rounded-none border-r border-gray-800 z-40 overflow-y-auto" aria-label="Casarte OS 设计规范导航" aria-hidden="true"></aside>
         <div id="sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden" aria-hidden="true"></div>
 
         <!-- 主内容区 -->
         <main class="flex-1 md:ml-72 p-6 md:p-12 lg:p-16 overflow-y-auto h-full scroll-smooth" id="main-content">
-            <div class="max-w-[1360px] mx-auto pb-32 space-y-12">
-                
-                <!-- 顶部返回主页按钮 -->
+            <div class="max-w-[1360px] mx-auto pb-32 space-y-20">
+
+                <!-- 返回主页按钮 -->
                 <div class="hidden md:flex items-center mb-8">
                     <a href="haier_os_design_system.html" class="px-5 py-2.5 bg-white/15 hover:bg-white/25 transition-colors flex items-center text-white border border-white/20 rounded-none">
                         <span class="text-sm font-medium tracking-wide" data-i18n-zh="返回主页" data-i18n-en="Home">返回主页</span>
                     </a>
                 </div>
 
-                <!-- 待更新提示（只保留纯文字，已移除外框卡片及背景板） -->
-                <div class="py-20 text-center space-y-4">
-                    <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-                        <span data-i18n-zh="待更新，敬请期待..." data-i18n-en="Coming Soon...">待更新，敬请期待...</span>
-                    </h2>
-                    <p class="text-gray-400 text-sm max-w-md mx-auto">
-                        <span data-i18n-zh="当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。" data-i18n-en="This page is currently under development and will be available soon.">当前页面正在精心编写与搭建中，后续将为您呈现完整的设计标准。</span>
+                <!-- 大标题与英文对照 -->
+                <section class="border-b border-gray-800 pb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="菜单" data-i18n-en="MENU">菜单</h1>
+                    <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="菜单组件用于组织应用导航与设置功能入口，在触控界面中需保持层级清晰、选中态明确，并在浅色与浅色下维持一致的触控体验。" data-i18n-en="Menu components organize application navigation and settings entry points, maintaining clear hierarchy, explicit active states, and consistent touch experiences across surfaces.">
+                        菜单组件用于组织应用导航与设置功能入口，在触控界面中需保持层级清晰、选中态明确，并在浅色与浅色下维持一致的触控体验。
                     </p>
-                </div>
+                </section>
+
+                <!-- ================= 01 概览与何时使用 ================= -->
+                <section id="module-overview" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">01</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="概览与何时使用" data-i18n-en="Overview & When to Use">概览与何时使用</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="统一承接产品层级导航与功能入口，兼顾触控热区稳定性与视觉秩序。" data-i18n-en="Unifies product hierarchy navigation and feature entry points with stable touch targets and clear visual order.">统一承接产品层级导航与功能入口，兼顾触控热区稳定性与视觉秩序。</p>
+                        </div>
+                    </div>
+
+                    <!-- 01 全景概览图（与键盘页面 01 模块相同比例） -->
+                    <div class="w-full aspect-[1364/511] bg-black/30 flex items-center justify-center p-8 overflow-hidden">
+                        <img src="assets/component_app_bar/component_app_bar-1.png" alt="component_app_bar-1" class="w-full h-full object-contain">
+                    </div>
+
+                    <!-- 何时使用 -->
+                    <div class="gallery-panel p-8 space-y-3">
+                        <h3 class="text-lg font-bold text-white" data-i18n-zh="何时使用" data-i18n-en="When to Use">何时使用</h3>
+                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="用于承载产品的主要导航、模块内导航或一组上下文操作。少量同级内容切换优先使用标签页；单一字段的选项选择使用选择器；高频即时动作使用按钮。" data-i18n-en="Used for primary product navigation, in-module navigation, or a set of contextual actions. Prefer tabs for switching a small amount of peer content; use selectors for single-field option selection; use buttons for high-frequency immediate actions.">
+                            用于承载产品的主要导航、模块内导航或一组上下文操作。少量同级内容切换优先使用标签页；单一字段的选项选择使用选择器；高频即时动作使用按钮。
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 02 组件样式 ================= -->
+                <section id="module-component-styles" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">02</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件样式" data-i18n-en="Component Styles">组件样式</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="菜单组件由容器、分组标题、菜单项、可选图标、文本标签、展开指示和选中指示组成。菜单项保持连续列表或导航栏形态，不使用独立按钮、胶囊或卡片样式。" data-i18n-en="Menu components consist of containers, group headers, menu items, optional icons, text labels, expand indicators, and selection indicators in continuous list or bar form.">
+                                菜单组件由容器、分组标题、菜单项、可选图标、文本标签、展开指示和选中指示组成。菜单项保持连续列表或导航栏形态，不使用独立按钮、胶囊或卡片样式。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-12">
+
+                        <!-- 1. 设置菜单 -->
+                        <div class="gallery-panel p-8 md:p-10 space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-white" data-i18n-zh="1. 设置菜单" data-i18n-en="1. Settings Menu">1. 设置菜单</h3>
+                                <p class="text-sm text-gray-300 mt-1" data-i18n-zh="适用于设置类二级或同级条目切换，采用浅色表面与深棕表面对照，选中项以香槟金/暖金强调与左侧指示条标识。" data-i18n-en="Suitable for settings entries across light and dark brown surfaces, highlighting active items with champagne gold accents.">
+                                    适用于设置类二级或同级条目切换，采用浅色表面与深棕表面对照，选中项以香槟金/暖金强调与左侧指示条标识。
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+                                <!-- 浅色模式 -->
+                                <div class="space-y-3">
+                                    <div class="text-xs font-medium text-gray-400" data-i18n-zh="浅色模式" data-i18n-en="Light Mode">浅色模式</div>
+                                    <div class="w-[230px] bg-white text-[#262626] border border-gray-200/90 rounded-none divide-y divide-gray-100">
+                                        <div class="relative h-[58px] px-6 flex items-center justify-center bg-[#F6ECE0] text-[#9E6B33] font-normal text-[15px] tracking-wide">
+                                            <span class="absolute left-0 top-0 bottom-0 w-[3px] bg-[#8C5B2B]"></span>
+                                            <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        </div>
+                                        <div class="h-[58px] px-6 flex items-center justify-center text-[15px] text-[#262626] tracking-wide">
+                                            <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        </div>
+                                        <div class="h-[58px] px-6 flex items-center justify-center text-[15px] text-[#262626] tracking-wide">
+                                            <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        </div>
+                                        <div class="h-[58px] px-6 flex items-center justify-center text-[15px] text-[#262626] tracking-wide">
+                                            <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        </div>
+                                        <div class="h-[58px] px-6 flex items-center justify-center text-[15px] text-[#262626] tracking-wide">
+                                            <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 深色模式（卡萨帝深棕） -->
+                                <div class="space-y-3">
+                                    <div class="text-xs font-medium text-gray-400" data-i18n-zh="深色模式" data-i18n-en="Dark Mode">深色模式</div>
+                                    <div class="w-[230px] bg-[#695B4E] text-[#F5F5F7] border border-white/10 rounded-none divide-y divide-black/15">
+                                        <div class="relative h-[58px] px-6 flex items-center justify-center bg-[#4B341C] text-[#E9BD85] font-normal text-[15px] tracking-wide">
+                                            <span class="absolute left-0 top-0 bottom-0 w-[3px] bg-[#F2C994]"></span>
+                                            <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        </div>
+                                        <div class="h-[58px] px-6 flex items-center justify-center text-[15px] text-[#F5F5F7]/90 tracking-wide">
+                                            <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        </div>
+                                        <div class="h-[58px] px-6 flex items-center justify-center text-[15px] text-[#F5F5F7]/90 tracking-wide">
+                                            <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        </div>
+                                        <div class="h-[58px] px-6 flex items-center justify-center text-[15px] text-[#F5F5F7]/90 tracking-wide">
+                                            <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        </div>
+                                        <div class="h-[58px] px-6 flex items-center justify-center text-[15px] text-[#F5F5F7]/90 tracking-wide">
+                                            <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. 竖向菜单 -->
+                        <div class="gallery-panel p-8 md:p-10 space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-white" data-i18n-zh="2. 竖向菜单" data-i18n-en="2. Vertical Menu">2. 竖向菜单</h3>
+                                <p class="text-sm text-gray-300 mt-1" data-i18n-zh="适用于层级清晰、需要持续显示当前位置的侧边或竖向菜单，含不可点击分组标题、前置图标、文本标签与右侧箭头指示。" data-i18n-en="Suitable for vertical or sidebar menus with clear hierarchy, featuring non-interactive group headers, leading icons, labels, and trailing chevrons.">
+                                    适用于层级清晰、需要持续显示当前位置的侧边或竖向菜单，含不可点击分组标题、前置图标、文本标签与右侧箭头指示。
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+                                <!-- 浅色模式 -->
+                                <div class="space-y-3">
+                                    <div class="text-xs font-medium text-gray-400" data-i18n-zh="浅色模式" data-i18n-en="Light Mode">浅色模式</div>
+                                    <div class="w-[330px] bg-white text-[#262626] border border-gray-200/90 rounded-none divide-y divide-gray-100">
+                                        <div class="h-[54px] px-7 flex items-center text-[14px] text-[#262626] select-none" data-i18n-zh="分组标题" data-i18n-en="Group Title">分组标题</div>
+                                        <div class="h-[58px] px-7 flex items-center justify-between text-[15px] text-[#262626]">
+                                            <div class="flex items-center gap-3.5">
+                                                <svg class="w-[18px] h-[18px] text-[#262626]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                                                <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                            </div>
+                                            <svg class="w-[18px] h-[18px] text-[#262626]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M9 5l7 7-7 7"></path></svg>
+                                        </div>
+                                        <div class="relative h-[58px] px-7 flex items-center justify-between text-[15px] bg-[#F6ECE0] text-[#9E6B33]">
+                                            <span class="absolute left-0 top-0 bottom-0 w-[3px] bg-[#8C5B2B]"></span>
+                                            <div class="flex items-center gap-3.5">
+                                                <svg class="w-[18px] h-[18px] text-[#9E6B33]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                                                <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                            </div>
+                                            <svg class="w-[18px] h-[18px] text-[#9E6B33]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M9 5l7 7-7 7"></path></svg>
+                                        </div>
+                                        <div class="h-[58px] px-7 flex items-center justify-between text-[15px] text-[#262626]">
+                                            <div class="flex items-center gap-3.5">
+                                                <svg class="w-[18px] h-[18px] text-[#262626]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                                                <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                            </div>
+                                            <svg class="w-[18px] h-[18px] text-[#262626]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M9 5l7 7-7 7"></path></svg>
+                                        </div>
+                                        <div class="h-[58px] px-7 flex items-center justify-between text-[15px] text-[#262626]">
+                                            <div class="flex items-center gap-3.5">
+                                                <svg class="w-[18px] h-[18px] text-[#262626]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                                                <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                            </div>
+                                            <svg class="w-[18px] h-[18px] text-[#262626]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M9 5l7 7-7 7"></path></svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 深色模式（卡萨帝深棕） -->
+                                <div class="space-y-3">
+                                    <div class="text-xs font-medium text-gray-400" data-i18n-zh="深色模式" data-i18n-en="Dark Mode">深色模式</div>
+                                    <div class="w-[330px] bg-[#695B4E] text-[#F5F5F7] border border-white/10 rounded-none divide-y divide-black/15">
+                                        <div class="h-[54px] px-7 flex items-center text-[14px] text-[#F5F5F7] select-none" data-i18n-zh="分组标题" data-i18n-en="Group Title">分组标题</div>
+                                        <div class="h-[58px] px-7 flex items-center justify-between text-[15px] text-[#F5F5F7]/90">
+                                            <div class="flex items-center gap-3.5">
+                                                <svg class="w-[18px] h-[18px] text-[#F5F5F7]/85" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                                                <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                            </div>
+                                            <svg class="w-[18px] h-[18px] text-[#F5F5F7]/85" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M9 5l7 7-7 7"></path></svg>
+                                        </div>
+                                        <div class="relative h-[58px] px-7 flex items-center justify-between text-[15px] bg-[#593619] text-[#E9BD85]">
+                                            <span class="absolute left-0 top-0 bottom-0 w-[3px] bg-[#F2C994]"></span>
+                                            <div class="flex items-center gap-3.5">
+                                                <svg class="w-[18px] h-[18px] text-[#E9BD85]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                                                <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                            </div>
+                                            <svg class="w-[18px] h-[18px] text-[#E9BD85]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M9 5l7 7-7 7"></path></svg>
+                                        </div>
+                                        <div class="h-[58px] px-7 flex items-center justify-between text-[15px] text-[#F5F5F7]/90">
+                                            <div class="flex items-center gap-3.5">
+                                                <svg class="w-[18px] h-[18px] text-[#F5F5F7]/85" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                                                <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                            </div>
+                                            <svg class="w-[18px] h-[18px] text-[#F5F5F7]/85" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M9 5l7 7-7 7"></path></svg>
+                                        </div>
+                                        <div class="h-[58px] px-7 flex items-center justify-between text-[15px] text-[#F5F5F7]/90">
+                                            <div class="flex items-center gap-3.5">
+                                                <svg class="w-[18px] h-[18px] text-[#F5F5F7]/85" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                                                <span data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                            </div>
+                                            <svg class="w-[18px] h-[18px] text-[#F5F5F7]/85" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" d="M9 5l7 7-7 7"></path></svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. 横向菜单 -->
+                        <div class="gallery-panel p-8 md:p-10 space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-white" data-i18n-zh="3. 横向菜单" data-i18n-en="3. Horizontal Menu">3. 横向菜单</h3>
+                                <p class="text-sm text-gray-300 mt-1" data-i18n-zh="适用于数量少且稳定的一级入口，使用底部指示线标记当前选中项。" data-i18n-en="Suitable for a small, stable set of top-level entries, using a bottom indicator line to mark the active item.">
+                                    适用于数量少且稳定的一级入口，使用底部指示线标记当前选中项。
+                                </p>
+                            </div>
+
+                            <div class="space-y-6">
+                                <!-- 浅色模式 -->
+                                <div class="space-y-2">
+                                    <div class="text-xs font-medium text-gray-400" data-i18n-zh="浅色模式" data-i18n-en="Light Mode">浅色模式</div>
+                                    <div class="w-full bg-white text-[#262626] border border-gray-200/90 rounded-none pl-20 pr-12 flex items-center gap-11 h-[68px]">
+                                        <span class="h-full flex items-center text-[15px] text-[#262626] tracking-wide" data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        <span class="h-full flex items-center text-[15px] text-[#262626] tracking-wide" data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        <span class="h-full flex items-center text-[15px] font-normal text-[#9E6B33] border-b-[3px] border-[#8C5B2B] tracking-wide" data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        <span class="h-full flex items-center text-[15px] text-[#262626] tracking-wide" data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        <span class="h-full flex items-center text-[15px] text-[#262626] tracking-wide" data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                    </div>
+                                </div>
+
+                                <!-- 深色模式（卡萨帝深棕） -->
+                                <div class="space-y-2">
+                                    <div class="text-xs font-medium text-gray-400" data-i18n-zh="深色模式" data-i18n-en="Dark Mode">深色模式</div>
+                                    <div class="w-full bg-[#695B4E] text-[#F5F5F7] border border-white/10 rounded-none pl-20 pr-12 flex items-center gap-11 h-[68px]">
+                                        <span class="h-full flex items-center text-[15px] text-[#F5F5F7]/90 tracking-wide" data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        <span class="h-full flex items-center text-[15px] text-[#F5F5F7]/90 tracking-wide" data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        <span class="h-full flex items-center text-[15px] font-normal text-[#E9BD85] border-b-[3px] border-[#F2C994] tracking-wide" data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        <span class="h-full flex items-center text-[15px] text-[#F5F5F7]/90 tracking-wide" data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                        <span class="h-full flex items-center text-[15px] text-[#F5F5F7]/90 tracking-wide" data-i18n-zh="标签" data-i18n-en="Label">标签</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 03 组件规格 ================= -->
+                <section id="module-component-specs" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">03</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组件规格" data-i18n-en="Component Specifications">组件规格</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="根据界面密度、观看距离和输入方式选择小号、常规或大号规格。菜单文字保持清晰，交互热区不得小于建议值。" data-i18n-en="Choose small, regular, or large specifications based on interface density, viewing distance, and input method. Keep menu text clear and touch targets no smaller than recommended.">
+                                根据界面密度、观看距离和输入方式选择小号、常规或大号规格。菜单文字保持清晰，交互热区不得小于建议值。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm text-gray-300">
+                            <thead>
+                                <tr class="border-b border-gray-800 text-white bg-white/5">
+                                    <th class="p-4" data-i18n-zh="规格" data-i18n-en="Size">规格</th>
+                                    <th class="p-4" data-i18n-zh="菜单项高度" data-i18n-en="Menu Item Height">菜单项高度</th>
+                                    <th class="p-4" data-i18n-zh="最小交互热区" data-i18n-en="Min Touch Target">最小交互热区</th>
+                                    <th class="p-4" data-i18n-zh="水平内边距" data-i18n-en="Horizontal Padding">水平内边距</th>
+                                    <th class="p-4" data-i18n-zh="文字" data-i18n-en="Typography">文字</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50">
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="小号" data-i18n-en="Small">小号</td>
+                                    <td class="p-4">80 dp</td>
+                                    <td class="p-4">80 × 80 dp</td>
+                                    <td class="p-4">32 dp</td>
+                                    <td class="p-4">28 dp</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="常规" data-i18n-en="Regular">常规</td>
+                                    <td class="p-4">88 dp</td>
+                                    <td class="p-4">88 × 88 dp</td>
+                                    <td class="p-4">40 dp</td>
+                                    <td class="p-4">32 dp</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-medium text-[#E9BD85]" data-i18n-zh="大号" data-i18n-en="Large">大号</td>
+                                    <td class="p-4">96 dp</td>
+                                    <td class="p-4">96 × 96 dp</td>
+                                    <td class="p-4">48 dp</td>
+                                    <td class="p-4">32–36 sp</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 04 层级与内容 ================= -->
+                <section id="module-hierarchy-content" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">04</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="层级与内容" data-i18n-en="Hierarchy & Content">层级与内容</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-4">
+                        <ul class="space-y-3 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                            <li data-i18n-zh="一级入口保持稳定，按用户任务而非组织架构分组。" data-i18n-en="Keep top-level entry points stable and group them by user tasks rather than organizational structure.">一级入口保持稳定，按用户任务而非组织架构分组。</li>
+                            <li data-i18n-zh="推荐不超过 2 层；确需第 3 层时，优先拆分信息架构或进入独立页面。" data-i18n-en="Recommend no more than 2 levels; when a 3rd level is needed, prioritize splitting the information architecture or navigating to a dedicated page.">推荐不超过 2 层；确需第 3 层时，优先拆分信息架构或进入独立页面。</li>
+                            <li data-i18n-zh="标签使用简短名词或动宾短语，同一层级采用一致句式，不使用含义模糊的“其他”。" data-i18n-en="Use concise nouns or verb-object phrases for labels, keep phrasing consistent within the same level, and avoid ambiguous labels like 'Other'.">标签使用简短名词或动宾短语，同一层级采用一致句式，不使用含义模糊的“其他”。</li>
+                            <li data-i18n-zh="分组标题不可点击，不与菜单项使用相同视觉权重。" data-i18n-en="Group headers are non-interactive and must not share the same visual weight as menu items.">分组标题不可点击，不与菜单项使用相同视觉权重。</li>
+                            <li data-i18n-zh="图标只用于提升识别，不替代文字；同一菜单中要么系统性使用，要么省略。" data-i18n-en="Icons only aid recognition and do not replace text; within the same menu, either use them systematically or omit them.">图标只用于提升识别，不替代文字；同一菜单中要么系统性使用，要么省略。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 05 交互规则 ================= -->
+                <section id="module-interaction-rules" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">05</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="交互规则" data-i18n-en="Interaction Rules">交互规则</h2>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 space-y-4">
+                        <ul class="space-y-3 text-sm text-gray-300 leading-relaxed list-disc list-inside">
+                            <li data-i18n-zh="点击导航项后更新内容与选中状态；页面刷新或返回时恢复与路由一致的选中项。" data-i18n-en="Clicking a navigation item updates content and selection state; restore the route-aligned selected item on page refresh or back navigation.">点击导航项后更新内容与选中状态；页面刷新或返回时恢复与路由一致的选中项。</li>
+                            <li data-i18n-zh="同一层级通常只选中一项。父级可通过展开状态和弱高亮提示其分支包含当前位置。" data-i18n-en="Usually only one item is selected at the same level; parent items may indicate that their branch contains the current location via expanded state and subtle highlight.">同一层级通常只选中一项。父级可通过展开状态和弱高亮提示其分支包含当前位置。</li>
+                            <li data-i18n-zh="子菜单展开方向应避开视口边缘；弹出菜单在点击外部、选择完成或按 Esc 后关闭。" data-i18n-en="Submenu expansion direction should avoid viewport edges; popup menus close on outside click, selection completion, or pressing Esc.">子菜单展开方向应避开视口边缘；弹出菜单在点击外部、选择完成或按 Esc 后关闭。</li>
+                            <li data-i18n-zh="侧栏收起时保留可识别图标，并通过悬停、聚焦或长按显示文字；没有图标的菜单不可只缩成空白窄栏。" data-i18n-en="Keep recognizable icons when a sidebar collapses and reveal labels on hover, focus, or long press; menus without icons must not collapse into blank narrow strips.">侧栏收起时保留可识别图标，并通过悬停、聚焦或长按显示文字；没有图标的菜单不可只缩成空白窄栏。</li>
+                            <li data-i18n-zh="异步权限或设备状态变化不得造成菜单项跳动；需要隐藏时保持排序规则稳定。" data-i18n-en="Asynchronous permission or device state changes must not cause menu items to jump; keep sorting rules stable when items are hidden.">异步权限或设备状态变化不得造成菜单项跳动；需要隐藏时保持排序规则稳定。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="border-t border-gray-800">
+
+                <!-- ================= 06 使用与验收 ================= -->
+                <section id="module-usage-acceptance" class="space-y-10">
+                    <div class="flex items-baseline gap-4">
+                        <span class="module-num text-3xl text-[#E9BD85]">06</span>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。" data-i18n-en="Key do's and don'ts for designers and developers during creation and QA.">指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="按任务和使用频率组织菜单" data-i18n-en="Organize menus by task and usage frequency">按任务和使用频率组织菜单</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="始终明确显示当前位置" data-i18n-en="Always clearly indicate the current location">始终明确显示当前位置</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="让展开、选中与焦点状态彼此可区分" data-i18n-en="Make expanded, selected, and focused states clearly distinguishable">让展开、选中与焦点状态彼此可区分</span></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-4">
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="使用超过三层的深层级" data-i18n-en="Use deep hierarchies exceeding three levels">使用超过三层的深层级</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="在同一层混合导航与状态开关" data-i18n-en="Mix navigation and status switches on the same level">在同一层混合导航与状态开关</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="仅用图标、缩写或颜色表达含义" data-i18n-en="Rely solely on icons, abbreviations, or color to convey meaning">仅用图标、缩写或颜色表达含义</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
             </div>
 
