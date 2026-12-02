@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .cs-cb-box {
                 width: 22px;
                 height: 22px;
-                border-radius: 3px;
+                border-radius: 2px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <tbody class="divide-y divide-white/10 text-sm text-gray-200">
                             <tr class="hover:bg-white/[0.02] transition-colors">
                                 <td class="py-5 px-6 font-medium text-white" data-i18n-zh="指示器" data-i18n-en="Indicator">指示器</td>
-                                <td class="py-5 px-6 text-gray-300 font-mono text-xs md:text-sm" data-i18n-zh="方框：22 × 22 dp；圆角：3 dp" data-i18n-en="Box: 22 × 22 dp; Radius: 3 dp">方框：22 × 22 dp；圆角：3 dp</td>
+                                <td class="py-5 px-6 text-gray-300 font-mono text-xs md:text-sm" data-i18n-zh="方框：22 × 22 dp；圆角：2 dp" data-i18n-en="Box: 22 × 22 dp; Radius: 3 dp">方框：22 × 22 dp；圆角：2 dp</td>
                                 <td class="py-5 px-6 text-gray-300 leading-relaxed" data-i18n-zh="选中用对勾，半选用横线；保持方形轮廓，避免与圆形单选框混淆。" data-i18n-en="Use checkmark for checked, dash for indeterminate; maintain square contour to avoid confusion with circular radio buttons.">选中用对勾，半选用横线；保持方形轮廓，避免与圆形单选框混淆。</td>
                             </tr>
                             <tr class="hover:bg-white/[0.02] transition-colors">

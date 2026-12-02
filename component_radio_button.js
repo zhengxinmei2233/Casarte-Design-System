@@ -48,6 +48,72 @@ document.addEventListener('DOMContentLoaded', () => {
                 overflow-x: auto;
                 width: 100%;
             }
+
+            /* ===== 基础单选：默认 / 选中 / 悬停 ===== */
+            /* 悬停：26px 圆形底盘，仅 #807262 / 60% 填充，无描边 */
+            .cs-basic-radio:hover .cs-basic-disc {
+                background-color: rgba(128, 114, 98, 0.6);
+            }
+            .cs-basic-radio:hover .cs-basic-ring {
+                border-color: #E9BD85;
+            }
+            .cs-basic-radio:hover .cs-basic-label {
+                color: #E9BD85;
+            }
+            .cs-basic-radio .cs-basic-dot {
+                display: none;
+            }
+            .cs-basic-radio.is-selected .cs-basic-dot {
+                display: block;
+            }
+            .cs-basic-radio.is-selected .cs-basic-ring {
+                border-color: #E9BD85;
+            }
+            /* 已选中项：常态白字加粗 */
+            .cs-basic-radio.is-selected .cs-basic-label {
+                color: #FFFFFF;
+                font-weight: 700;
+            }
+            /* 已选中项悬停时转浅金色 */
+            .cs-basic-radio.is-selected:hover .cs-basic-label {
+                color: #E9BD85;
+            }
+
+            /* ===== 按钮式单选：默认 / 选中 / 鼠标悬停 ===== */
+            #interactive-button-radio .cs-radio-btn {
+                background: transparent;
+                border: 1.6px solid #F5F5F7;
+                color: #FFFFFF;
+                transition: all 0.2s ease;
+            }
+                        #interactive-button-radio .cs-radio-btn:hover {
+                background: rgba(128, 114, 98, 0.6);
+                border-color: #E9BD85;
+                color: #E9BD85;
+            }
+
+            #interactive-button-radio .cs-radio-btn.is-checked {
+                background: rgba(128, 114, 98, 0.6);
+                border-color: transparent;
+            }
+            /* 已选中项悬停：金边 + 浅金文字 */
+            #interactive-button-radio .cs-radio-btn.is-checked:hover {
+                border-color: #E9BD85;
+                color: #E9BD85;
+            }
+            #interactive-button-radio .cs-radio-btn .cs-radio-ring {
+                border-color: #F5F5F7;
+            }
+            #interactive-button-radio .cs-radio-btn.is-checked .cs-radio-ring,
+            #interactive-button-radio .cs-radio-btn:hover .cs-radio-ring {
+                border-color: #E9BD85;
+            }
+            #interactive-button-radio .cs-radio-btn .cs-radio-dot {
+                background-color: #E9BD85;
+            }
+            #interactive-button-radio .cs-radio-btn .cs-radio-dot.is-hidden {
+                display: none;
+            }
         </style>
 
         <div class="space-y-20">
@@ -80,60 +146,74 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- 默认 -->
+                    <!-- 默认：白色圆环 + 白色文字 -->
                     <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
                         <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="默认" data-i18n-en="Default">默认</div>
                         <div class="flex items-center gap-3 py-2">
-                            <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"></div>
-                            <span class="text-sm text-white btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
-                        </div>
-                    </div>
-                    <!-- 选中 -->
-                    <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
-                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="选中" data-i18n-en="Selected">选中</div>
-                        <div class="flex items-center gap-3 py-2">
-                            <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center">
-                                <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full"></div>
+                            <div class="w-9 h-9 flex items-center justify-center">
+                                <div class="w-5 h-5 rounded-full border-2 border-[#F5F5F7] flex items-center justify-center"></div>
                             </div>
                             <span class="text-sm text-white btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
                         </div>
                     </div>
-                    <!-- 悬停示意 -->
+                    <!-- 选中：金色圆环 + 金色内点 + 白色文字 -->
                     <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
-                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="悬停示意" data-i18n-en="Hover">悬停示意</div>
+                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="选中" data-i18n-en="Selected">选中</div>
                         <div class="flex items-center gap-3 py-2">
-                            <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"></div>
-                            <span class="text-sm text-white btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
-                        </div>
-                    </div>
-                    <!-- 按下示意 (完美还原截图中的半透明扩散发光晕圈 + 金色实心内点) -->
-                    <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
-                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="按下示意" data-i18n-en="Pressed">按下示意</div>
-                        <div class="flex items-center gap-3 py-2">
-                            <div class="w-7 h-7 rounded-full bg-[#E9BD85]/15 flex items-center justify-center">
-                                <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center bg-[#2B231D]">
+                            <div class="w-9 h-9 flex items-center justify-center">
+                                <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center">
                                     <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full"></div>
                                 </div>
                             </div>
                             <span class="text-sm text-white btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
                         </div>
                     </div>
-                    <!-- 禁用未选 -->
-                    <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30 opacity-40">
-                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="禁用未选" data-i18n-en="Disabled (Unselected)">禁用未选</div>
+                    <!-- 悬停示意：26px 圆形底盘（#807262 / 60%，无描边）+ 金色圆环 + 金色文字 -->
+                    <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
+                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="悬停示意" data-i18n-en="Hover">悬停示意</div>
                         <div class="flex items-center gap-3 py-2">
-                            <div class="w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center"></div>
-                            <span class="text-sm text-gray-400 btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
+                            <div class="w-9 h-9 flex items-center justify-center">
+                                <div class="w-[26px] h-[26px] rounded-full flex items-center justify-center" style="background-color: rgba(128, 114, 98, 0.6);">
+                                    <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"></div>
+                                </div>
+                            </div>
+                            <span class="text-sm text-[#E9BD85] btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
                         </div>
                     </div>
-                    <!-- 禁用已选 -->
-                    <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30 opacity-40">
+                    <!-- 按下示意：26px 圆形底盘（无描边）+ 金色圆环 + 金色内点 + 浅金文字 -->
+                    <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
+                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="按下示意" data-i18n-en="Pressed">按下示意</div>
+                        <div class="flex items-center gap-3 py-2">
+                            <div class="w-9 h-9 flex items-center justify-center">
+                                <div class="w-[26px] h-[26px] rounded-full flex items-center justify-center" style="background-color: rgba(128, 114, 98, 0.6);">
+                                    <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center bg-[#2B231D]">
+                                        <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="text-sm text-[#E9BD85] btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
+                        </div>
+                    </div>
+                    <!-- 禁用未选：#666666 圆环 + #666666 文字 -->
+                    <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
+                        <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="禁用未选" data-i18n-en="Disabled (Unselected)">禁用未选</div>
+                        <div class="flex items-center gap-3 py-2">
+                            <div class="w-9 h-9 flex items-center justify-center">
+                                <div class="w-5 h-5 rounded-full border-2 border-[#666666] flex items-center justify-center"></div>
+                            </div>
+                            <span class="text-sm text-[#666666] btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
+                        </div>
+                    </div>
+                    <!-- 禁用已选：#666666 圆环 + 内点 + #666666 文字 -->
+                    <div class="gallery-panel p-6 space-y-4 rounded-none border border-white/5 bg-black/30">
                         <div class="text-xs text-gray-400 font-mono tracking-wider btn-custom-font" data-i18n-zh="禁用已选" data-i18n-en="Disabled (Selected)">禁用已选</div>
                         <div class="flex items-center gap-3 py-2">
-                            <div class="w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center">
-                                <div class="w-2.5 h-2.5 bg-gray-500 rounded-full"></div>
+                            <div class="w-9 h-9 flex items-center justify-center">
+                                <div class="w-5 h-5 rounded-full border-2 border-[#666666] flex items-center justify-center">
+                                    <div class="w-2.5 h-2.5 bg-[#666666] rounded-full"></div>
+                                </div>
                             </div>
-                            <span class="text-sm text-gray-400 btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
+                            <span class="text-sm text-[#666666] btn-custom-font" data-i18n-zh="示例选项" data-i18n-en="Sample Option">示例选项</span>
                         </div>
                     </div>
                 </div>
@@ -164,26 +244,32 @@ document.addEventListener('DOMContentLoaded', () => {
                             <p class="text-xs text-gray-400 btn-custom-font" data-i18n-zh="短标签横排；整段文字与圆点共同构成点击区域。" data-i18n-en="Short labels arranged horizontally; both the label text and circular indicator form the clickable hit area.">短标签横排；整段文字与圆点共同构成点击区域。</p>
                         </div>
                         <div class="flex items-center gap-8 py-4" id="interactive-basic-radio">
-                            <label class="flex items-center gap-2.5 cursor-pointer select-none group">
+                            <label class="cs-basic-radio flex items-center gap-2.5 cursor-pointer select-none">
                                 <input type="radio" name="demo-basic" value="1" class="hidden">
-                                <div class="w-5 h-5 rounded-full border-2 border-gray-500 group-hover:border-[#E9BD85] flex items-center justify-center transition-colors">
-                                    <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full hidden"></div>
-                                </div>
-                                <span class="text-sm text-gray-300 group-hover:text-white btn-custom-font" data-i18n-zh="1次" data-i18n-en="1x">1次</span>
+                                <span class="cs-basic-disc w-[26px] h-[26px] rounded-full flex items-center justify-center">
+                                    <span class="cs-basic-ring w-5 h-5 rounded-full border-2 border-gray-500 flex items-center justify-center">
+                                        <span class="cs-basic-dot w-2.5 h-2.5 bg-[#E9BD85] rounded-full"></span>
+                                    </span>
+                                </span>
+                                <span class="cs-basic-label text-sm text-gray-300 btn-custom-font" data-i18n-zh="1次" data-i18n-en="1x">1次</span>
                             </label>
-                            <label class="flex items-center gap-2.5 cursor-pointer select-none group">
+                            <label class="cs-basic-radio is-selected flex items-center gap-2.5 cursor-pointer select-none">
                                 <input type="radio" name="demo-basic" value="2" checked class="hidden">
-                                <div class="w-5 h-5 rounded-full border-2 border-[#E9BD85] flex items-center justify-center transition-colors">
-                                    <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full"></div>
-                                </div>
-                                <span class="text-sm text-white font-bold btn-custom-font" data-i18n-zh="2次" data-i18n-en="2x">2次</span>
+                                <span class="cs-basic-disc w-[26px] h-[26px] rounded-full flex items-center justify-center">
+                                    <span class="cs-basic-ring w-5 h-5 rounded-full border-2 border-gray-500 flex items-center justify-center">
+                                        <span class="cs-basic-dot w-2.5 h-2.5 bg-[#E9BD85] rounded-full"></span>
+                                    </span>
+                                </span>
+                                <span class="cs-basic-label text-sm text-gray-300 btn-custom-font" data-i18n-zh="2次" data-i18n-en="2x">2次</span>
                             </label>
-                            <label class="flex items-center gap-2.5 cursor-pointer select-none group">
+                            <label class="cs-basic-radio flex items-center gap-2.5 cursor-pointer select-none">
                                 <input type="radio" name="demo-basic" value="3" class="hidden">
-                                <div class="w-5 h-5 rounded-full border-2 border-gray-500 group-hover:border-[#E9BD85] flex items-center justify-center transition-colors">
-                                    <div class="w-2.5 h-2.5 bg-[#E9BD85] rounded-full hidden"></div>
-                                </div>
-                                <span class="text-sm text-gray-300 group-hover:text-white btn-custom-font" data-i18n-zh="3次" data-i18n-en="3x">3次</span>
+                                <span class="cs-basic-disc w-[26px] h-[26px] rounded-full flex items-center justify-center">
+                                    <span class="cs-basic-ring w-5 h-5 rounded-full border-2 border-gray-500 flex items-center justify-center">
+                                        <span class="cs-basic-dot w-2.5 h-2.5 bg-[#E9BD85] rounded-full"></span>
+                                    </span>
+                                </span>
+                                <span class="cs-basic-label text-sm text-gray-300 btn-custom-font" data-i18n-zh="3次" data-i18n-en="3x">3次</span>
                             </label>
                         </div>
                     </div>
@@ -195,17 +281,17 @@ document.addEventListener('DOMContentLoaded', () => {
                             <p class="text-xs text-gray-400 btn-custom-font" data-i18n-zh="用于短小、同等权重的档位；保持单选语义，窄屏改为纵排。" data-i18n-en="Used for short, equal-weight levels; maintains single-selection semantics and stacks vertically on narrow screens.">用于短小、同等权重的档位；保持单选语义，窄屏改为纵排。</p>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-2" id="interactive-button-radio">
-                            <button type="button" data-val="auto" style="width: 100%; aspect-ratio: 254 / 88;" class="bg-[#30271E] border-2 border-[#E9BD85] text-white text-xs font-bold text-center rounded-none flex items-center justify-center gap-2 transition-all shadow-md btn-custom-font">
-                                <div class="w-4 h-4 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"><div class="w-2 h-2 bg-[#E9BD85] rounded-full"></div></div><span data-i18n-zh="自动" data-i18n-en="Auto">自动</span>
+                            <button type="button" data-val="auto" style="width: 100%; aspect-ratio: 254 / 88;" class="cs-radio-btn is-checked text-xs text-center rounded-none flex items-center justify-center gap-2 btn-custom-font">
+                                <div class="cs-radio-ring w-4 h-4 rounded-full border-2 flex items-center justify-center"><div class="cs-radio-dot w-2 h-2 rounded-full"></div></div><span data-i18n-zh="自动" data-i18n-en="Auto">自动</span>
                             </button>
-                            <button type="button" data-val="low" style="width: 100%; aspect-ratio: 254 / 88;" class="bg-black/20 border-2 border-gray-600 text-gray-300 text-xs text-center rounded-none hover:border-gray-400 transition-all flex items-center justify-center gap-2 btn-custom-font">
-                                <div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div><span data-i18n-zh="低" data-i18n-en="Low">低</span>
+                            <button type="button" data-val="low" style="width: 100%; aspect-ratio: 254 / 88;" class="cs-radio-btn text-xs text-center rounded-none flex items-center justify-center gap-2 btn-custom-font">
+                                <div class="cs-radio-ring w-4 h-4 rounded-full border-2 flex items-center justify-center"><div class="cs-radio-dot w-2 h-2 rounded-full is-hidden"></div></div><span data-i18n-zh="低" data-i18n-en="Low">低</span>
                             </button>
-                            <button type="button" data-val="mid" style="width: 100%; aspect-ratio: 254 / 88;" class="bg-black/20 border-2 border-gray-600 text-gray-300 text-xs text-center rounded-none hover:border-gray-400 transition-all flex items-center justify-center gap-2 btn-custom-font">
-                                <div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div><span data-i18n-zh="中" data-i18n-en="Mid">中</span>
+                            <button type="button" data-val="mid" style="width: 100%; aspect-ratio: 254 / 88;" class="cs-radio-btn text-xs text-center rounded-none flex items-center justify-center gap-2 btn-custom-font">
+                                <div class="cs-radio-ring w-4 h-4 rounded-full border-2 flex items-center justify-center"><div class="cs-radio-dot w-2 h-2 rounded-full is-hidden"></div></div><span data-i18n-zh="中" data-i18n-en="Mid">中</span>
                             </button>
-                            <button type="button" data-val="high" style="width: 100%; aspect-ratio: 254 / 88;" class="bg-black/20 border-2 border-gray-600 text-gray-300 text-xs text-center rounded-none hover:border-gray-400 transition-all flex items-center justify-center gap-2 btn-custom-font">
-                                <div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div><span data-i18n-zh="高" data-i18n-en="High">高</span>
+                            <button type="button" data-val="high" style="width: 100%; aspect-ratio: 254 / 88;" class="cs-radio-btn text-xs text-center rounded-none flex items-center justify-center gap-2 btn-custom-font">
+                                <div class="cs-radio-ring w-4 h-4 rounded-full border-2 flex items-center justify-center"><div class="cs-radio-dot w-2 h-2 rounded-full is-hidden"></div></div><span data-i18n-zh="高" data-i18n-en="High">高</span>
                             </button>
                         </div>
                     </div>
@@ -344,27 +430,13 @@ document.addEventListener('DOMContentLoaded', () => {
         labels.forEach(label => {
             label.addEventListener('click', () => {
                 labels.forEach(l => {
+                    l.classList.remove('is-selected');
                     const radio = l.querySelector('input[type="radio"]');
-                    const dot = l.querySelector('div > div');
-                    const outer = l.querySelector('div');
-                    const txt = l.querySelector('span');
-                    radio.checked = false;
-                    dot.classList.add('hidden');
-                    outer.classList.remove('border-[#E9BD85]');
-                    outer.classList.add('border-gray-500');
-                    txt.classList.remove('text-white', 'font-bold');
-                    txt.classList.add('text-gray-300');
+                    if (radio) radio.checked = false;
                 });
-                const currentRadio = label.querySelector('input[type="radio"]');
-                const currentDot = label.querySelector('div > div');
-                const currentOuter = label.querySelector('div');
-                const currentTxt = label.querySelector('span');
-                currentRadio.checked = true;
-                currentDot.classList.remove('hidden');
-                currentOuter.classList.remove('border-gray-500');
-                currentOuter.classList.add('border-[#E9BD85]');
-                currentTxt.classList.remove('text-gray-300');
-                currentTxt.classList.add('text-white', 'font-bold');
+                label.classList.add('is-selected');
+                const radio = label.querySelector('input[type="radio"]');
+                if (radio) radio.checked = true;
             });
         });
     }
@@ -376,19 +448,13 @@ document.addEventListener('DOMContentLoaded', () => {
         buttons.forEach(btn => {
             btn.addEventListener('click', () => {
                 buttons.forEach(b => {
-                    b.className = "bg-black/20 border-2 border-gray-600 text-gray-300 text-xs text-center rounded-none hover:border-gray-400 transition-all flex items-center justify-center gap-2 btn-custom-font";
-                    const span = b.querySelector('span');
-                    const zh = span ? span.dataset.i18nZh : b.textContent.trim();
-                    const en = span ? span.dataset.i18nEn : b.textContent.trim();
-                    const currentText = span ? span.textContent : b.textContent.trim();
-                    b.innerHTML = `<div class="w-4 h-4 rounded-full border-2 border-gray-400 flex items-center justify-center"></div><span data-i18n-zh="${zh}" data-i18n-en="${en}">${currentText}</span>`;
+                    b.classList.remove('is-checked');
+                    const dot = b.querySelector('.cs-radio-dot');
+                    if (dot) dot.classList.add('is-hidden');
                 });
-                btn.className = "bg-[#30271E] border-2 border-[#E9BD85] text-white text-xs font-bold text-center rounded-none flex items-center justify-center gap-2 transition-all shadow-md btn-custom-font";
-                const span = btn.querySelector('span');
-                const zh = span ? span.dataset.i18nZh : btn.textContent.trim();
-                const en = span ? span.dataset.i18nEn : btn.textContent.trim();
-                const currentText = span ? span.textContent : btn.textContent.trim();
-                btn.innerHTML = `<div class="w-4 h-4 rounded-full border-2 border-[#E9BD85] flex items-center justify-center"><div class="w-2 h-2 bg-[#E9BD85] rounded-full"></div></div><span data-i18n-zh="${zh}" data-i18n-en="${en}">${currentText}</span>`;
+                btn.classList.add('is-checked');
+                const dot = btn.querySelector('.cs-radio-dot');
+                if (dot) dot.classList.remove('is-hidden');
             });
         });
     }
@@ -416,3 +482,5 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+

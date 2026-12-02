@@ -74,42 +74,44 @@
             user-select: none;
         }
 
-        .casarte-page-btn:hover:not(:disabled):not(.is-active):not(.is-ellipsis):not(.is-focus):not(.is-loading) {
-            color: #FFDAAA;
-            border-color: rgba(255, 218, 170, 0.35);
-            background: rgba(132, 90, 48, 0.35);
-        }
-
-        /* 当前页：边框与文字 #FFDAAA，底框填充 #845A30 */
-        .casarte-page-btn.is-active {
-            background-color: #845A30;
-            border: 1px solid #FFDAAA;
-            color: #FFDAAA;
-            font-weight: 700;
-        }
-
-        /* 聚焦：去掉边框，底框填充 #807262（80% 透明度） */
+        /* ---- 悬浮 / 聚焦：浅金文字 + 浅金描边 + 较浅方形底（#807262 / 60%） ---- */
+        .casarte-page-btn:hover:not(:disabled):not(.is-active):not(.is-ellipsis):not(.is-focus):not(.is-loading),
         .casarte-page-btn.is-focus {
-            background-color: rgba(128, 114, 98, 0.8);
+            color: #FFDAAA;
+            border-color: #FFDAAA;
+            background-color: rgba(128, 114, 98, 0.6);
+        }
+
+        /* ---- 当前页：较浅方形底（#807262 / 60%），无描边，白字 ---- */
+        .casarte-page-btn.is-active {
+            background-color: rgba(128, 114, 98, 0.6);
             border: 1px solid transparent;
             color: #FFFFFF;
             font-weight: 700;
         }
+        
+        /* 当前页 hover 也进入聚焦态 */
+        .casarte-page-btn.is-active:hover {
+            color: #FFDAAA;
+            border-color: #FFDAAA;
+            background-color: rgba(128, 114, 98, 0.6);
+        }
 
-        /* 禁用：底框填充 #77675B（40% 透明度），无边框，符号颜色 #666666 */
+
+        /* ---- 不可选中：较深方形底（#77675B / 40%），无描边 ---- */
         .casarte-page-btn.is-disabled,
         .casarte-page-btn:disabled {
-            color: #666666;
+            color: rgba(255, 255, 255, 0.35);
             background-color: rgba(119, 103, 91, 0.4);
             border: 1px solid transparent;
             cursor: not-allowed;
         }
 
-        /* 加载中：边框 #FFDAAA，底框填充 #807262（80% 透明度），符号纯白且上下居中 */
+        /* ---- 加载中：较浅方形底（#807262 / 60%），无描边，白字 ---- */
         .casarte-page-btn.is-loading {
             color: #FFFFFF;
-            background-color: rgba(128, 114, 98, 0.8);
-            border: 1px solid #FFDAAA;
+            background-color: rgba(128, 114, 98, 0.6);
+            border: 1px solid transparent;
             letter-spacing: 2px;
         }
 
@@ -329,30 +331,28 @@
 
                             <!-- 当前页 -->
                             <div class="bg-black/30 border border-white/10 p-6 flex flex-col items-center justify-center gap-4">
-                                <button type="button" class="casarte-page-btn is-active w-12 h-12 text-lg" aria-current="page">3</button>
-                                <span class="text-sm text-[#FFDAAA]" data-i18n-zh="当前页" data-i18n-en="Current Page">当前页</span>
+                                <button type="button" class="casarte-page-btn is-active w-12 h-12 text-lg" aria-current="page">2</button>
+                                <span class="text-sm text-gray-300" data-i18n-zh="当前页" data-i18n-en="Current Page">当前页</span>
                             </div>
 
                             <!-- 聚焦 -->
                             <div class="bg-black/30 border border-white/10 p-6 flex flex-col items-center justify-center gap-4">
-                                <button type="button" class="casarte-page-btn is-focus w-12 h-12 text-lg">4</button>
+                                <button type="button" class="casarte-page-btn is-focus w-12 h-12 text-lg">2</button>
                                 <span class="text-sm text-gray-300" data-i18n-zh="聚焦" data-i18n-en="Focused">聚焦</span>
                             </div>
 
-                            <!-- 禁用 -->
+                            <!-- 不可选中 -->
                             <div class="bg-black/30 border border-white/10 p-6 flex flex-col items-center justify-center gap-4">
-                                <button type="button" class="casarte-page-btn is-disabled w-12 h-12" disabled aria-label="禁用翻页">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"></path></svg>
-                                </button>
-                                <span class="text-sm text-gray-400" data-i18n-zh="禁用" data-i18n-en="Disabled">禁用</span>
+                                <button type="button" class="casarte-page-btn is-disabled w-12 h-12 text-lg" disabled aria-label="不可选中">2</button>
+                                <span class="text-sm text-gray-300" data-i18n-zh="不可选中" data-i18n-en="Disabled">不可选中</span>
                             </div>
 
-                            <!-- 加载中 -->
+                            <!-- 加载 -->
                             <div class="bg-black/30 border border-white/10 p-6 flex flex-col items-center justify-center gap-4">
-                                <button type="button" class="casarte-page-btn is-loading w-12 h-12 text-lg" aria-label="加载中">
+                                <button type="button" class="casarte-page-btn is-loading w-12 h-12 text-lg" aria-label="加载">
                                     <span class="loading-dots">...</span>
                                 </button>
-                                <span class="text-sm text-gray-300" data-i18n-zh="加载中" data-i18n-en="Loading">加载中</span>
+                                <span class="text-sm text-gray-300" data-i18n-zh="加载" data-i18n-en="Loading">加载</span>
                             </div>
                         </div>
                     </div>
