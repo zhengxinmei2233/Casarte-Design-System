@@ -56,64 +56,115 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="gallery-panel p-8 space-y-6">
                     <div class="space-y-2">
                         <h3 class="text-lg font-bold text-white" data-i18n-zh="按钮类型总览" data-i18n-en="Button Types Overview">按钮类型总览</h3>
-                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="按任务优先级选择类型。单一视区只允许一个主按钮，避免多个高权重操作竞争。" data-i18n-en="Choose types based on task priority. Only one primary button is allowed per screen.">按任务优先级选择类型。单一视区只允许一个主按钮，避免多个高权重操作竞争。</p>
+                        <p class="text-sm text-gray-300 leading-relaxed" data-i18n-zh="按使用场景分为功能按钮、操作按钮与语义按钮三类。功能与语义按钮不区分深浅模式；操作按钮区分深浅模式。填充、线性、纯文字在不同场景下按需提供。" data-i18n-en="Buttons are grouped by scenario into Function, Action, and Semantic. Function and Semantic buttons do not split into dark/light modes, while Action buttons do; Filled, Linear, and Text styles are provided as needed.">按使用场景分为功能按钮、操作按钮与语义按钮三类。功能与语义按钮不区分深浅模式；操作按钮区分深浅模式。填充、线性、纯文字在不同场景下按需提供。</p>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 pt-2">
-                        <!-- 1. 主要按钮 -->
-                        <div class="p-4 bg-transparent text-center flex flex-col justify-between items-center space-y-3">
-                            <div class="py-2 flex items-center justify-center">
-                                <div class="proportional-btn proportional-border-2 flex items-center justify-center bg-white/20 rounded-none text-white btn-custom-font" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                    <div class="space-y-[3.6rem] pt-2">
+
+                        <!-- ========== 功能按钮 ========== -->
+                        <div class="space-y-5">
+                            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 pb-3">
+                                <h4 class="text-base font-bold text-white" data-i18n-zh="功能按钮" data-i18n-en="Function Button">功能按钮</h4>
+                                <span class="text-[11px] text-gray-500 font-mono">Button / Function</span>
+                                <span class="text-xs text-gray-400" data-i18n-zh="用于屏端首页承载功能（如护色洗涤、轻柔洗涤），不区分深浅模式，同一组只允许一个主操作。" data-i18n-en="Used on the home screen to carry functions such as color-care or gentle wash. No dark/light split; only one primary action per group.">用于屏端首页承载功能（如护色洗涤、轻柔洗涤），不区分深浅模式，同一组只允许一个主操作。</span>
                             </div>
-                            <div class="w-full space-y-2">
-                                <h4 class="text-xs font-bold text-[#E9BD85] tracking-wider" data-i18n-zh="主要按钮" data-i18n-en="Primary">主要按钮</h4>
-                                <div class="text-xs text-gray-400 leading-relaxed" data-i18n-zh="当前任务的唯一主操作（如启动、确认）。" data-i18n-en="The primary action for the current task (e.g., Start, Confirm).">当前任务的唯一主操作（如启动、确认）。</div>
+                            <div class="grid grid-cols-2 gap-x-10 gap-y-6 max-w-[520px] mx-auto">
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-[#5E5E5E] border-[1.5px] border-white/80 text-white" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="主操作 · 填充" data-i18n-en="Primary · Filled">主操作 · 填充</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-[#3C3C3C] text-white" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="次操作 · 填充" data-i18n-en="Secondary · Filled">次操作 · 填充</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-transparent border-[1.5px] border-white/80 text-white" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="主操作 · 线性" data-i18n-en="Primary · Linear">主操作 · 线性</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-transparent border-[1.5px] border-white/35 text-[#9A9A9A]" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="次操作 · 线性" data-i18n-en="Secondary · Linear">次操作 · 线性</span>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- 2. 次要按钮 -->
-                        <div class="p-4 bg-transparent text-center flex flex-col justify-between items-center space-y-3">
-                            <div class="py-2 flex items-center justify-center">
-                                <div class="proportional-btn proportional-border-2 flex items-center justify-center bg-[#6A6A6A]/30 rounded-none text-[#999999] btn-custom-font" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                        <!-- ========== 操作按钮 ========== -->
+                        <div class="space-y-5">
+                            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 pb-3">
+                                <h4 class="text-base font-bold text-white" data-i18n-zh="操作按钮" data-i18n-en="Action Button">操作按钮</h4>
+                                <span class="text-[11px] text-gray-500 font-mono">Button / Action</span>
+                                <span class="text-xs text-gray-400" data-i18n-zh="用于弹窗、消息提醒与浮层的确认 / 取消，区分深浅模式，仅提供填充与纯文字两式；确认在右、取消在左。" data-i18n-en="Used for confirm/cancel in dialogs, alerts, and sheets. Has dark/light modes and only Filled and Text styles; confirm on the right, cancel on the left.">用于弹窗、消息提醒与浮层的确认 / 取消，区分深浅模式，仅提供填充与纯文字两式；确认在右、取消在左。</span>
                             </div>
-                            <div class="w-full space-y-2">
-                                <h4 class="text-xs font-bold text-[#E9BD85] tracking-wider" data-i18n-zh="次要按钮" data-i18n-en="Secondary">次要按钮</h4>
-                                <div class="text-xs text-gray-400 leading-relaxed" data-i18n-zh="与主操作并列的辅助动作（如取消、稍后）。" data-i18n-en="Auxiliary actions parallel to the main action.">与主操作并列的辅助动作（如取消、稍后）。</div>
-                            </div>
-                        </div>
-
-                        <!-- 3. 线框按钮 -->
-                        <div class="p-4 bg-transparent text-center flex flex-col justify-between items-center space-y-3">
-                            <div class="py-2 flex items-center justify-center">
-                                <div class="proportional-btn proportional-border-2 flex items-center justify-center bg-transparent rounded-none text-white btn-custom-font" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
-                            </div>
-                            <div class="w-full space-y-2">
-                                <h4 class="text-xs font-bold text-[#E9BD85] tracking-wider" data-i18n-zh="线框按钮" data-i18n-en="Outline">线框按钮</h4>
-                                <div class="text-xs text-gray-400 leading-relaxed" data-i18n-zh="用于低频或容器内操作，降低视觉负担。" data-i18n-en="Used for low-frequency operations to reduce visual burden.">用于低频或容器内操作，降低视觉负担。</div>
-                            </div>
-                        </div>
-
-                        <!-- 4. 文字按钮 -->
-                        <div class="p-4 bg-transparent text-center flex flex-col justify-between items-center space-y-3">
-                            <div class="py-2 flex items-center justify-center">
-                                <div class="proportional-btn flex items-center justify-center bg-transparent border-0 rounded-none text-white btn-custom-font" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
-                            </div>
-                            <div class="w-full space-y-2">
-                                <h4 class="text-xs font-bold text-[#E9BD85] tracking-wider" data-i18n-zh="文字按钮" data-i18n-en="Text">文字按钮</h4>
-                                <div class="text-xs text-gray-400 leading-relaxed" data-i18n-zh="用于最低层级操作，不承载安全关键动作。" data-i18n-en="Used for the lowest-level operations.">用于最低层级操作，不承载安全关键动作。</div>
+                            <div class="grid grid-cols-2 gap-x-10 gap-y-6 max-w-[520px] mx-auto">
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-[#845A30] text-white" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="主操作 · 填充" data-i18n-en="Primary · Filled">主操作 · 填充</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-[#302924] text-white" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="次操作 · 填充" data-i18n-en="Secondary · Filled">次操作 · 填充</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-transparent text-[#FFDAAA]" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="主操作 · 纯文字" data-i18n-en="Primary · Text">主操作 · 纯文字</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-transparent text-white" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="次操作 · 纯文字" data-i18n-en="Secondary · Text">次操作 · 纯文字</span>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- 5. 危险按钮 -->
-                        <div class="p-4 bg-transparent text-center flex flex-col justify-between items-center space-y-3">
-                            <div class="py-2 flex items-center justify-center">
-                                <div class="proportional-btn flex items-center justify-center bg-[#F23D3D] border-0 rounded-none text-white btn-custom-font" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                        <!-- ========== 语义按钮 ========== -->
+                        <div class="space-y-5">
+                            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 pb-3">
+                                <h4 class="text-base font-bold text-white" data-i18n-zh="语义按钮" data-i18n-en="Semantic Button">语义按钮</h4>
+                                <span class="text-[11px] text-gray-500 font-mono">Button / Semantic</span>
+                                <span class="text-xs text-gray-400" data-i18n-zh="用于警告、危险与成功提醒中的操作，语义色优先，不分主次与深浅模式，提供填充、线性、纯文字三式。" data-i18n-en="Used for warning, danger, and success alerts. Color carries the meaning; no primary/secondary or dark/light split. Filled, Linear, and Text styles are provided.">用于警告、危险与成功提醒中的操作，语义色优先，不分主次与深浅模式，提供填充、线性、纯文字三式。</span>
                             </div>
-                            <div class="w-full space-y-2">
-                                <h4 class="text-xs font-bold text-[#E9BD85] tracking-wider" data-i18n-zh="危险按钮" data-i18n-en="Danger">危险按钮</h4>
-                                <div class="text-xs text-gray-400 leading-relaxed" data-i18n-zh="仅用于删除、复位等不可逆高风险操作。" data-i18n-en="Only for irreversible high-risk operations.">仅用于删除、复位等不可逆高风险操作。</div>
+                            <div class="grid grid-cols-3 gap-x-10 gap-y-6 max-w-[520px] mx-auto">
+                                <!-- 危险 -->
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-[#F23D3D] text-white" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="危险 · 填充" data-i18n-en="Danger · Filled">危险 · 填充</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-transparent border-[1.5px] border-[#F23D3D] text-[#F23D3D]" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="危险 · 线性" data-i18n-en="Danger · Linear">危险 · 线性</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-transparent text-[#F23D3D]" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="危险 · 纯文字" data-i18n-en="Danger · Text">危险 · 纯文字</span>
+                                </div>
+                                <!-- 警告 -->
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-[#F7AB48] text-white" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="警告 · 填充" data-i18n-en="Warning · Filled">警告 · 填充</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-transparent border-[1.5px] border-[#F7AB48] text-[#F7AB48]" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="警告 · 线性" data-i18n-en="Warning · Linear">警告 · 线性</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-transparent text-[#F7AB48]" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="警告 · 纯文字" data-i18n-en="Warning · Text">警告 · 纯文字</span>
+                                </div>
+                                <!-- 成功 -->
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-[#00B988] text-white" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="成功 · 填充" data-i18n-en="Success · Filled">成功 · 填充</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-transparent border-[1.5px] border-[#00B988] text-[#00B988]" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="成功 · 线性" data-i18n-en="Success · Linear">成功 · 线性</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div class="proportional-btn rounded-none btn-custom-font flex items-center justify-center bg-transparent text-[#00B988]" data-i18n-zh="按钮" data-i18n-en="Button">按钮</div>
+                                    <span class="text-[11px] text-gray-500" data-i18n-zh="成功 · 纯文字" data-i18n-en="Success · Text">成功 · 纯文字</span>
+                                </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </section>
