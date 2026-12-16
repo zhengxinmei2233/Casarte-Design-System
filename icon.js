@@ -1,113 +1,52 @@
 /**
  * Casarte Design System - Iconography Component Script (icon.js)
- * 最终完美版：【总览】及各分类标签页严格按要求填充 SVG 图标，其余保持空置
+ * 数据源：assets/icons/icons-manifest.js（由 tools\生成图标清单.bat 自动生成）
+ * 每行 12 格；某个分类有几个图标就渲染几个格子（不补空位）。
  */
 (() => {
-  const baseIconDefs = [
-    { zh: "节能", en: "Energy Saving" },
-    { zh: "棉麻", en: "Cotton" },
-    { zh: "漂洗", en: "Rinse" },
-    { zh: "热风烘烤", en: "Convection Baking" },
-    { zh: "浴缸注水", en: "Bath Filling" },
-    { zh: "肉类", en: "Meat" }
-  ];
+  const MANIFEST = (window.ICON_MANIFEST && typeof window.ICON_MANIFEST === 'object') ? window.ICON_MANIFEST : {};
 
-  // 生成所有图标的映射配置 (01~76)
-  const allIcons = {};
-  for (let row = 0; row <= 7; row++) {
-    for (let col = 1; col <= 6; col++) {
-      const slotNum = row * 10 + col;
-      const numStr = String(slotNum).padStart(2, '0');
-      const def = baseIconDefs[col - 1];
-      allIcons[slotNum] = {
-        zh: def.zh,
-        en: def.en,
-        file: `${numStr}-${def.en}.svg`
-      };
-    }
-  }
+  // 与 tools/build-icon-manifest.ps1 输出的 category key 一一对应
+  const CATEGORY_KEYS = ['general', 'refrigerator', 'washing', 'kitchen', 'ac', 'water', 'small'];
 
-  // 渲染图标网格 (每行 10 个格子，共 9 行 = 90 个格子)
-  document.querySelectorAll('[data-icon-library]').forEach((library) => {
-    const libType = library.dataset.iconLibrary;
-    const fragment = document.createDocumentFragment();
-    const currentLang = localStorage.getItem('haier-guideline-language') || 'zh';
+  const CATEGORY_ALIASES = {
+    '通用': 'general', 'general': 'general',
+    '冰箱': 'refrigerator', 'refrigerator': 'refrigerator',
+    '洗衣机': 'washing', 'washing machine': 'washing',
+    '厨电': 'kitchen', 'kitchen': 'kitchen',
+    '空调': 'ac', 'ac': 'ac',
+    '热水器': 'water', 'water heater': 'water',
+    '小家电': 'small', 'small appliance': 'small'
+  };
 
-    for (let slotIdx = 1; slotIdx <= 90; slotIdx++) {
-      const slot = document.createElement('div');
-      slot.className = 'icon-slot';
-      const r = Math.floor((slotIdx - 1) / 10); // 第几行 (0 到 8)
-      const c = (slotIdx - 1) % 10 + 1;         // 第几列 (1 到 10)
-      const numStr = String(slotIdx).padStart(2, '0');
+  const normalize = (value) => String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const getLanguage = () => (localStorage.getItem('haier-guideline-language') || 'zh') === 'zh' ? 'zh' : 'en';
+  const toArray = (value) => Array.isArray(value) ? value : (value && typeof value === 'object' ? [value] : []);
 
-      let targetIndex = null;
+  const categoryKeyOf = (button) => {
+    if (!button) return null;
+    const zh = (button.dataset.iconCategory || '').trim();
+    if (CATEGORY_ALIASES[zh]) return CATEGORY_ALIASES[zh];
+    return CATEGORY_ALIASES[normalize(button.getAttribute('data-i18n-en'))] || null;
+  };
 
-      // 根据您的最新要求：各面板只在指定行、前 6 列（c <= 6）放入对应图标
-      if (c <= 6) {
-        if (libType === 'overview') {
-          // 【总览】：前 8 行（r <= 7）每一行的前 6 个放图标
-          if (r <= 7) {
-            targetIndex = r * 10 + c;
-          }
-        } else if (libType === 'linear') {
-          // 1. 【线性图标】：第一行放入截图第1行 (01~06)
-          if (r === 0) targetIndex = c;
-        } else if (libType === 'filled') {
-          // 4. 【面性图标】：第一行放入截图第2行 (11~16)
-          if (r === 0) targetIndex = 10 + c;
-        } else if (libType === 'wireframe1') {
-          // 2. 【线框图标1】：第一行放入截图第3行 (21~26)
-          if (r === 0) targetIndex = 20 + c;
-        } else if (libType === 'color1') {
-          // 5. 【填充图标1】：第一行放入截图第4行 (31~36)
-          if (r === 0) targetIndex = 30 + c;
-        } else if (libType === 'wireframe2') {
-          // 3. 【线框图标2】：第一行放入截图第5行 (41~46)，第二行放入截图第7行 (61~66)
-          if (r === 0) targetIndex = 40 + c;
-          else if (r === 1) targetIndex = 60 + c;
-        } else if (libType === 'color2') {
-          // 6. 【填充图标2】：第一行放入截图第6行 (51~56)，第二行放入截图第8行 (71~76)
-          if (r === 0) targetIndex = 50 + c;
-          else if (r === 1) targetIndex = 70 + c;
-        }
-      }
+  // 总览：聚合全部 tab 的全部分类
+  const getAllItems = () => {
+    const all = [];
+    Object.keys(MANIFEST).forEach((tabKey) => {
+      const tab = MANIFEST[tabKey] || {};
+      CATEGORY_KEYS.forEach((catKey) => {
+        toArray(tab[catKey]).forEach((item) => all.push(item));
+      });
+    });
+    return all;
+  };
 
-      // 如果计算出了目标图标序号，渲染图标；否则保持空表格
-      if (targetIndex && allIcons[targetIndex]) {
-        const item = allIcons[targetIndex];
-        const imgPath = `assets/icons/Linear icon/All/${item.file}`;
-        const displayName = currentLang === 'zh' ? item.zh : item.en;
-
-        slot.classList.add('clickable');
-        slot.dataset.nameZh = item.zh;
-        slot.dataset.nameEn = item.en;
-        slot.dataset.iconName = item.zh;
-        slot.setAttribute('aria-label', item.zh);
-
-        slot.innerHTML = `
-          <img src="${imgPath}" alt="${item.zh}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <span class="icon-slot-mark" aria-hidden="true" style="display:none;">+</span>
-          <span class="icon-slot-label" data-label-zh="${item.zh}" data-label-en="${item.en}">${displayName}</span>
-        `;
-
-        slot.addEventListener('click', () => {
-          openIconModal(imgPath, currentLang === 'zh' ? item.zh : item.en);
-        });
-      } else {
-        // 其余空格子（如每行后 4 个及未使用的行）保持纯净空表格样式（显示 + 和序号）
-        slot.dataset.iconName = numStr;
-        slot.setAttribute('aria-label', `Icon slot ${numStr}`);
-        slot.innerHTML = `
-          <span class="icon-slot-mark" aria-hidden="true">+</span>
-          <span class="icon-slot-label">${numStr}</span>
-        `;
-      }
-
-      fragment.appendChild(slot);
-    }
-
-    library.replaceChildren(fragment);
-  });
+  const getItems = (tabKey, catKey) => {
+    if (tabKey === 'overview') return getAllItems();
+    const tab = MANIFEST[tabKey] || {};
+    return toArray(catKey ? tab[catKey] : null);
+  };
 
   // Modal 弹窗逻辑
   const modal = document.getElementById('icon-modal');
@@ -129,57 +68,115 @@
     });
   }
 
-  // 分类与搜索过滤
-  document.querySelectorAll('[data-icon-filter]').forEach((filter) => {
-    const library = document.querySelector(`[data-icon-library="${filter.dataset.iconFilter}"]`);
-    if (!library) return;
-    const buttons = Array.from(filter.querySelectorAll('[data-icon-category]'));
-    const search = filter.querySelector('[data-icon-search]');
+  // 构建单个格子
+  const buildSlot = (item, language) => {
+    const nameZh = item.zh || '';
+    const nameEn = item.en || '';
+    const displayName = language === 'zh' ? (nameZh || nameEn) : (nameEn || nameZh);
 
-    const applyIconFilter = () => {
-      if (!search) return;
-      const keyword = search.value.trim().toLowerCase();
-      let results = library.parentElement.querySelector('.icon-search-results');
-      if (!results) {
-        results = document.createElement('div');
-        results.className = 'icon-library icon-search-results';
-        results.hidden = true;
-        library.insertAdjacentElement('afterend', results);
-      }
+    const slot = document.createElement('div');
+    slot.className = 'icon-slot clickable';
+    slot.dataset.nameZh = nameZh;
+    slot.dataset.nameEn = nameEn;
+    slot.dataset.iconName = nameZh;
+    slot.setAttribute('aria-label', displayName);
 
-      library.hidden = Boolean(keyword);
-      results.hidden = !keyword;
-      results.replaceChildren();
-      if (!keyword) return;
+    const img = document.createElement('img');
+    img.src = item.src || '';
+    img.alt = displayName;
+    img.loading = 'lazy';
 
-      const matches = Array.from(library.querySelectorAll('.icon-slot')).filter((slot) => {
-        const slotName = slot.dataset.iconName || '';
-        const labelZh = slot.querySelector('.icon-slot-label')?.dataset.labelZh || '';
-        const labelEn = slot.querySelector('.icon-slot-label')?.dataset.labelEn || '';
-        return slotName.toLowerCase().includes(keyword) || labelZh.toLowerCase().includes(keyword) || labelEn.toLowerCase().includes(keyword);
+    const mark = document.createElement('span');
+    mark.className = 'icon-slot-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.display = 'none';
+    mark.textContent = '+';
+    img.addEventListener('error', () => {
+      img.style.display = 'none';
+      mark.style.display = 'flex';
+    });
+
+    const label = document.createElement('span');
+    label.className = 'icon-slot-label';
+    label.dataset.labelZh = nameZh;
+    label.dataset.labelEn = nameEn;
+    label.textContent = displayName;
+
+    slot.appendChild(img);
+    slot.appendChild(mark);
+    slot.appendChild(label);
+    slot.addEventListener('click', () => openIconModal(item.src || '', displayName));
+
+    return slot;
+  };
+
+  // 渲染一个表格（library）
+  const renderLibrary = (library, state) => {
+    const language = getLanguage();
+    const keyword = (state.query || '').trim().toLowerCase();
+
+    let items = getItems(state.tabKey, state.categoryKey);
+    if (keyword) {
+      items = items.filter((item) => {
+        const zh = String(item.zh || '').toLowerCase();
+        const en = String(item.en || '').toLowerCase();
+        return zh.includes(keyword) || en.includes(keyword) || String(item.num || '').includes(keyword);
       });
+    }
 
-      if (matches.length) {
-        matches.forEach((slot) => results.appendChild(slot.cloneNode(true)));
-      } else {
-        const empty = document.createElement('div');
-        empty.className = 'icon-filter-empty';
-        empty.textContent = (localStorage.getItem('haier-guideline-language') || 'zh') === 'zh' ? '暂无匹配图标' : 'No matching icons found';
-        results.appendChild(empty);
-      }
+    library.replaceChildren();
+
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'icon-filter-empty';
+      empty.textContent = keyword
+        ? (language === 'zh' ? '暂无匹配图标' : 'No matching icons found')
+        : (language === 'zh' ? '暂无图标' : 'No icons yet');
+      library.appendChild(empty);
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    items.forEach((item) => fragment.appendChild(buildSlot(item, language)));
+    library.replaceChildren(fragment);
+  };
+
+  // 初始化：每个表格一个状态（当前分类 / 搜索词）
+  const libraryStates = new Map();
+
+  document.querySelectorAll('[data-icon-library]').forEach((library) => {
+    const tabKey = library.dataset.iconLibrary;
+    const filterBar = document.querySelector(`[data-icon-filter="${tabKey}"]`);
+    const buttons = filterBar ? Array.from(filterBar.querySelectorAll('[data-icon-category]')) : [];
+    const search = filterBar ? filterBar.querySelector('[data-icon-search]') : null;
+
+    const state = {
+      tabKey,
+      categoryKey: tabKey === 'overview' ? null : (categoryKeyOf(buttons.find((b) => b.classList.contains('active')) || buttons[0]) || CATEGORY_KEYS[0]),
+      query: ''
     };
+    libraryStates.set(library, state);
+
+    const rerender = () => renderLibrary(library, state);
 
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
         buttons.forEach((item) => item.classList.toggle('active', item === button));
-        applyIconFilter();
+        state.categoryKey = categoryKeyOf(button) || CATEGORY_KEYS[0];
+        state.query = '';
+        if (search) search.value = '';
+        rerender();
       });
     });
 
     if (search) {
-      search.addEventListener('input', applyIconFilter);
-      applyIconFilter();
+      search.addEventListener('input', () => {
+        state.query = search.value;
+        rerender();
+      });
     }
+
+    rerender();
   });
 
   // Tab 切换逻辑
@@ -201,14 +198,14 @@
     });
   });
 
-  // 语言环境监听
+  // 语言环境监听（切换语言时重渲染标签）
   window.addEventListener('storage', () => {
-    const lang = localStorage.getItem('haier-guideline-language') || 'zh';
-    document.querySelectorAll('.icon-slot-label[data-label-zh]').forEach(label => {
-      label.textContent = lang === 'zh' ? label.dataset.labelZh : label.dataset.labelEn;
+    const language = getLanguage();
+    document.querySelectorAll('input[data-icon-search]').forEach((input) => {
+      input.placeholder = language === 'zh'
+        ? (input.dataset.i18nPlaceholder || '搜索图标')
+        : (input.dataset.i18nPlaceholderEn || 'Search icons');
     });
-    document.querySelectorAll('input[data-icon-search]').forEach(input => {
-      input.placeholder = lang === 'zh' ? (input.dataset.i18nPlaceholder || '搜索图标') : (input.dataset.i18nPlaceholderEn || 'Search icons');
-    });
+    libraryStates.forEach((state, library) => renderLibrary(library, state));
   });
 })();

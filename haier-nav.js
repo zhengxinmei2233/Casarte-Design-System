@@ -18,7 +18,7 @@ const HAIER_NAV_GROUPS = [
       { label: '2.1.1 色彩', href: 'color_details.html', page: 'color_details.html', child: true },
       { label: '2.1.2 字体', href: 'typography_details.html', page: 'typography_details.html', child: true },
       { label: '2.1.3 图标', href: 'iconography_details.html', page: 'iconography_details.html', child: true },
-      { label: '2.1.4 材质', href: 'materials_lighting_details.html', page: 'materials_lighting_details.html', child: true },
+      { label: '2.1.4 效果', href: 'materials_lighting_details.html', page: 'materials_lighting_details.html', child: true },
       { label: '2.1.5 背景', href: 'background_details.html', page: 'background_details.html', child: true },
       { label: '2.1.6 栅格', href: 'grid.html', page: 'grid.html', child: true },
       { label: '2.2 信息架构', id: 'foundations-layout', page: 'foundations.html', disabled: true },
@@ -104,7 +104,7 @@ const HAIER_NAV_LABEL_EN = {
   '2.1.1 色彩': '2.1.1 Color',
   '2.1.2 字体': '2.1.2 Typography',
   '2.1.3 图标': '2.1.3 Iconography',
-  '2.1.4 材质': '2.1.4 Material',
+  '2.1.4 效果': '2.1.4 Effects',
   '2.1.5 背景': '2.1.5 Background',
   '2.1.6 栅格': '2.1.6 Grid',
   '2.2 信息架构': '2.2 Information Architecture',
@@ -212,7 +212,7 @@ const HAIER_NAV_LABEL_EN = {
     '信息架构': 'Information Architecture',
     '图标规范': 'Iconography',
     '图标': 'Iconography',
-    '材质': 'Material',
+    '效果': 'Effects',
     '背景': 'Background',
     '栅格': 'Grid',
     '层级（空间深度）': 'Hierarchy',
@@ -487,8 +487,21 @@ const HAIER_NAV_LABEL_EN = {
         display: block !important;
         width: auto !important;
         max-width: 100% !important;
-        height: 30.6px !important;
+        height: auto !important;
+        max-height: 30.6px !important;
         object-fit: contain !important;
+      }
+
+      /* 移动端头部品牌：始终显示 Casarte logo 并等比缩放 */
+      .casarte-mobile-brand {
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: 120px !important;
+        max-height: 26px !important;
+        object-fit: contain !important;
+        flex-shrink: 0;
+        margin-right: 8px;
       }
 
       .sidebar-nav-item.nav-child {
@@ -655,6 +668,41 @@ const HAIER_NAV_LABEL_EN = {
   sidebarRestoreButton.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>';
   document.body.appendChild(sidebarRestoreButton);
 
+  /* ===== 移动端品牌：页面缩窄后仍显示 Casarte logo ===== */
+  const brandImg = sidebar.querySelector('.haier-logo-container img');
+  const brandSrc = brandImg ? brandImg.getAttribute('src') : 'assets/brand/casarte-logo.png';
+
+  const syncMobileBrand = () => {
+    document.querySelectorAll('header').forEach((header) => {
+      header.querySelectorAll('div, span, img').forEach((el) => {
+        if (el.closest('h1')) return;
+
+        if (el.tagName === 'IMG') {
+          const mark = `${el.getAttribute('alt') || ''} ${el.getAttribute('src') || ''}`;
+          if (/haier/i.test(mark)) {
+            el.setAttribute('src', brandSrc);
+            el.setAttribute('alt', 'Casarte');
+            el.classList.add('casarte-mobile-brand');
+          }
+          return;
+        }
+
+        if (!el.children.length) {
+          const text = (el.textContent || '').trim();
+          if (/^C$/i.test(text) || /^haier$/i.test(text)) {
+            const img = document.createElement('img');
+            img.setAttribute('src', brandSrc);
+            img.setAttribute('alt', 'Casarte');
+            img.className = 'casarte-mobile-brand';
+            el.replaceWith(img);
+          }
+        }
+      });
+    });
+  };
+
+  syncMobileBrand();
+
   const setSidebarCollapsed = (collapsed, persist = true) => {
     document.body.classList.toggle('haier-sidebar-collapsed', collapsed);
     sidebar.querySelector('[data-sidebar-collapse]')?.setAttribute('aria-expanded', String(!collapsed));
@@ -807,7 +855,10 @@ const HAIER_NAV_LABEL_EN = {
     }
   }
 
-  window.addEventListener('resize', () => setMenuOpen(false));
+  window.addEventListener('resize', () => {
+    setMenuOpen(false);
+    syncMobileBrand();
+  });
 
 })();
 
