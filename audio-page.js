@@ -1,14 +1,19 @@
 (() => {
+  // 09 频率对照标准表：单音白键（C4–C7）
   const whiteKeys = {
-    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, B5: 987.77,
-    C6: 1046.5, D6: 1174.66, E6: 1318.51, F6: 1396.9, G6: 1568, A6: 1760, B6: 1979.5,
+    C4: 261.63, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, B5: 987.77,
+    C6: 1046.5, D6: 1174.66, E6: 1318.51, F6: 1396.9, G6: 1568, A6: 1760, B6: 1979.5, C7: 2093,
   };
+  // 09 频率对照标准表：单音黑键（#C5–#A6）
   const blackKeys = {
     '#C5': 554.37, '#D5': 622.25, '#F5': 739.99, '#G5': 830.61, '#A5': 932.33,
-    '#C6': 1108.7, '#D6': 1244.5, '#E6': 1396.9, '#F6': 1480,
-    L7: 988, M2: 1175, M5: 1568, M6: 1760, M7: 1976, H5: 3136,
+    '#C6': 1108.7, '#D6': 1244.5, '#F6': 1480, '#G6': 1661.2, '#A6': 1864.7,
   };
-  const frequencies = { ...whiteKeys, ...blackKeys };
+  // 不进入 09 表、但仍被频谱引用的音高（避免查表为 undefined）
+  const extraKeys = {
+    '#E6': 1396.9, L7: 988, M2: 1175, M5: 1568, M6: 1760, M7: 1976, H5: 3136,
+  };
+  const frequencies = { ...whiteKeys, ...blackKeys, ...extraKeys };
 
   // Note order and durations (ms) follow the June 26, 2026 reference and the corrected forward sequence.
   const sequence = (codes, duration) => codes.split(' ').map((code, index) => ({
@@ -16,10 +21,27 @@
     hz: frequencies[code],
     ms: Array.isArray(duration) ? duration[index] : duration,
   }));
-  const start = sequence('G5 C6 D6 G6', [90, 90, 90, 100]);
-  const invalid = sequence('C6 #G5 E5', [90, 90, 100]);
-  const lock = sequence('M7 M5 M2 L7', [80, 80, 80, 500]);
-  const unlock = sequence('L7 M2 M5 M7', [80, 80, 80, 500]);
+
+  // ===== 各音效频谱（最新规范） =====
+  const powerConnected = sequence('C6 G6', 180);
+  const powerOn = sequence('G5 G5 G5 G5 G5 G5 G5 G5', 260);
+  const powerOff = sequence('D6 B5 C6 G5 B5 C6 G5', [260, 240, 250, 500, 240, 510, 400]);
+
+  const validTouch = sequence('C5', 240);
+  const invalidTouch = sequence('F5 E5', 100);
+  const programStart = sequence('G5 C6 E6', 160);
+  const programPause = sequence('G5 C6', [250, 300]);
+  const operationSuccess = sequence('G5 C6 D6 G6', 150);
+  const operationFailed = sequence('C6 #G5 E5', [90, 150, 180]);
+  const screenSleep = sequence('G5 C6', [220, 220]);
+
+  const programComplete = [
+    ...sequence('A6 F6 D6 C6 A6 F6 D6 C6', [290, 270, 250, 260, 250, 260, 260, 250]),
+    ...sequence('G6 #D6 C6 #A5 G6 #D6 C6 #A5 #D6', [290, 270, 250, 260, 250, 260, 260, 250, 700]),
+  ];
+
+  const newMessage = sequence('C5 A5 G5 D6', [300, 100, 300, 300]);
+  const alarm = sequence('C6 E6 G6 B6 C6 E6 G6 B6', [90, 80, 80, 70, 90, 80, 80, 120]);
 
   const groups = [
     {
@@ -28,20 +50,20 @@
         {
           title: ['上电音', 'Power Connected'],
           description: ['产品接通电源时播放，提示设备已上电。', 'Plays when the appliance is connected to power.'],
-          file: '01卡萨帝 上电音.wav',
-          spectrum: sequence('M5 H5', 250),
+          file: '上电.wav',
+          spectrum: powerConnected,
         },
         {
           title: ['开机音', 'Power On'],
           description: ['按下电源键并成功开机时播放，提示设备已开启。', 'Confirms that pressing the power button has turned the appliance on.'],
-          file: '02卡萨帝  开机音.wav',
-          spectrum: sequence('C6 C6 A5 C6 F6', [420, 420, 420, 420, 500]),
+          file: '开机.wav',
+          spectrum: powerOn,
         },
         {
           title: ['关机音', 'Power Off'],
           description: ['按下电源键并关闭设备时播放，确认关机。', 'Confirms that pressing the power button has turned the appliance off.'],
-          file: '03卡萨帝  关机音.wav',
-          spectrum: sequence('A5 A5 C6 A5 F5', [420, 420, 420, 420, 500]),
+          file: '关机.wav',
+          spectrum: powerOff,
         },
       ],
     },
@@ -51,74 +73,50 @@
         {
           title: ['有效点触', 'Valid Touch'],
           description: ['触碰可操作区域时播放，确认设备已接收输入。', 'Confirms that the appliance has received a touch in an interactive area.'],
-          file: '07卡萨帝 有效点触.wav',
-          spectrum: sequence('D6 C6', 450),
+          file: '有效点触.wav',
+          spectrum: validTouch,
         },
         {
           title: ['无效点触', 'Invalid Touch'],
-          description: ['触碰不可操作区域时播放，提示当前输入无效。与操作失败共用音效。', 'Signals a touch in an inactive area. It shares the Operation Failed tone.'],
-          file: '08卡萨帝 无效点触（同操作失败音）.wav',
-          spectrum: invalid,
-        },
-        {
-          title: ['旋钮正旋／参数上滑', 'Knob Forward / Swipe Up'],
-          description: ['正向旋转旋钮或向上滑动调参时播放，以升调反馈调节方向。', 'A rising tone accompanies forward knob rotation or an upward swipe to adjust a setting.'],
-          file: '09、10卡萨帝 旋钮正旋 （升调）、参数滑控操作 (上划).wav',
-          spectrum: sequence('F5 A5 C6 A5 F6 A5 C6 A5', 480),
-        },
-        {
-          title: ['旋钮反旋／参数下滑', 'Knob Reverse / Swipe Down'],
-          description: ['反向旋转旋钮或向下滑动调参时播放，以降调反馈调节方向。', 'A falling tone accompanies reverse knob rotation or a downward swipe to adjust a setting.'],
-          file: '09、10卡萨帝 旋钮反旋（降调）、 参数化空操作（下滑).wav',
-          spectrum: sequence('F6 A5 C6 A5 F5 A5 C6 A5 F5', 480),
+          description: ['触碰不可操作区域时播放，提示当前输入无效。', 'Signals a touch in an inactive area.'],
+          file: '无效点触.wav',
+          spectrum: invalidTouch,
         },
         {
           title: ['程序启动', 'Program Start'],
-          description: ['程序开始运行时播放，与操作成功共用音效。', 'Plays when a program starts and shares the Operation Succeeded tone.'],
-          file: '06卡萨帝 程序启动（同操作成功）.wav',
-          spectrum: start,
+          description: ['程序开始运行时播放。', 'Plays when a program starts.'],
+          file: '程序启动.wav',
+          spectrum: programStart,
         },
         {
           title: ['程序暂停', 'Program Pause'],
           description: ['程序进入暂停状态时播放，确认运行已暂停。', 'Confirms that the running program has paused.'],
-          file: '06卡萨帝 暂停音.wav',
-          spectrum: sequence('G5 C6', 200),
-        },
-        {
-          title: ['门锁上锁', 'Door Locked'],
-          description: ['设备门锁锁定时播放，与锁屏／息屏共用音效。', 'Confirms that the door has locked and shares the Screen Lock / Sleep tone.'],
-          file: '11卡萨帝 门锁上锁提示音（同04）.wav',
-          spectrum: lock,
-        },
-        {
-          title: ['门锁解锁', 'Door Unlocked'],
-          description: ['设备门锁解除时播放，与解锁／亮屏共用音效。', 'Confirms that the door has unlocked and shares the Screen Unlock / Wake tone.'],
-          file: '12卡萨帝 门锁解锁提示音（同05）.wav',
-          spectrum: unlock,
+          file: '程序暂停.wav',
+          spectrum: programPause,
         },
         {
           title: ['操作成功', 'Operation Succeeded'],
-          description: ['配网、收藏或预约等操作完成时播放，配合成功提示。', 'Accompanies a success message after setup, saving a favorite, or scheduling.'],
-          file: '14卡萨帝 操作成功音（同程序启动音）.wav',
-          spectrum: start,
+          description: ['配网、收藏或预约等操作完成时播放，配合成功提示。与解锁／亮屏共用音效。', 'Accompanies a success message after setup, saving a favorite, or scheduling. It shares the Screen Unlock / Wake tone.'],
+          file: '操作成功.wav',
+          spectrum: operationSuccess,
         },
         {
           title: ['操作失败', 'Operation Failed'],
           description: ['配网、购买或检测等操作失败时播放，配合失败提示。', 'Accompanies a failure message when setup, a purchase, or a check fails.'],
-          file: '15卡萨帝 操作失败音 （同无效点触音）.wav',
-          spectrum: invalid,
+          file: '操作失败.wav',
+          spectrum: operationFailed,
         },
         {
           title: ['锁屏／息屏', 'Screen Lock / Sleep'],
           description: ['设备锁定或屏幕自动熄灭时播放。', 'Plays when the appliance locks or the screen goes to sleep.'],
-          file: '04 卡萨帝 锁定、息屏音.wav',
-          spectrum: lock,
+          file: '锁屏熄屏.wav',
+          spectrum: screenSleep,
         },
         {
           title: ['解锁／亮屏', 'Screen Unlock / Wake'],
-          description: ['设备解锁或屏幕自动点亮时播放。', 'Plays when the appliance unlocks or the screen wakes.'],
-          file: '05 卡萨帝 解锁、亮屏音.wav',
-          spectrum: unlock,
+          description: ['设备解锁或屏幕自动点亮时播放。与操作成功共用音效。', 'Plays when the appliance unlocks or the screen wakes. It shares the Operation Succeeded tone.'],
+          file: '解锁亮屏.wav',
+          spectrum: operationSuccess,
         },
       ],
     },
@@ -128,12 +126,8 @@
         {
           title: ['程序完成', 'Program Complete'],
           description: ['整项程序运行结束时播放，提示用户查看运行结果。', 'Plays at the end of a program and prompts the user to check the result.'],
-          file: '16-17卡萨帝 程序完成提醒音.wav',
-          spectrum: [
-            ...sequence('G5 G6 G5 G6 G6 #F6 E6', [250, 250, 250, 250, 300, 130, 130]),
-            ...sequence('D6 C6 B5 A5 G5 A5 B5', [130, 130, 130, 130, 300, 130, 130]),
-            ...sequence('C6 D6 E6 #F6 G6 D6 G6', [130, 130, 130, 130, 245, 250, 250]),
-          ],
+          file: '运行完成.wav',
+          spectrum: programComplete,
         },
       ],
     },
@@ -143,24 +137,14 @@
         {
           title: ['新消息', 'New Message'],
           description: ['收到系统推送或新消息时播放，提示用户查看。', 'Draws attention to a new message or system notification.'],
-          file: '13卡萨帝 新消息.wav',
-          spectrum: sequence('M7 M2 M6', 130),
-        },
-        {
-          title: ['闹钟', 'Alarm Clock'],
-          description: ['到达用户设置的提醒时间时播放。', 'Plays when the time set by the user arrives.'],
-          file: '19卡萨帝 闹钟提醒音.wav',
-          spectrum: [
-            ...sequence('G5 D6 C6 B5 A5 G5 #F5', [240, 240, 240, 240, 235, 245, 240]),
-            ...sequence('E6 D6 C6 B5 A5 G5 A5', [235, 240, 245, 240, 240, 230, 245]),
-            ...sequence('B5 D6 E6 D6 G6', [240, 235, 240, 250, 330]),
-          ],
+          file: '新消息.wav',
+          spectrum: newMessage,
         },
         {
           title: ['报警', 'Warning'],
           description: ['设备发生异常或出现需要关注的情况时播放。', 'Draws attention to an abnormal condition or a situation that requires attention.'],
-          file: '20 21 22卡萨帝 报警音.wav',
-          spectrum: sequence('D6 C6 D6 C6', 100),
+          file: '报警.wav',
+          spectrum: alarm,
         },
       ],
     },
@@ -231,8 +215,11 @@
   renderLibrary('speaker');
   renderLibrary('buzzer');
   const whiteRows = Object.entries(whiteKeys);
-  document.getElementById('audio-frequency-reference').innerHTML = Object.entries(blackKeys).map(([blackCode, blackHz], index) => {
+  const blackRows = Object.entries(blackKeys);
+  const frequencyRowCount = Math.max(whiteRows.length, blackRows.length);
+  document.getElementById('audio-frequency-reference').innerHTML = Array.from({ length: frequencyRowCount }, (_, index) => {
     const [whiteCode = '', whiteHz = ''] = whiteRows[index] || [];
+    const [blackCode = '', blackHz = ''] = blackRows[index] || [];
     return `<tr>
       <td class="font-semibold text-gray-900">${whiteCode}</td><td>${whiteHz}</td>
       <td class="font-semibold text-gray-900">${blackCode}</td><td>${blackHz}</td>
