@@ -8,6 +8,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        @font-face {
+            font-family: 'FZFangJHJW';
+            src: url('assets/fonts/FZFangJunHeiS-Medium.ttf') format('truetype'),
+                 url('assets/fonts/FZFangJHJW.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        .btn-custom-font {
+            font-family: 'FZFangJHJW', sans-serif;
+            font-weight: 400;
+            font-stretch: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
@@ -459,31 +474,32 @@
 
                 <hr class="border-t border-gray-800">
 
-                <!-- ================= 08 使用与验收 ================= -->
+                <!-- ================= 08 注意事项 ================= -->
                 <section id="module-best-practices" class="space-y-10">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">08</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
+                            <p class="text-sm text-gray-400 mt-1" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Guidelines for designers and developers during UI creation and acceptance delivery.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                         </div>
                     </div>
 
-                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                    <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div class="space-y-4">
-                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
                                 <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="将进度放在对应任务附近，提供明确的任务名称。" data-i18n-en="Place progress near its task and give the task a clear name.">将进度放在对应任务附近，提供明确的任务名称。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="比较多个任务时统一总量口径、尺寸与对齐方式。" data-i18n-en="When comparing tasks, unify the total basis, size, and alignment.">比较多个任务时统一总量口径、尺寸与对齐方式。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="失败保留上下文，给出原因和可用的下一步。" data-i18n-en="Preserve context on failure and give the cause plus an available next step.">失败保留上下文，给出原因和可用的下一步。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="将进度放在对应任务附近，提供明确的任务名称。" data-i18n-en="Place progress near its task and give the task a clear name.">将进度放在对应任务附近，提供明确的任务名称。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="比较多个任务时统一总量口径、尺寸与对齐方式。" data-i18n-en="When comparing tasks, unify the total basis, size, and alignment.">比较多个任务时统一总量口径、尺寸与对齐方式。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="失败保留上下文，给出原因和可用的下一步。" data-i18n-en="Preserve context on failure and give the cause plus an available next step.">失败保留上下文，给出原因和可用的下一步。</span></li>
                                 </ul>
                             </div>
                             <div class="space-y-4">
-                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 不推荐" data-i18n-en="✕ Don't">✕ 不推荐</h3>
                                 <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="在无法量化时显示虚构百分比，或一直停留在 99%。" data-i18n-en="Showing invented percentages when progress cannot be quantified, or stalling at 99%.">在无法量化时显示虚构百分比，或一直停留在 99%。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用闪烁、复杂渐变或多个循环动画争抢注意。" data-i18n-en="Competing for attention with flashing, complex gradients, or multiple looping animations.">用闪烁、复杂渐变或多个循环动画争抢注意。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="把进度条当作可拖动控件，或只靠颜色表示失败。" data-i18n-en="Treating the progress bar as a draggable control, or signaling failure by color alone.">把进度条当作可拖动控件，或只靠颜色表示失败。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="在无法量化时显示虚构百分比，或一直停留在 99%。" data-i18n-en="Showing invented percentages when progress cannot be quantified, or stalling at 99%.">在无法量化时显示虚构百分比，或一直停留在 99%。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="用闪烁、复杂渐变或多个循环动画争抢注意。" data-i18n-en="Competing for attention with flashing, complex gradients, or multiple looping animations.">用闪烁、复杂渐变或多个循环动画争抢注意。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="把进度条当作可拖动控件，或只靠颜色表示失败。" data-i18n-en="Treating the progress bar as a draggable control, or signaling failure by color alone.">把进度条当作可拖动控件，或只靠颜色表示失败。</span></li>
                                 </ul>
                             </div>
                         </div>

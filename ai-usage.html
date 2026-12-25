@@ -15,6 +15,22 @@
             --text-gold: #E9BD85;
         }
 
+        @font-face {
+            font-family: 'FZFangJHJW';
+            src: url('assets/fonts/FZFangJunHeiS-Medium.ttf') format('truetype'),
+                 url('assets/fonts/FZFangJHJW.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .btn-custom-font {
+            font-family: 'FZFangJHJW', sans-serif;
+            font-weight: 400;
+            font-stretch: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-deep);
@@ -378,31 +394,32 @@
 
                 <hr class="border-t border-gray-800">
 
-                <!-- ================= 06 使用与验收 ================= -->
+                <!-- ================= 06 注意事项 ================= -->
                 <section id="module-best-practices" class="space-y-10">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">06</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
+                            <p class="text-sm text-gray-400 mt-1" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Guidelines for designers and developers during UI creation and acceptance delivery.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                         </div>
                     </div>
 
-                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                    <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div class="space-y-4">
-                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
                                 <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="用可验证的体验提升定义 AI 价值" data-i18n-en="Define AI value through verifiable experience improvement">用可验证的体验提升定义 AI 价值</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="同时说明感知、模型、决策和结果" data-i18n-en="Explain perception, model, decision, and result together">同时说明感知、模型、决策和结果</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="能力变化时同步更新命名与标识" data-i18n-en="Update naming and marks when capability changes">能力变化时同步更新命名与标识</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="用可验证的体验提升定义 AI 价值" data-i18n-en="Define AI value through verifiable experience improvement">用可验证的体验提升定义 AI 价值</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="同时说明感知、模型、决策和结果" data-i18n-en="Explain perception, model, decision, and result together">同时说明感知、模型、决策和结果</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="能力变化时同步更新命名与标识" data-i18n-en="Update naming and marks when capability changes">能力变化时同步更新命名与标识</span></li>
                                 </ul>
                             </div>
                             <div class="space-y-4">
-                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 不推荐" data-i18n-en="✕ Don't">✕ 不推荐</h3>
                                 <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="仅因使用算法就命名为 AI 场景" data-i18n-en="Naming a scenario AI merely because an algorithm is used">仅因使用算法就命名为 AI 场景</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用 AI 包装固定程序或普通自动化" data-i18n-en="Wrapping fixed programs or ordinary automation as AI">用 AI 包装固定程序或普通自动化</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="省略用户控制、反馈与退出机制" data-i18n-en="Omitting user control, feedback, and exit mechanisms">省略用户控制、反馈与退出机制</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="仅因使用算法就命名为 AI 场景" data-i18n-en="Naming a scenario AI merely because an algorithm is used">仅因使用算法就命名为 AI 场景</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="用 AI 包装固定程序或普通自动化" data-i18n-en="Wrapping fixed programs or ordinary automation as AI">用 AI 包装固定程序或普通自动化</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="省略用户控制、反馈与退出机制" data-i18n-en="Omitting user control, feedback, and exit mechanisms">省略用户控制、反馈与退出机制</span></li>
                                 </ul>
                             </div>
                         </div>

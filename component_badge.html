@@ -9,6 +9,21 @@
     
     <style>
         @font-face {
+            font-family: 'FZFangJHJW';
+            src: url('assets/fonts/FZFangJunHeiS-Medium.ttf') format('truetype'),
+                 url('assets/fonts/FZFangJHJW.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        .btn-custom-font {
+            font-family: 'FZFangJHJW', sans-serif;
+            font-weight: 400;
+            font-stretch: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @font-face {
             font-family: 'HIDC-Numeral-Bold';
             src: url('assets/fonts/HIDC-Numeral-Bold.woff2') format('woff2'),
                  url('assets/fonts/HIDC-Numeral-Bold.woff') format('woff'),
@@ -484,31 +499,32 @@
 
                     <hr class="border-t border-gray-800">
 
-                    <!-- ================= 07 使用与验收 ================= -->
+                    <!-- ================= 07 注意事项 ================= -->
                     <section id="module-badge-best-practices" class="space-y-10">
                         <div class="flex items-baseline gap-4">
                             <span class="module-num text-3xl text-[#E9BD85] hidc-numeral">07</span>
                             <div>
-                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                                <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
+                                <p class="text-sm text-gray-400 mt-1" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Guidelines for designers and developers during UI creation and acceptance delivery.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                             </div>
                         </div>
 
-                        <div class="gallery-panel p-8 md:p-12 space-y-8">
+                        <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                                 <div class="space-y-4">
-                                    <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="推荐" data-i18n-en="Recommended">推荐</h3>
+                                    <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
                                     <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="让数量对应真实、可处理的信息" data-i18n-en="Ensure counts correspond to real, actionable information">让数量对应真实、可处理的信息</span></li>
-                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="设备状态用圆点与文字共同表达" data-i18n-en="Express device status with both a dot and text">设备状态用圆点与文字共同表达</span></li>
-                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="为关键故障提供持续说明与处理路径" data-i18n-en="Provide ongoing explanation and resolution paths for critical faults">为关键故障提供持续说明与处理路径</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="让数量对应真实、可处理的信息" data-i18n-en="Ensure counts correspond to real, actionable information">让数量对应真实、可处理的信息</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="设备状态用圆点与文字共同表达" data-i18n-en="Express device status with both a dot and text">设备状态用圆点与文字共同表达</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="为关键故障提供持续说明与处理路径" data-i18n-en="Provide ongoing explanation and resolution paths for critical faults">为关键故障提供持续说明与处理路径</span></li>
                                     </ul>
                                 </div>
                                 <div class="space-y-4">
-                                    <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="不推荐" data-i18n-en="Not Recommended">不推荐</h3>
+                                    <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 不推荐" data-i18n-en="✕ Don't">✕ 不推荐</h3>
                                     <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用徽标显示温度、剩余时间或能耗数值" data-i18n-en="Use badges to display temperature, remaining time, or energy metrics">用徽标显示温度、剩余时间或能耗数值</span></li>
-                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="将促销、卖点与“新品”标签混入设备状态" data-i18n-en="Mix promotions, selling points, or 'New' tags into device status">将促销、卖点与“新品”标签混入设备状态</span></li>
-                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="仅用红点提示漏水等关键异常" data-i18n-en="Use only a red dot for critical faults such as water leaks">仅用红点提示漏水等关键异常</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="用徽标显示温度、剩余时间或能耗数值" data-i18n-en="Use badges to display temperature, remaining time, or energy metrics">用徽标显示温度、剩余时间或能耗数值</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="将促销、卖点与“新品”标签混入设备状态" data-i18n-en="Mix promotions, selling points, or 'New' tags into device status">将促销、卖点与“新品”标签混入设备状态</span></li>
+                                        <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="仅用红点提示漏水等关键异常" data-i18n-en="Use only a red dot for critical faults such as water leaks">仅用红点提示漏水等关键异常</span></li>
                                     </ul>
                                 </div>
                             </div>

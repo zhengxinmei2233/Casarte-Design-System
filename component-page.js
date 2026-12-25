@@ -342,34 +342,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <hr class="border-t border-gray-800">
 
-            <!-- ================= 05 使用与验收红线 ================= -->
+            <!-- ================= 05 注意事项 ================= -->
             <section id="module-best-practices" class="space-y-10">
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">05</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
                         <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Guidelines for designers and developers during UI creation and acceptance delivery.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                     </div>
                 </div>
 
-                <div class="gallery-panel p-8 md:p-12 space-y-8">
+                <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                         <div class="space-y-4">
-                            <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 应该" data-i18n-en="✓ Recommended">✓ 应该</h3>
+                            <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="先确定内容层级或功能层，再选择对应的按钮类型。" data-i18n-en="Determine content or functional hierarchy before selecting button types.">先确定内容层级或功能层，再选择对应的按钮类型。</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="一个屏幕内主要填充按钮只保留一个，避免视觉焦点涣散。" data-i18n-en="Keep only one primary filled action per screen to avoid visual distraction.">一个屏幕内主要填充按钮只保留一个，避免视觉焦点涣散。</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="高温、高压、门锁等风险动作需要明确后果，必要时二次确认。" data-i18n-en="High-risk actions require clear consequences and prompt confirmation when necessary.">高温、高压、门锁等风险动作需要明确后果，必要时二次确认。</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="确保按钮在卡萨帝暗色微光背景下具备充足的文字与图标对比度。" data-i18n-en="Ensure sufficient text contrast against dark micro-glow backgrounds.">确保按钮在卡萨帝暗色微光背景下具备充足的文字与图标对比度。</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="先确定内容层级或功能层，再选择对应的按钮类型。" data-i18n-en="Determine content or functional hierarchy before selecting button types.">先确定内容层级或功能层，再选择对应的按钮类型。</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="一个屏幕内主要填充按钮只保留一个，避免视觉焦点涣散。" data-i18n-en="Keep only one primary filled action per screen to avoid visual distraction.">一个屏幕内主要填充按钮只保留一个，避免视觉焦点涣散。</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="高温、高压、门锁等风险动作需要明确后果，必要时二次确认。" data-i18n-en="High-risk actions require clear consequences and prompt confirmation when necessary.">高温、高压、门锁等风险动作需要明确后果，必要时二次确认。</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="确保按钮在卡萨帝暗色微光背景下具备充足的文字与图标对比度。" data-i18n-en="Ensure sufficient text contrast against dark micro-glow backgrounds.">确保按钮在卡萨帝暗色微光背景下具备充足的文字与图标对比度。</span></li>
                             </ul>
                         </div>
                         <div class="space-y-4">
-                            <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✓ 不应该" data-i18n-en="✕ Avoid">✕ 不应该</h3>
+                            <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 不推荐" data-i18n-en="✕ Don't">✕ 不推荐</h3>
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="切勿在同一层级同时堆砌多个相同视觉权重的填充按钮。" data-i18n-en="Do not stack multiple primary filled buttons of equal weight on the same level.">切勿在同一层级同时堆砌多个相同视觉权重的填充按钮。</span></li>
-                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="紧急停止不可使用仅图标或仅颜色表达，且不得放入溢出菜单。" data-i18n-en="Emergency stops must not rely solely on icons or colors.">紧急停止不可使用仅图标或仅颜色表达，且不得放入溢出菜单。</span></li>
-                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="避免在禁用状态下提供任何交互动效反馈。" data-i18n-en="Avoid providing any interactive motion feedback for disabled buttons.">避免在禁用状态下提供任何交互动效反馈。</span></li>
-                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="以透明度或阴影作为唯一的状态提示。" data-i18n-en="Do not use opacity or shadow as the sole state indicator.">以透明度或阴影作为唯一的状态提示。</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="切勿在同一层级同时堆砌多个相同视觉权重的填充按钮。" data-i18n-en="Do not stack multiple primary filled buttons of equal weight on the same level.">切勿在同一层级同时堆砌多个相同视觉权重的填充按钮。</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="紧急停止不可使用仅图标或仅颜色表达，且不得放入溢出菜单。" data-i18n-en="Emergency stops must not rely solely on icons or colors.">紧急停止不可使用仅图标或仅颜色表达，且不得放入溢出菜单。</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="避免在禁用状态下提供任何交互动效反馈。" data-i18n-en="Avoid providing any interactive motion feedback for disabled buttons.">避免在禁用状态下提供任何交互动效反馈。</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="以透明度或阴影作为唯一的状态提示。" data-i18n-en="Do not use opacity or shadow as the sole state indicator.">以透明度或阴影作为唯一的状态提示。</span></li>
                             </ul>
                         </div>
                     </div>

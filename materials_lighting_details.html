@@ -3,11 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n-zh="Casarte Design | 材质规范" data-i18n-en="Casarte Design | Material Specification">Casarte Design | 材质规范</title>
+    <title data-i18n-zh="Casarte Design | 界面材质规范" data-i18n-en="Casarte Design | Material Specification">Casarte Design | 界面材质规范</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
+        @font-face {
+            font-family: 'FZFangJHJW';
+            src: url('assets/fonts/FZFangJunHeiS-Medium.ttf') format('truetype'),
+                 url('assets/fonts/FZFangJHJW.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        .btn-custom-font {
+            font-family: 'FZFangJHJW', sans-serif;
+            font-weight: 400;
+            font-stretch: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
@@ -270,19 +285,19 @@
                 </div>
 
                 <section class="border-b border-gray-800 pb-8">
-                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="材质" data-i18n-en="Material">材质</h1>
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6" data-i18n-zh="界面材质" data-i18n-en="Interface Material">界面材质</h1>
                     <p class="text-base md:text-lg text-gray-300 max-w-4xl leading-relaxed" data-i18n-zh="材质通过透光,模糊,明暗与阴影建立前后关系。卡萨帝多终端界面以清晰,安静,可信为前提：材质负责区分内容与功能,阴影只负责表达真实的悬浮层级。" data-i18n-en="Materials establish spatial relationships through light transmission, blur, contrast, and shadow. Casarte's multi-terminal interface relies on clarity, tranquility, and credibility: materials distinguish content from functions, while shadows represent authentic floating hierarchies.">
                         材质通过透光、模糊、明暗与阴影建立前后关系。卡萨帝多终端界面以清晰、安静、可信为前提：材质负责区分内容与功能，阴影只负责表达真实的悬浮层级。
                     </p>
                 </section>
 
 
-                <!-- ================= 模块 1：核心设计原则 ================= -->
+                <!-- ================= 模块 1：设计规则 ================= -->
                 <section id="module-core-principles" class="space-y-8">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">01</span>
                         <div class="space-y-1">
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="核心设计原则" data-i18n-en="Core Design Principles">核心设计原则</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="设计规则" data-i18n-en="Design Rules">设计规则</h2>
                             <p class="text-sm text-gray-400" data-i18n-zh="材质不是装饰滤镜。先确定元素在任务中的语义与层级，再选择视觉表现；任何效果都不能牺牲状态识别、文本对比度和操作确定性。" data-i18n-en="Materials are not decorative filters. Determine semantics and hierarchy before selecting visuals; no effect should compromise state recognition, contrast, or usability.">材质不是装饰滤镜。先确定元素在任务中的语义与层级，再选择视觉表现；任何效果都不能牺牲状态识别、文本对比度和操作确定性。</p>
                         </div>
                     </div>
@@ -577,7 +592,7 @@
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">03</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="阴影 Shadow" data-i18n-en="Shadow">阴影 Shadow</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="阴影" data-i18n-en="Shadow">阴影</h2>
                             <p class="text-sm text-gray-400 mt-1" data-i18n-zh="统一使用顶部环境光，Y 轴向下偏移；中色阴影以 #281B0F 为基色。深色模式降低黑色阴影效果，改用 1px 浅色轮廓保持边界。" data-i18n-en="Uniformly use the top ambient light, with the Y-axis offset downward; the neutral color shadows use #281B0F as the base color. In the dark mode, reduce the black shadow effect and instead use a 1px light outline to maintain the boundaries.">统一使用顶部环境光，Y 轴向下偏移；中色阴影以 #281B0F 为基色。深色模式降低黑色阴影效果，改用 1px 浅色轮廓保持边界。</p>
                         </div>
                     </div>
@@ -817,7 +832,7 @@
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">04</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="发光 Glow" data-i18n-en="Glow">发光 Glow</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="发光" data-i18n-en="Glow">发光</h2>
                             <p class="text-sm text-gray-400 mt-1" data-i18n-zh="统一使用元素中心向外扩散的柔和光晕，默认X、Y轴偏移为0。发光颜色以元素颜色或品牌主题色为基色，通过模糊半径与不透明度控制光效强度。深色模式下可适当增强边缘亮度，避免大面积强光影响内容辨识度。发光仅用于重点状态及特殊视觉元素，不作为常规装饰效果。" data-i18n-en="Consistently use a soft glow that radiates outward from the center of the element, with default X and Y axis offsets set to 0. The glow color should be based on the element's color or the brand's theme color, and the intensity of the glow should be controlled using the blur radius and opacity.">统一使用元素中心向外扩散的柔和光晕，默认X、Y轴偏移为0。发光颜色以元素颜色或品牌主题色为基色，通过模糊半径与不透明度控制光效强度。深色模式下可适当增强边缘亮度，避免大面积强光影响内容辨识度。发光仅用于重点状态及特殊视觉元素，不作为常规装饰效果。</p>
                         </div>
                     </div>
@@ -980,34 +995,34 @@
                 <hr class="border-t border-gray-800">
 
 
-                <!-- ================= 模块 5：使用与验收规范 ================= -->
+                <!-- ================= 模块 5：注意事项 ================= -->
                 <section id="module-usage-governance" class="space-y-10">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">05</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
                             <p class="text-sm text-gray-400 mt-1" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Guidelines for designers and developers during UI creation and acceptance delivery.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                         </div>
                     </div>
 
-                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                    <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div class="space-y-4">
-                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 应该（Recommended）" data-i18n-en="✓ Recommended">✓ 应该（Recommended）</h3>
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
                                 <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="先确定内容层级或功能层，再选择材质。" data-i18n-en="Determine content or functional hierarchy before selecting materials.">先确定内容层级或功能层，再选择材质。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="复杂背景上提高不透明度并验证对比度。" data-i18n-en="Increase opacity and verify contrast on complex backgrounds.">复杂背景上提高不透明度并验证对比度。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="用 Solid 承载告警、数据和长文本。" data-i18n-en="Use Solid for alerts, data, and long text.">用 Solid 承载告警、数据和长文本。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="让阴影、遮挡和焦点指向同一层级。" data-i18n-en="Ensure shadows, occlusion, and focus point to the same tier.">让阴影、遮挡和焦点指向同一层级。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="先确定内容层级或功能层，再选择材质。" data-i18n-en="Determine content or functional hierarchy before selecting materials.">先确定内容层级或功能层，再选择材质。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="复杂背景上提高不透明度并验证对比度。" data-i18n-en="Increase opacity and verify contrast on complex backgrounds.">复杂背景上提高不透明度并验证对比度。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="用 Solid 承载告警、数据和长文本。" data-i18n-en="Use Solid for alerts, data, and long text.">用 Solid 承载告警、数据和长文本。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="让阴影、遮挡和焦点指向同一层级。" data-i18n-en="Ensure shadows, occlusion, and focus point to the same tier.">让阴影、遮挡和焦点指向同一层级。</span></li>
                                 </ul>
                             </div>
                             <div class="space-y-4">
-                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 不应该（Avoid）" data-i18n-en="✕ Avoid">✕ 不应该（Avoid）</h3>
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 不推荐" data-i18n-en="✕ Don't">✕ 不推荐</h3>
                                 <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="让整个页面和每张卡片都使用玻璃效果。" data-i18n-en="Do not apply glass effects to the entire page and every card.">让整个页面和每张卡片都使用玻璃效果。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="以透明度或阴影作为唯一状态提示。" data-i18n-en="Do not use transparency or shadows as sole state indicators.">以透明度或阴影作为唯一状态提示。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="在图片上直接放置低对比文字与图标。" data-i18n-en="Do not place low-contrast text and icons directly on images.">在图片上直接放置低对比文字与图标。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="给嵌入式列表和小图标添加悬浮阴影。" data-i18n-en="Do not add floating shadows to embedded lists and small icons.">给嵌入式列表和小图标添加悬浮阴影。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="让整个页面和每张卡片都使用玻璃效果。" data-i18n-en="Do not apply glass effects to the entire page and every card.">让整个页面和每张卡片都使用玻璃效果。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="以透明度或阴影作为唯一状态提示。" data-i18n-en="Do not use transparency or shadows as sole state indicators.">以透明度或阴影作为唯一状态提示。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="在图片上直接放置低对比文字与图标。" data-i18n-en="Do not place low-contrast text and icons directly on images.">在图片上直接放置低对比文字与图标。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="给嵌入式列表和小图标添加悬浮阴影。" data-i18n-en="Do not add floating shadows to embedded lists and small icons.">给嵌入式列表和小图标添加悬浮阴影。</span></li>
                                 </ul>
                             </div>
                         </div>
@@ -1017,8 +1032,9 @@
             </div>
 
             <footer class="pt-10 pb-16 text-center text-gray-400 text-sm border-t border-gray-800">
-                <p class="font-light" data-i18n-zh="&copy; 2026 Casarte Design Lab. Internal Confidential." data-i18n-en="&copy; 2026 Casarte Design Lab. Internal Confidential.">&copy; 2026 Casarte Design Lab. Internal Confidential.</p>
-            </footer>
+    <p class="font-light" data-footer-copyright></p>
+</footer>
+
         </main>
     </div>
 

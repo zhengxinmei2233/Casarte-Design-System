@@ -15,6 +15,22 @@
             --text-gold: #E9BD85;
         }
 
+        @font-face {
+            font-family: 'FZFangJHJW';
+            src: url('assets/fonts/FZFangJunHeiS-Medium.ttf') format('truetype'),
+                 url('assets/fonts/FZFangJHJW.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .btn-custom-font {
+            font-family: 'FZFangJHJW', sans-serif;
+            font-weight: 400;
+            font-stretch: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg-deep);
@@ -146,12 +162,12 @@
                     </p>
                 </section>
 
-                <!-- ================= 01 设计原则 ================= -->
+                <!-- ================= 01 设计规则 ================= -->
                 <section id="module-design-principles" class="space-y-10">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">01</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="设计原则" data-i18n-en="Design Principles">设计原则</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="设计规则" data-i18n-en="Design Rules">设计规则</h2>
                         </div>
                     </div>
 
@@ -456,30 +472,31 @@
 
                 <hr class="border-t border-gray-800">
 
-                <!-- ================= 06 使用与验收 ================= -->
+                <!-- ================= 06 注意事项 ================= -->
                 <section id="module-best-practices" class="space-y-10">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">06</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
+                            <p class="text-sm text-gray-400 mt-1" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Guidelines for designers and developers during UI creation and acceptance delivery.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                         </div>
                     </div>
 
-                    <div class="gallery-panel p-8 md:p-12 space-y-8">
-                        <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 设计与验收清单" data-i18n-en="✓ Design & Acceptance Checklist">✓ 设计与验收清单</h3>
+                    <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
+                        <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="按键边界在熄屏、点亮和强环境光下均可识别" data-i18n-en="Button boundaries remain recognizable when off, illuminated, and under strong ambient light">按键边界在熄屏、点亮和强环境光下均可识别</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="温度、预约等参数键含清晰标签" data-i18n-en="Parameter buttons have clear labels">温度、预约等参数键含清晰标签</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="电源、启动与程序切换的图标语义不混淆" data-i18n-en="Power, Start, and program-selection icons are unambiguous">电源、启动与程序切换的图标语义不混淆</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="按键间距、可触区域不小于控件实体范围" data-i18n-en="Button spacing and touch areas are no smaller than physical controls">按键间距、可触区域不小于控件实体范围</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="按键边界在熄屏、点亮和强环境光下均可识别" data-i18n-en="Button boundaries remain recognizable when off, illuminated, and under strong ambient light">按键边界在熄屏、点亮和强环境光下均可识别</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="温度、预约等参数键含清晰标签" data-i18n-en="Parameter buttons have clear labels">温度、预约等参数键含清晰标签</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="电源、启动与程序切换的图标语义不混淆" data-i18n-en="Power, Start, and program-selection icons are unambiguous">电源、启动与程序切换的图标语义不混淆</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="按键间距、可触区域不小于控件实体范围" data-i18n-en="Button spacing and touch areas are no smaller than physical controls">按键间距、可触区域不小于控件实体范围</span></li>
                             </ul>
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="文字与图标成品尺寸达到对应毫米下限" data-i18n-en="Finished text and icons meet their minimum physical dimensions">文字与图标成品尺寸达到对应毫米下限</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="非选中低频参数键不持续高亮" data-i18n-en="Unselected, infrequent controls do not remain highlighted">非选中低频参数键不持续高亮</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="电源默认位于右上，最终启动位于右下" data-i18n-en="Power defaults to upper right and final Start to lower right">电源默认位于右上，最终启动位于右下</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="在真实面板材质、亮度、视距与主手操作下验证" data-i18n-en="Validate with real materials, brightness, viewing distance, and dominant-hand operation">在真实面板材质、亮度、视距与主手操作下验证</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="文字与图标成品尺寸达到对应毫米下限" data-i18n-en="Finished text and icons meet their minimum physical dimensions">文字与图标成品尺寸达到对应毫米下限</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="非选中低频参数键不持续高亮" data-i18n-en="Unselected, infrequent controls do not remain highlighted">非选中低频参数键不持续高亮</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="电源默认位于右上，最终启动位于右下" data-i18n-en="Power defaults to upper right and final Start to lower right">电源默认位于右上，最终启动位于右下</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="在真实面板材质、亮度、视距与主手操作下验证" data-i18n-en="Validate with real materials, brightness, viewing distance, and dominant-hand operation">在真实面板材质、亮度、视距与主手操作下验证</span></li>
                             </ul>
                         </div>
                     </div>
@@ -564,3 +581,4 @@
     <script src="haier-nav.js"></script>
 </body>
 </html>
+

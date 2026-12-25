@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">01</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="单选按钮概览" data-i18n-en="Overview & When to Use">单选按钮概览</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="单选按钮概览" data-i18n-en="Overview & When to Use">单选按钮概览</h2>
                         <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="单选框是用于在一组互斥选项中让用户选择唯一答案的交互组件。卡萨帝多终端统一提供清晰的选中与未选中视觉反馈及颜色语义规范。" data-i18n-en="A radio button is an interactive component that allows the user to select a single option from a set of mutually exclusive choices.">单选框是用于在一组互斥选项中让用户选择唯一答案的交互组件。卡萨帝多终端统一提供清晰的选中与未选中视觉反馈及颜色语义规范。</p>
                     </div>
                 </div>
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">02</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="状态与样式" data-i18n-en="States & Styles">状态与样式</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="状态与样式" data-i18n-en="States & Styles">状态与样式</h2>
                         <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="选中状态和可用状态分别表达。单选框没有半选态，也不能通过再次点击清空；需要“无”时将其设为明确选项。" data-i18n-en="Selection state and availability state are expressed separately. Radio buttons have no indeterminate state and cannot be cleared by clicking again; provide an explicit 'None' option when needed.">选中状态和可用状态分别表达。单选框没有半选态，也不能通过再次点击清空；需要“无”时将其设为明确选项。</p>
                     </div>
                 </div>
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">03</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="类型与交互" data-i18n-en="Types & Interaction">类型与交互</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="类型与交互" data-i18n-en="Types & Interaction">类型与交互</h2>
                         <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="针对基础单选与按钮式单选在智能家电交互上的差异化布局规范。" data-i18n-en="Differentiated layout specifications for standard radio buttons and button-style radio controls in smart appliance interactions.">针对基础单选与按钮式单选在智能家电交互上的差异化布局规范。</p>
                     </div>
                 </div>
@@ -305,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">04</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="组成与尺寸" data-i18n-en="Anatomy & Dimensions">组成与尺寸</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="组成与尺寸" data-i18n-en="Anatomy & Dimensions">组成与尺寸</h2>
                         <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="结构由组标题、圆形指示器、选项标签、可选说明和交互热区组成。说明与标签左对齐，多行内容顶对齐；热区之间不得重叠。" data-i18n-en="Composed of a group title, circular indicator, option label, optional description, and touch target. Descriptions align left with labels, multi-line content aligns to top, and touch targets must not overlap.">结构由组标题、圆形指示器、选项标签、可选说明和交互热区组成。说明与标签左对齐，多行内容顶对齐；热区之间不得重叠。</p>
                     </div>
                 </div>
@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">05</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="交互与反馈规则" data-i18n-en="Interaction & Feedback Rules">交互与反馈规则</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="交互与反馈规则" data-i18n-en="Interaction & Feedback Rules">交互与反馈规则</h2>
                         <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="明确选择结果的生效时机，并让界面状态与设备真实状态保持一致。" data-i18n-en="Clarify when selection results take effect and keep UI states synchronized with actual device states.">明确选择结果的生效时机，并让界面状态与设备真实状态保持一致。</p>
                     </div>
                 </div>
@@ -388,12 +388,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <hr class="border-t border-gray-800">
 
-            <!-- ================= 07 使用与验收 ================= -->
+            <!-- ================= 07 注意事项 ================= -->
             <section id="module-best-practices" class="space-y-10">
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">07</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white btn-custom-font" data-i18n-zh="使用与验收" data-i18n-en="Best Practices & QA">使用与验收</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
                         <p class="text-sm text-gray-300 mt-1.5 leading-relaxed btn-custom-font" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Core guardrails for designers and engineering teams during UI implementation and QA handoff.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                     </div>
                 </div>
@@ -482,5 +482,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
 
 

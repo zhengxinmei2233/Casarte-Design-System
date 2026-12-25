@@ -8,6 +8,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        @font-face {
+            font-family: 'FZFangJHJW';
+            src: url('assets/fonts/FZFangJunHeiS-Medium.ttf') format('truetype'),
+                 url('assets/fonts/FZFangJHJW.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        .btn-custom-font {
+            font-family: 'FZFangJHJW', sans-serif;
+            font-weight: 400;
+            font-stretch: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
@@ -57,7 +72,7 @@
             border-radius: 0;
         }
 
-        /* 05 设计原则 正反面案例样式 */
+        /* 05 设计规则 正反面案例样式 */
         #module-design-principles .dp-stage {
             position: relative;
             height: 280px;
@@ -193,6 +208,82 @@
 
 
 <body class="antialiased">
+
+    <!-- ===== TFT 线性图标 symbol 定义（hardware_tft-1 ~ 13） ===== -->
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+        <symbol id="hw-tft-1" viewBox="0 0 48 48" fill="none">
+            <path d="M39.3993 29.2685L30.3131 24.0067L39.3993 18.745C40.0295 18.2956 40.4698 17.6271 40.6342 16.87C40.7987 16.113 40.6754 15.3217 40.2886 14.6507C39.9017 13.9798 39.279 13.4773 38.5421 13.2416C37.8052 13.0059 37.0071 13.0537 36.3035 13.3758L27.2039 18.6376V8.1141C27.2039 7.28819 26.8764 6.49611 26.2933 5.91211C25.7102 5.3281 24.9194 5 24.0948 5C23.2702 5 22.4794 5.3281 21.8963 5.91211C21.3133 6.49611 20.9857 7.28819 20.9857 8.1141V18.6376L11.8861 13.3758C11.5333 13.1297 11.1333 12.9595 10.7115 12.8761C10.2897 12.7927 9.85516 12.7978 9.43541 12.8911C9.01566 12.9844 8.61981 13.1639 8.27285 13.4183C7.92588 13.6726 7.63535 13.9963 7.41963 14.3688C7.20391 14.7413 7.06768 15.1546 7.01955 15.5826C6.97141 16.0105 7.01241 16.4438 7.13997 16.8551C7.26753 17.2663 7.47888 17.6466 7.76064 17.9719C8.0424 18.2972 8.38846 18.5605 8.77695 18.745L17.8766 24.0067L8.77695 29.255C8.38846 29.4396 8.0424 29.7028 7.76064 30.0281C7.47888 30.3534 7.26753 30.7337 7.13997 31.1449C7.01241 31.5562 6.97141 31.9895 7.01955 32.4174C7.06768 32.8454 7.20391 33.2587 7.41963 33.6312C7.63535 34.0037 7.92588 34.3274 8.27285 34.5817C8.61981 34.8361 9.01566 35.0156 9.43541 35.1089C9.85516 35.2022 10.2897 35.2073 10.7115 35.1239C11.1333 35.0404 11.5333 34.8703 11.8861 34.6242L20.9857 29.3624V39.8859C20.9857 40.7118 21.3133 41.5039 21.8963 42.0879C22.4794 42.6719 23.2702 43 24.0948 43C24.9194 43 25.7102 42.6719 26.2933 42.0879C26.8764 41.5039 27.2039 40.7118 27.2039 39.8859V29.3624L36.3035 34.6242C36.6559 34.8374 37.0472 34.978 37.4545 35.0379C37.8618 35.0978 38.277 35.0758 38.6756 34.9731C39.0743 34.8703 39.4486 34.689 39.7764 34.4396C40.1043 34.1902 40.3792 33.8779 40.5851 33.5208C40.791 33.1637 40.9237 32.7691 40.9754 32.3601C41.0272 31.951 40.997 31.5357 40.8866 31.1385C40.7762 30.7413 40.5877 30.3701 40.3324 30.0467C40.077 29.7233 39.7598 29.4542 39.3993 29.255V29.2685Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-2" viewBox="0 0 48 48" fill="none">
+            <path d="M24 39V43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M11.01 31.5L7.54999 33.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M11.01 16.5L7.54999 14.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M24 9V5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M36.99 16.5L40.45 14.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M36.99 31.5L40.45 33.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M35 24.0298C35 30.1098 30.08 35.0298 24 35.0298C17.92 35.0298 13 30.1098 13 24.0298C13 17.9498 17.92 13.0298 24 13.0298C30.08 13.0298 35 17.9598 35 24.0298Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-3" viewBox="0 0 48 48" fill="none">
+            <path d="M16.11 38.8598C13.43 37.8598 11.04 36.1998 9.17004 34.0398C7.30004 31.8798 6.00004 29.2798 5.39004 26.4898C4.78004 23.6998 4.89004 20.7998 5.69004 18.0498C6.50004 15.3098 7.98004 12.8098 10 10.7898C16.19 4.61977 27.84 4.25977 36.85 5.70977C37.45 5.82977 38 6.12977 38.43 6.56977C38.87 6.99977 39.16 7.54977 39.29 8.14977C40.28 14.2998 40.43 21.7298 38.42 27.7898" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M29.32 26.0598C26.22 28.2698 23 32.3498 23 36.0098C23.08 37.8498 23.73 39.5898 25.07 40.8598C26.41 42.1298 28.15 42.8398 30 42.8398C31.85 42.8398 33.68 42.1298 35.01 40.8598C36.35 39.5898 36.91 37.8498 37 36.0098C37 32.3498 33.86 28.2798 30.77 26.0498C30.55 25.9098 30.26 25.8398 30 25.8398C29.74 25.8398 29.53 25.9198 29.32 26.0598Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M13.05 43C13.17 40.83 13.5 38.69 14.03 36.58C15.53 30.7 18.58 25.34 22.86 21.04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-4" viewBox="0 0 48 48" fill="none">
+            <path d="M17 8.66C17.09 8.52 17.2 8.38 17.31 8.24C18.85 6.28 21.28 5 24 5C28.66 5 32.44 8.71 32.44 13.29C32.44 13.38 32.44 13.46 32.43 13.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M31 8.66C30.91 8.52 30.8 8.38 30.69 8.24C29.15 6.28 26.72 5 24 5C19.34 5 15.56 8.71 15.56 13.29C15.56 13.38 15.56 13.46 15.57 13.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M32.44 13.5701C33.11 13.4001 33.82 13.3101 34.56 13.3101C39.22 13.3101 43 17.0201 43 21.6001C43 25.0301 40.87 27.9901 37.83 29.2401C38.06 29.9901 38.18 30.7801 38.18 31.6001C38.18 36.1801 34.4 39.8901 29.74 39.8901C27.53 39.8901 25.52 39.0501 24.02 37.6901" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M10.17 29.22C7.13 27.97 5 25.01 5 21.58C5 17 8.78 13.29 13.44 13.29C14.18 13.29 14.89 13.38 15.56 13.55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M24.01 37.67C22.51 39.04 20.5 39.87 18.29 39.87C13.63 39.87 9.84998 36.16 9.84998 31.58C9.84998 30.76 9.96998 29.97 10.2 29.22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M24 23V43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M30 26L24 31L18 26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-5" viewBox="0 0 48 48" fill="none">
+            <path d="M15 5H18C18.44 5 19 5.32 19 6V14L6.37998 37.5C6.37998 37.5 5.33998 40.19 6.69998 41.65C7.99998 43.03 10.69 43 10.69 43H37.46C37.46 43 39.77 43.06 41.07 41.68C42.82 39.83 41.56 37.47 41.56 37.47L29 14V6C29 5.56 29.3 5 30 5H33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-6" viewBox="0 0 48 48" fill="none">
+            <path d="M35 29V24C35 23.58 35.43 23 36 23H43C43 16 37.19 8 30 6C30 10 28.01 13 24 13C19.99 13 18 10 18 6C10.85 8 5 16 5 23H12C12.51 23 13 23.5 13 24V29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M13 33V42C13 42.42 13.57 43 14 43H34C34.42 43.01 35 42.42 35 42V33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M5 31.26C5 31.26 8.42 29.5 15.29 29.5C23.47 29.5 30.08 35.04 43 31.07" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-7" viewBox="0 0 48 48" fill="none">
+            <path d="M22.3811 5.49071C15.4739 10.5338 8 18.5481 8 26.835C8 31.1222 9.68571 35.2339 12.6863 38.2654C15.6869 41.2969 19.7565 43 24 43C28.2435 43 32.3131 41.2969 35.3137 38.2654C38.3143 35.2339 40 31.1222 40 26.835C40 18.5481 32.5127 10.4792 25.6054 5.49071C25.1312 5.16797 24.5718 4.99699 24 5.00004C23.4241 4.9976 22.8606 5.16842 22.3811 5.49071Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-8" viewBox="0 0 48 48" fill="none">
+            <path d="M24 16V28M30 22H18M37.97 31.79L25.97 42.27C24.84 43.26 23.15 43.26 22.02 42.27L10.02 31.79C9.37 31.22 9 30.4 9 29.53V11.2C9 9.84 9.91 8.65 11.23 8.3L23.23 5.1C23.74 4.96 24.27 4.96 24.78 5.1L36.78 8.3C38.09 8.65 39 9.84 39 11.2V29.53C39 30.4 38.63 31.22 37.97 31.79Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-9" viewBox="0 0 48 48" fill="none">
+            <path d="M5 24.59C7.22 26.59 9.66 27.32 12.2 27.32C12.7 27.32 13.21 27.29 13.71 27.23C14.7 27.13 15.71 26.93 16.72 26.67C18.89 26.11 21.09 25.28 23.26 24.44C27.11 22.94 31.05 21.43 34.85 21.43C35.36 21.43 35.89 21.46 36.4 21.53C37.12 21.62 37.83 21.76 38.52 21.98C40.06 22.47 41.56 23.29 43.01 24.59M18.86 7.61C17.86 7.22 16.78 7 15.66 7C10.47 7 6.27 11.53 6.27 17.13C6.27 19.72 7.17 22.09 8.66 23.89L11.85 27.33M15.67 31.47L23.98 40.44L40.41 22.79M41.63 18.15C41.68 17.72 41.72 17.59 41.72 17.13C41.72 11.53 37.52 7 32.33 7C28.7 7 25.56 9.21 24 12.45M23.99 12.45C22.91 10.23 21.09 8.49 18.88 7.61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-10" viewBox="0 0 48 48" fill="none">
+            <path d="M34.15 26.8899L38.61 22.4299C43.23 17.8099 44.52 10.6399 40.93 7.04994C37.34 3.45994 30.21 4.79994 25.58 9.40994C25.58 9.40994 13.56 19.8999 11.17 25.4299C9.83998 28.5099 9.78998 38.2099 9.78998 38.2099C9.78998 38.2099 19.94 38.6299 23.02 37.2999C25.18 36.3799 29.86 31.1799 29.86 31.1799" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M31.6 16.4099L5 42.9999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M24.13 10.8799L26.38 21.0599" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M20.16 14.8301L22.41 25.0101" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M19.13 29.7099L29.87 31.1699L34.16 26.8799L23.04 25.4199" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-11" viewBox="0 0 48 48" fill="none">
+            <path d="M9.99373 20.788C10.1914 20.2723 9.93366 19.694 9.41797 19.4963C8.90229 19.2986 8.32397 19.5563 8.12627 20.072L9.06 20.43L9.99373 20.788ZM5 31.02L4.06627 30.662C3.87458 31.162 4.11077 31.7243 4.602 31.9374L5 31.02ZM10.97 33.61H11.97C11.97 33.2116 11.7335 32.8512 11.368 32.6926L10.97 33.61ZM14.47 42.95L14.637 43.936C14.6781 43.929 14.7188 43.9195 14.7587 43.9074L14.47 42.95ZM21.2587 41.9474C21.7875 41.788 22.0869 41.2301 21.9274 40.7013C21.768 40.1725 21.2101 39.8731 20.6813 40.0326L20.97 40.99L21.2587 41.9474ZM8.06537 20.1065C8.00819 20.6558 8.40715 21.1474 8.95647 21.2046C9.50578 21.2618 9.99745 20.8629 10.0546 20.3135L9.06 20.21L8.06537 20.1065ZM41.8573 23.8797C41.7908 24.4279 42.1814 24.9263 42.7297 24.9927C43.2779 25.0592 43.7763 24.6686 43.8427 24.1203L42.85 24L41.8573 23.8797ZM29.57 29.48L30.2771 30.1871L30.2782 30.186L29.57 29.48ZM42.16 27.69L41.4501 28.3943L41.4529 28.3971L42.16 27.69ZM40.37 40.32L39.6618 39.614L39.6616 39.6142L40.37 40.32ZM28.5953 42.8972C28.5385 43.4466 28.9379 43.9379 29.4872 43.9947C30.0366 44.0515 30.5279 43.6521 30.5847 43.1028L29.59 43L28.5953 42.8972ZM36.2761 34.9582C36.7557 34.6842 36.9223 34.0734 36.6482 33.5939C36.3742 33.1143 35.7634 32.9477 35.2839 33.2218L35.78 34.09L36.2761 34.9582ZM9.06 20.43L8.12627 20.072L4.06627 30.662L5 31.02L5.93373 31.378L9.99373 20.788L9.06 20.43ZM5 31.02L4.602 31.9374L10.572 34.5274L10.97 33.61L11.368 32.6926L5.398 30.1026L5 31.02ZM10.97 33.61H9.97V40H10.97H11.97V33.61H10.97ZM10.97 40H9.97C9.97 42.4832 12.2008 44.3486 14.637 43.936L14.47 42.95L14.303 41.964C13.0792 42.1714 11.97 41.2368 11.97 40H10.97ZM14.47 42.95L14.7587 43.9074L21.2587 41.9474L20.97 40.99L20.6813 40.0326L14.1813 41.9926L14.47 42.95ZM9.06 20.21L10.0546 20.3135C10.8921 12.2684 17.6968 6 25.97 6V5V4C16.6632 4 9.00793 11.0516 8.06537 20.1065L9.06 20.21ZM25.97 5V6C34.8077 6 41.97 13.1623 41.97 22H42.97H43.97C43.97 12.0577 35.9123 4 25.97 4V5ZM42.97 22H41.97C41.97 22.6401 41.9324 23.2599 41.8573 23.8797L42.85 24L43.8427 24.1203C43.9276 23.4201 43.97 22.7199 43.97 22H42.97ZM30.28 39.6L30.9884 38.8942C28.4899 36.3867 28.0939 32.3704 30.2771 30.1871L29.57 29.48L28.8629 28.7729C25.6661 31.9696 26.5501 37.2733 29.5716 40.3058L30.28 39.6ZM29.57 29.48L30.2782 30.186C31.5819 28.8781 34.1098 28.1394 36.6515 27.9317C37.8901 27.8304 39.0576 27.862 39.9696 27.9873C40.4266 28.05 40.7977 28.1334 41.0719 28.2249C41.371 28.3248 41.4587 28.403 41.4501 28.3943L42.16 27.69L42.8699 26.9857C42.5488 26.662 42.1065 26.4618 41.7052 26.3278C41.2789 26.1855 40.7791 26.0797 40.2417 26.0059C39.1649 25.858 37.8499 25.8271 36.4885 25.9383C33.8302 26.1556 30.6881 26.9419 28.8618 28.774L29.57 29.48ZM30.28 39.6L29.5716 40.3058C32.5943 43.3394 37.8907 44.2254 41.0784 41.0258L40.37 40.32L39.6616 39.6142C37.4893 41.7946 33.4857 41.4006 30.9884 38.8942L30.28 39.6ZM40.37 40.32L41.0782 41.026C42.9038 39.1945 43.6871 36.0432 43.9042 33.3774C44.0154 32.0122 43.9851 30.6937 43.8387 29.6148C43.7657 29.0763 43.6608 28.5758 43.5199 28.1491C43.3873 27.7479 43.189 27.3047 42.8671 26.9829L42.16 27.69L41.4529 28.3971C41.4435 28.3878 41.5214 28.4755 41.6208 28.7765C41.7118 29.052 41.7946 29.4248 41.8569 29.8837C41.9811 30.7994 42.0121 31.9716 41.9108 33.2151C41.7029 35.7668 40.9662 38.3055 39.6618 39.614L40.37 40.32ZM29.59 43L30.5847 43.1028C30.5847 43.1028 30.5847 43.1032 30.5846 43.1036C30.5846 43.1037 30.5846 43.1041 30.5845 43.1043C30.5845 43.1047 30.5845 43.1051 30.5844 43.1053C30.5844 43.1058 30.5844 43.106 30.5844 43.1058C30.5844 43.1055 30.5846 43.1038 30.585 43.1008C30.5857 43.0948 30.587 43.0836 30.5892 43.0674C30.5935 43.0351 30.601 42.9829 30.6127 42.9128C30.6361 42.7726 30.6761 42.5614 30.7412 42.2949C30.8715 41.7608 31.1005 41.0103 31.4922 40.1657C32.2744 38.4791 33.6968 36.4321 36.2761 34.9582L35.78 34.09L35.2839 33.2218C29.2444 36.6729 28.6034 42.8189 28.5953 42.8972L29.59 43Z" fill="white"/>
+        </symbol>
+        <symbol id="hw-tft-12" viewBox="0 0 48 48" fill="none">
+            <path d="M17 12C17 8.13 20.13 5 24 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M17 12V28.34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M31 28.3398C32.25 29.8898 33 31.8498 33 33.9998C33 38.9698 28.97 42.9998 24 42.9998C19.03 42.9998 15 38.9698 15 33.9998C15 31.8598 15.75 29.8898 17 28.3398" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M24 33.9998V20.0098" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M37 9.01C36.69 9.44 36.3 9.78 35.88 10.01C35.45 10.25 34.99 10.37 34.52 10.37C32.94 10.37 31.52 9 29.78 9C29.26 9 28.67 9.18 28.21 9.46C27.75 9.74 27.35 10.14 26.99 10.6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M37 13.4099C36.69 13.8399 36.3 14.1799 35.88 14.4099C35.45 14.6499 34.99 14.7699 34.52 14.7699C32.94 14.7699 31.52 13.3999 29.78 13.3999C29.26 13.3999 28.67 13.5799 28.21 13.8599C27.75 14.1399 27.35 14.5399 26.99 14.9999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+        <symbol id="hw-tft-13" viewBox="0 0 48 48" fill="none">
+            <path d="M43 27C43 30.71 41.52 34.27 38.9 36.9C36.27 39.53 32.71 41 29 41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M43 27V11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M19 41C15.29 41 11.73 39.52 9.1 36.9C6.47 34.27 5 30.71 5 27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M37.02 21H6.4C6.03 21 5.67 21.18 5.41 21.5C5.15 21.82 5 22.26 5 22.71V27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M19 41H29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M43 11C43 9.41 42.37 7.88 41.24 6.76C40.11 5.63 38.59 5 37 5C35.41 5 33.88 5.63 32.76 6.76C31.63 7.89 31 9.41 31 11" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M11.92 39.0801L9 43.0001" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+            <path d="M36.08 39.0801L39 43.0001" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+        </symbol>
+    </svg>
+
     <div class="ambient-bg"></div>
 
     <!-- 移动端 Header -->
@@ -524,12 +615,12 @@
 
                 <hr class="border-t border-gray-800">
 
-                <!-- ================= 05 设计原则 ================= -->
+                <!-- ================= 05 设计规则 ================= -->
                 <section id="module-design-principles" class="space-y-10">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">05</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="设计原则" data-i18n-en="Design Principles">设计原则</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="设计规则" data-i18n-en="Design Rules">设计规则</h2>
                             <p class="text-sm text-gray-300 mt-1.5 leading-relaxed max-w-4xl"
                                data-i18n-zh="通过正反案例对照，快速判断 TFT 界面是否满足核心任务、触控与认知一致性的要求。"
                                data-i18n-en="Use paired positive and negative examples to quickly assess whether a TFT interface meets core-task, touch, and cognitive-consistency requirements.">
@@ -560,13 +651,13 @@
                                             </div>
                                             <div class="px-3 py-2 border border-white/10 bg-black/25 flex items-center justify-center gap-3">
                                                 <span class="dp-icon-box dp-icon-box--active">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-1"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-2"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-3"></use></svg>
                                                 </span>
                                             </div>
                                         </div>
@@ -579,34 +670,34 @@
                                     <div class="dp-stage dp-stage--bad p-4">
                                         <div class="dp-frame w-full h-full p-2.5 grid grid-cols-4 grid-rows-2 gap-2">
                                             <div class="dp-mini-card flex items-center justify-center">
-                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-4.svg" alt="hardware_tft-4"></span>
+                                                <span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-4"></use></svg></span>
                                             </div>
                                             <div class="dp-mini-card flex items-center justify-center">
-                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-5.svg" alt="hardware_tft-5"></span>
+                                                <span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-5"></use></svg></span>
                                             </div>
                                             <div class="dp-mini-card flex items-center justify-center">
-                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-6.svg" alt="hardware_tft-6"></span>
+                                                <span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-6"></use></svg></span>
                                             </div>
                                             <div class="dp-mini-card flex items-center justify-center">
-                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-7.svg" alt="hardware_tft-7"></span>
+                                                <span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-7"></use></svg></span>
                                             </div>
                                             <div class="dp-mini-card flex items-center justify-center">
-                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-8.svg" alt="hardware_tft-8"></span>
+                                                <span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-8"></use></svg></span>
                                             </div>
                                             <div class="dp-mini-card flex items-center justify-center">
-                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-9.svg" alt="hardware_tft-9"></span>
+                                                <span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-9"></use></svg></span>
                                             </div>
                                             <div class="dp-mini-card flex items-center justify-center">
-                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-10.svg" alt="hardware_tft-10"></span>
+                                                <span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-10"></use></svg></span>
                                             </div>
                                             <div class="dp-mini-card flex items-center justify-center">
-                                                <span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-11.svg" alt="hardware_tft-11"></span>
+                                                <span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-11"></use></svg></span>
                                             </div>
                                         </div>
                                         <div class="absolute inset-0 flex items-center justify-center bg-black/35">
                                             <div class="w-56 h-32 bg-[#1B1A1E] border border-[#E9BD85]/35 shadow-2xl flex flex-col items-center justify-center">
                                                 <span class="dp-icon-box dp-icon-box--lg dp-icon-box--active">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-4.svg" alt="hardware_tft-4">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-4"></use></svg>
                                                 </span>
                                             </div>
                                         </div>
@@ -630,13 +721,13 @@
                                             <div class="dp-arc"></div>
                                             <div class="absolute left-1/2 -translate-x-1/2 bottom-5 px-4 py-2 border border-white/10 bg-[#141418]/90 flex items-center gap-3.5">
                                                 <span class="dp-icon-box dp-icon-box--lg dp-icon-box--active">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-1"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box dp-icon-box--lg">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-2"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box dp-icon-box--lg">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-3"></use></svg>
                                                 </span>
                                             </div>
                                         </div>
@@ -650,16 +741,16 @@
                                         <div class="dp-frame relative w-full h-full overflow-hidden">
                                             <div class="dp-arc"></div>
                                             <span class="dp-icon-box dp-icon-box--lg absolute top-4 left-6">
-                                                <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-4.svg" alt="hardware_tft-4">
+                                                <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-4"></use></svg>
                                             </span>
                                             <span class="dp-icon-box dp-icon-box--lg dp-icon-box--active absolute top-4 right-6">
-                                                <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-11.svg" alt="hardware_tft-11">
+                                                <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-11"></use></svg>
                                             </span>
                                             <span class="dp-icon-box dp-icon-box--lg absolute bottom-4 left-6">
-                                                <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-5.svg" alt="hardware_tft-5">
+                                                <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-5"></use></svg>
                                             </span>
                                             <span class="dp-icon-box dp-icon-box--lg absolute bottom-4 right-6">
-                                                <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-8.svg" alt="hardware_tft-8">
+                                                <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-8"></use></svg>
                                             </span>
                                         </div>
                                     </div>
@@ -689,13 +780,13 @@
                                             </div>
                                             <div class="px-2 py-1.5 border border-white/10 bg-black/25 flex items-center justify-center gap-2">
                                                 <span class="dp-icon-box dp-icon-box--active">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-1"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-2"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-3"></use></svg>
                                                 </span>
                                             </div>
                                         </div>
@@ -711,13 +802,13 @@
                                             </div>
                                             <div class="px-2 py-1.5 border border-white/10 bg-black/25 flex items-center justify-center gap-2">
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-1"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box dp-icon-box--active">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-2"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-3"></use></svg>
                                                 </span>
                                             </div>
                                         </div>
@@ -739,13 +830,13 @@
                                             </div>
                                             <div class="px-2 py-1.5 border border-white/10 bg-black/25 flex items-center justify-center gap-2">
                                                 <span class="dp-icon-box dp-icon-box--active">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-1"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-2"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-3"></use></svg>
                                                 </span>
                                             </div>
                                         </div>
@@ -763,13 +854,13 @@
                                             </div>
                                             <div class="px-2 py-1.5 border border-white/10 bg-black/25 flex items-center justify-center gap-2">
                                                 <span class="dp-icon-box dp-icon-box--active">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-2"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-1.svg" alt="hardware_tft-1">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-1"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-3"></use></svg>
                                                 </span>
                                             </div>
                                         </div>
@@ -793,19 +884,19 @@
                                             <div class="relative flex-1 flex items-center justify-center">
                                                 <div class="w-32 h-32 rounded-full border border-dashed border-[#E9BD85]/45 bg-[#E9BD85]/5 flex items-center justify-center">
                                                     <span class="dp-icon-box dp-icon-box--lg dp-icon-box--active">
-                                                        <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-4.svg" alt="hardware_tft-4">
+                                                        <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-4"></use></svg>
                                                     </span>
                                                 </div>
                                             </div>
                                             <div class="w-28 py-2.5 bg-[#1B1A1E] border border-white/15 flex flex-col items-center gap-2">
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-12.svg" alt="hardware_tft-12">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-12"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-13.svg" alt="hardware_tft-13">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-13"></use></svg>
                                                 </span>
                                                 <span class="dp-icon-box">
-                                                    <img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-5.svg" alt="hardware_tft-5">
+                                                    <svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-5"></use></svg>
                                                 </span>
                                             </div>
                                         </div>
@@ -817,20 +908,20 @@
                                     <p class="flex items-center gap-2 text-xs text-rose-400"><span class="w-1.5 h-1.5 bg-rose-400"></span><span data-i18n-zh="反面案例：所有参数一次性堆叠" data-i18n-en="Bad: all parameters stacked at once">反面案例：所有参数一次性堆叠</span></p>
                                     <div class="dp-stage dp-stage--bad p-4">
                                         <div class="dp-frame w-full h-full p-2 grid grid-cols-4 grid-rows-3 gap-1.5">
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-4.svg" alt="hardware_tft-4"></span></div>
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-5.svg" alt="hardware_tft-5"></span></div>
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-6.svg" alt="hardware_tft-6"></span></div>
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-7.svg" alt="hardware_tft-7"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-4"></use></svg></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-5"></use></svg></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-6"></use></svg></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-7"></use></svg></span></div>
 
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-8.svg" alt="hardware_tft-8"></span></div>
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-9.svg" alt="hardware_tft-9"></span></div>
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-10.svg" alt="hardware_tft-10"></span></div>
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-11.svg" alt="hardware_tft-11"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-8"></use></svg></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-9"></use></svg></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-10"></use></svg></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-11"></use></svg></span></div>
 
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-2.svg" alt="hardware_tft-2"></span></div>
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-3.svg" alt="hardware_tft-3"></span></div>
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-12.svg" alt="hardware_tft-12"></span></div>
-                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><img class="dp-svg-img" src="assets/hardware_tft/hardware_tft-13.svg" alt="hardware_tft-13"></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-2"></use></svg></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-3"></use></svg></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-12"></use></svg></span></div>
+                                            <div class="dp-mini-card flex items-center justify-center"><span class="dp-icon-box"><svg class="dp-svg-img" viewBox="0 0 48 48" aria-hidden="true"><use href="#hw-tft-13"></use></svg></span></div>
                                         </div>
                                     </div>
                                 </div>
@@ -1045,30 +1136,31 @@
 
                 <hr class="border-t border-gray-800">
 
-                <!-- ================= 10 使用与验收 ================= -->
+                <!-- ================= 10 注意事项 ================= -->
                 <section id="module-best-practices" class="space-y-10">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">10</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
+                            <p class="text-sm text-gray-400 mt-1" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Guidelines for designers and developers during UI creation and acceptance delivery.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                         </div>
                     </div>
 
-                    <div class="gallery-panel p-8 md:p-12 space-y-8">
-                        <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 设计与验收清单" data-i18n-en="✓ Design & Acceptance Checklist">✓ 设计与验收清单</h3>
+                    <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
+                        <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 设计与验收清单" data-i18n-en="✓ Design & Acceptance Checklist">✓ 设计与验收清单</h3>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="首屏可识别当前状态、主要任务与下一步" data-i18n-en="The first screen identifies current status, primary task, and next step">首屏可识别当前状态、主要任务与下一步</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="所有页面拥有稳定、明确的返回路径" data-i18n-en="Every page has a stable, explicit return path">所有页面拥有稳定、明确的返回路径</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="加载、运行、完成、禁用与故障反馈完整" data-i18n-en="Loading, running, completion, disabled, and fault feedback are complete">加载、运行、完成、禁用与故障反馈完整</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="最小画布、长文本和异常数据均不破版" data-i18n-en="Smallest canvas, long text, and abnormal data do not break the layout">最小画布、长文本和异常数据均不破版</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="首屏可识别当前状态、主要任务与下一步" data-i18n-en="The first screen identifies current status, primary task, and next step">首屏可识别当前状态、主要任务与下一步</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="所有页面拥有稳定、明确的返回路径" data-i18n-en="Every page has a stable, explicit return path">所有页面拥有稳定、明确的返回路径</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="加载、运行、完成、禁用与故障反馈完整" data-i18n-en="Loading, running, completion, disabled, and fault feedback are complete">加载、运行、完成、禁用与故障反馈完整</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="最小画布、长文本和异常数据均不破版" data-i18n-en="Smallest canvas, long text, and abnormal data do not break the layout">最小画布、长文本和异常数据均不破版</span></li>
                             </ul>
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="关键触控目标达到 12 mm 并保留足够间距" data-i18n-en="Critical touch targets reach 12 mm with sufficient spacing">关键触控目标达到 12 mm 并保留足够间距</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="触控、按键、旋钮和语音状态保持一致" data-i18n-en="Touch, button, knob, and voice states stay consistent">触控、按键、旋钮和语音状态保持一致</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="危险操作有防误触、确认或撤销机制" data-i18n-en="Dangerous actions have mis-touch prevention, confirmation, or undo">危险操作有防误触、确认或撤销机制</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="在量产屏幕、真实视距、角度与环境光下验证" data-i18n-en="Verified on production screens under real viewing distance, angle, and ambient light">在量产屏幕、真实视距、角度与环境光下验证</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="关键触控目标达到 12 mm 并保留足够间距" data-i18n-en="Critical touch targets reach 12 mm with sufficient spacing">关键触控目标达到 12 mm 并保留足够间距</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="触控、按键、旋钮和语音状态保持一致" data-i18n-en="Touch, button, knob, and voice states stay consistent">触控、按键、旋钮和语音状态保持一致</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="危险操作有防误触、确认或撤销机制" data-i18n-en="Dangerous actions have mis-touch prevention, confirmation, or undo">危险操作有防误触、确认或撤销机制</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="在量产屏幕、真实视距、角度与环境光下验证" data-i18n-en="Verified on production screens under real viewing distance, angle, and ambient light">在量产屏幕、真实视距、角度与环境光下验证</span></li>
                             </ul>
                         </div>
                     </div>

@@ -8,6 +8,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        @font-face {
+            font-family: 'FZFangJHJW';
+            src: url('assets/fonts/FZFangJunHeiS-Medium.ttf') format('truetype'),
+                 url('assets/fonts/FZFangJHJW.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        .btn-custom-font {
+            font-family: 'FZFangJHJW', sans-serif;
+            font-weight: 400;
+            font-stretch: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
@@ -425,33 +440,34 @@
 
                 <hr class="border-t border-gray-800">
 
-                <!-- ================= 06 使用与验收 ================= -->
+                <!-- ================= 06 注意事项 ================= -->
                 <section id="module-best-practices" class="space-y-10">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">06</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
+                            <p class="text-sm text-gray-400 mt-1" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Guidelines for designers and developers during UI creation and acceptance delivery.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                         </div>
                     </div>
 
-                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                    <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div class="space-y-4">
-                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
                                 <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="聚焦一个辅助任务，用简短标题说明目的。" data-i18n-en="Focus on one supporting task and state its purpose in a short title.">聚焦一个辅助任务，用简短标题说明目的。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="正文独立滚动，标题与操作区保持固定。" data-i18n-en="Scroll the body independently while the title and actions stay fixed.">正文独立滚动，标题与操作区保持固定。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="仅突出一个主操作，用“保存”等明确动词命名。" data-i18n-en="Emphasize a single primary action, named with a clear verb such as “Save”.">仅突出一个主操作，用“保存”等明确动词命名。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="关闭前保护未保存内容，提交失败时保留输入并支持重试。" data-i18n-en="Protect unsaved content before closing; keep input and support retry when submission fails.">关闭前保护未保存内容，提交失败时保留输入并支持重试。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="聚焦一个辅助任务，用简短标题说明目的。" data-i18n-en="Focus on one supporting task and state its purpose in a short title.">聚焦一个辅助任务，用简短标题说明目的。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="正文独立滚动，标题与操作区保持固定。" data-i18n-en="Scroll the body independently while the title and actions stay fixed.">正文独立滚动，标题与操作区保持固定。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="仅突出一个主操作，用“保存”等明确动词命名。" data-i18n-en="Emphasize a single primary action, named with a clear verb such as “Save”.">仅突出一个主操作，用“保存”等明确动词命名。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="关闭前保护未保存内容，提交失败时保留输入并支持重试。" data-i18n-en="Protect unsaved content before closing; keep input and support retry when submission fails.">关闭前保护未保存内容，提交失败时保留输入并支持重试。</span></li>
                                 </ul>
                             </div>
                             <div class="space-y-4">
-                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 不推荐" data-i18n-en="✕ Don't">✕ 不推荐</h3>
                                 <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="堆入复杂流程或反复叠加抽屉，使任务层级不清。" data-i18n-en="Packing in complex flows or stacking drawers repeatedly, blurring the task hierarchy.">堆入复杂流程或反复叠加抽屉，使任务层级不清。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="让标题与按钮滚出视野，或用横向滚动容纳内容。" data-i18n-en="Letting the title and buttons scroll out of view, or using horizontal scrolling for content.">让标题与按钮滚出视野，或用横向滚动容纳内容。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="多个主按钮争夺注意力，或用模糊文案代替具体动作。" data-i18n-en="Competing primary buttons, or vague copy instead of a specific action.">多个主按钮争夺注意力，或用模糊文案代替具体动作。</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="误触遮罩即丢失编辑内容，或提交失败后清空表单。" data-i18n-en="Losing edits on an accidental scrim tap, or clearing the form after a failed submission.">误触遮罩即丢失编辑内容，或提交失败后清空表单。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="堆入复杂流程或反复叠加抽屉，使任务层级不清。" data-i18n-en="Packing in complex flows or stacking drawers repeatedly, blurring the task hierarchy.">堆入复杂流程或反复叠加抽屉，使任务层级不清。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="让标题与按钮滚出视野，或用横向滚动容纳内容。" data-i18n-en="Letting the title and buttons scroll out of view, or using horizontal scrolling for content.">让标题与按钮滚出视野，或用横向滚动容纳内容。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="多个主按钮争夺注意力，或用模糊文案代替具体动作。" data-i18n-en="Competing primary buttons, or vague copy instead of a specific action.">多个主按钮争夺注意力，或用模糊文案代替具体动作。</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="误触遮罩即丢失编辑内容，或提交失败后清空表单。" data-i18n-en="Losing edits on an accidental scrim tap, or clearing the form after a failed submission.">误触遮罩即丢失编辑内容，或提交失败后清空表单。</span></li>
                                 </ul>
                             </div>
                         </div>

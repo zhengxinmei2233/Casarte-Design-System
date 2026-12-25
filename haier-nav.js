@@ -1,6 +1,8 @@
 (() => {
 if (window.__casarteNavigationLoaded) return;
 window.__casarteNavigationLoaded = true;
+// ===== 全站统一页脚版权文案：以后只改这一行，所有页面同步 =====
+const FOOTER_COPYRIGHT = '© 2026 Haier Design Lab. Internal Confidential.';
 const HAIER_NAV_GROUPS = [
   {
     id: 'principles',
@@ -18,7 +20,7 @@ const HAIER_NAV_GROUPS = [
       { label: '2.1.1 色彩', href: 'color_details.html', page: 'color_details.html', child: true },
       { label: '2.1.2 字体', href: 'typography_details.html', page: 'typography_details.html', child: true },
       { label: '2.1.3 图标', href: 'iconography_details.html', page: 'iconography_details.html', child: true },
-      { label: '2.1.4 效果', href: 'materials_lighting_details.html', page: 'materials_lighting_details.html', child: true },
+      { label: '2.1.4 界面材质', href: 'materials_lighting_details.html', page: 'materials_lighting_details.html', child: true },
       { label: '2.1.5 背景', href: 'background_details.html', page: 'background_details.html', child: true },
       { label: '2.1.6 栅格', href: 'grid.html', page: 'grid.html', child: true },
       { label: '2.2 信息架构', id: 'foundations-layout', page: 'foundations.html', disabled: true },
@@ -104,7 +106,7 @@ const HAIER_NAV_LABEL_EN = {
   '2.1.1 色彩': '2.1.1 Color',
   '2.1.2 字体': '2.1.2 Typography',
   '2.1.3 图标': '2.1.3 Iconography',
-  '2.1.4 效果': '2.1.4 Effects',
+  '2.1.4 界面材质': '2.1.4 Interface Material',
   '2.1.5 背景': '2.1.5 Background',
   '2.1.6 栅格': '2.1.6 Grid',
   '2.2 信息架构': '2.2 Information Architecture',
@@ -118,7 +120,7 @@ const HAIER_NAV_LABEL_EN = {
   '开关': 'Switch / Toggle',
   '3.2 选择类': '3.2 Selection',
   '单选按钮': 'Radio Button',
-  '复选框': 'Checkbox',
+  '复选框': 'Check box',
   '选择器': 'Selector',
   '3.3 输入类': '3.3 Inputs',
   '文本框': 'Text Field',
@@ -212,7 +214,7 @@ const HAIER_NAV_LABEL_EN = {
     '信息架构': 'Information Architecture',
     '图标规范': 'Iconography',
     '图标': 'Iconography',
-    '效果': 'Effects',
+    '界面材质': 'Interface Material',
     '背景': 'Background',
     '栅格': 'Grid',
     '层级（空间深度）': 'Hierarchy',
@@ -617,7 +619,7 @@ const HAIER_NAV_LABEL_EN = {
       const targetUrl = 
         group.id === 'principles' ? 'principles.html' : 
         group.id === 'foundations' ? 'foundations.html' : 
-        group.id === 'components' ? 'components.html' : 'hardware.html';
+        group.id === 'components' ? 'components.html' : 'hardware_tft.html';
       
       return `
       <div class="sidebar-nav-group" data-nav-group="${group.id}">
@@ -651,7 +653,7 @@ const HAIER_NAV_LABEL_EN = {
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
       </button>
       <a href="haier_os_design_system.html" class="haier-logo-container" aria-label="Casarte Design 首页"><img src="assets/brand/casarte-logo.svg" alt="Casarte"></a>
-      <p class="text-xs text-gray-400 mt-2">NEXT UX Guideline 1.0.3</p>
+            <p class="text-xs text-gray-400 mt-2" data-i18n-zh="UX设计指南1.0.4" data-i18n-en="UX Design Guideline 1.0.4">UX设计指南1.0.4</p>
     </div>
     <nav class="flex-1 px-3 pb-12 space-y-1" aria-label="章节目录">
       ${HAIER_NAV_GROUPS.map(groupTemplate).join('')}
@@ -862,12 +864,10 @@ const HAIER_NAV_LABEL_EN = {
 
 })();
 
+// 全站页脚版权统一由这里写入（[data-footer-copyright] 或 footer p 都会命中）
 document.addEventListener('DOMContentLoaded', () => {
-  const footerParagraphs = document.querySelectorAll('footer p');
-  footerParagraphs.forEach((p) => {
-    if (p.textContent.includes('Haier OS Design Group') || p.textContent.includes('Internal Confidential')) {
-      p.innerHTML = '&copy; 2026 Casarte Design Lab. Internal Confidential.';
-    }
+  document.querySelectorAll('[data-footer-copyright], footer p').forEach((el) => {
+    el.textContent = FOOTER_COPYRIGHT;
   });
 });
 })();

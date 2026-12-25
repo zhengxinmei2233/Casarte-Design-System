@@ -8,6 +8,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        @font-face {
+            font-family: 'FZFangJHJW';
+            src: url('assets/fonts/FZFangJunHeiS-Medium.ttf') format('truetype'),
+                 url('assets/fonts/FZFangJHJW.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        .btn-custom-font {
+            font-family: 'FZFangJHJW', sans-serif;
+            font-weight: 400;
+            font-stretch: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+
         :root {
             --bg-deep: #0D0D0F;
             --panel-bg: rgba(22, 22, 26, 0.75);
@@ -383,12 +398,12 @@
 
                 <hr class="border-t border-gray-800">
 
-                <!-- ================= 05 交互规则 ================= -->
+                <!-- ================= 05 使用规则 ================= -->
                 <section id="module-interaction-rules" class="space-y-10">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">05</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="交互规则" data-i18n-en="Interaction Rules">交互规则</h2>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用规则" data-i18n-en="Usage Rules">使用规则</h2>
                         </div>
                     </div>
 
@@ -405,32 +420,32 @@
 
                 <hr class="border-t border-gray-800">
 
-                <!-- ================= 06 使用与验收 ================= -->
+                <!-- ================= 06 注意事项 ================= -->
                 <section id="module-usage-acceptance" class="space-y-10">
                     <div class="flex items-baseline gap-4">
                         <span class="module-num text-3xl text-[#E9BD85]">06</span>
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
-                            <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。" data-i18n-en="Key do's and don'ts for designers and developers during creation and QA.">指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。</p>
+                            <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
+                            <p class="text-sm text-gray-400 mt-1" data-i18n-zh="指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。" data-i18n-en="Key do's and don'ts for designers and developers during creation and QA.">指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。</p>
                         </div>
                     </div>
 
-                    <div class="gallery-panel p-8 md:p-12 space-y-8">
+                    <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div class="space-y-4">
-                                <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Recommended">✓ 推荐</h3>
+                                <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
                                 <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="按任务和使用频率组织菜单" data-i18n-en="Organize menus by task and usage frequency">按任务和使用频率组织菜单</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="始终明确显示当前位置" data-i18n-en="Always clearly indicate the current location">始终明确显示当前位置</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="让展开、选中与焦点状态彼此可区分" data-i18n-en="Make expanded, selected, and focused states clearly distinguishable">让展开、选中与焦点状态彼此可区分</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="按任务和使用频率组织菜单" data-i18n-en="Organize menus by task and usage frequency">按任务和使用频率组织菜单</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="始终明确显示当前位置" data-i18n-en="Always clearly indicate the current location">始终明确显示当前位置</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="让展开、选中与焦点状态彼此可区分" data-i18n-en="Make expanded, selected, and focused states clearly distinguishable">让展开、选中与焦点状态彼此可区分</span></li>
                                 </ul>
                             </div>
                             <div class="space-y-4">
-                                <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 避免" data-i18n-en="✕ Avoid">✕ 避免</h3>
+                                <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 不推荐" data-i18n-en="✕ Don't">✕ 不推荐</h3>
                                 <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="使用超过三层的深层级" data-i18n-en="Use deep hierarchies exceeding three levels">使用超过三层的深层级</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="在同一层混合导航与状态开关" data-i18n-en="Mix navigation and status switches on the same level">在同一层混合导航与状态开关</span></li>
-                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="仅用图标、缩写或颜色表达含义" data-i18n-en="Rely solely on icons, abbreviations, or color to convey meaning">仅用图标、缩写或颜色表达含义</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="使用超过三层的深层级" data-i18n-en="Use deep hierarchies exceeding three levels">使用超过三层的深层级</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="在同一层混合导航与状态开关" data-i18n-en="Mix navigation and status switches on the same level">在同一层混合导航与状态开关</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="仅用图标、缩写或颜色表达含义" data-i18n-en="Rely solely on icons, abbreviations, or color to convey meaning">仅用图标、缩写或颜色表达含义</span></li>
                                 </ul>
                             </div>
                         </div>

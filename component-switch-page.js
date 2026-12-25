@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .btn-custom-font {
                 font-family: 'FZFangJHJW', sans-serif;
                 font-weight: 400;
+                font-stretch: normal;
                 -webkit-font-smoothing: antialiased;
             }
             .spec-table {
@@ -340,17 +341,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <hr class="border-t border-gray-800">
 
-            <!-- ================= 05 使用与验收（圆角已修改为 0 / 纯直角） ================= -->
+            <!-- ================= 05 注意事项 ================= -->
             <section id="module-usage-acceptance" class="space-y-10">
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">05</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
-                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Guidelines for designers and developers during UI creation and acceptance delivery.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
+                        <p class="text-sm text-gray-400 mt-1" data-i18n-zh="规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。" data-i18n-en="Guidelines for designers and developers during UI creation and acceptance delivery.">规范设计师与开发团队在搭建 UI 与验收交付时的红线准则。</p>
                     </div>
                 </div>
 
-                <div class="gallery-panel p-8 md:p-12 space-y-10 rounded-none">
+                <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                         <!-- 交互与反馈 -->
                         <div class="space-y-4">
@@ -395,56 +396,44 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     </div>
 
-                    <!-- 应该 (✔) 与 不应该 (×) 双栏对比面板（圆角设为 0 / 纯直角） -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-white/10">
-                        <!-- 应该 (Recommended) -->
-                        <div class="p-6 bg-emerald-950/10 border border-emerald-500/30 rounded-none space-y-4">
-                            <h4 class="text-base font-bold text-emerald-400 flex items-center gap-2">
-                                <span>✓</span>
-                                <span data-i18n-zh="应该" data-i18n-en="Recommended">应该</span>
-                            </h4>
-                            <ul class="space-y-3 text-sm text-gray-300 leading-relaxed">
+                    <!-- ✓ 推荐 / ✕ 不推荐 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/10">
+                        <div class="space-y-4">
+                            <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
+                            <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
                                 <li class="flex items-start gap-2">
                                     <span class="text-emerald-400 font-bold">•</span>
-                                    <span data-i18n-zh="标签描述被控制的设置" data-i18n-en="Labels describe the setting being controlled">标签描述被控制的设置</span>
+                                    <span class="btn-custom-font" data-i18n-zh="标签描述被控制的设置" data-i18n-en="Labels describe the setting being controlled">标签描述被控制的设置</span>
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <span class="text-emerald-400 font-bold">•</span>
-                                    <span data-i18n-zh="切换后立即反馈真实状态" data-i18n-en="Immediately feed back real state after switching">切换后立即反馈真实状态</span>
+                                    <span class="btn-custom-font" data-i18n-zh="切换后立即反馈真实状态" data-i18n-en="Immediately feed back real state after switching">切换后立即反馈真实状态</span>
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <span class="text-emerald-400 font-bold">•</span>
-                                    <span data-i18n-zh="同一列表内右对齐开关" data-i18n-en="Right-align switches within the same list">同一列表内右对齐开关</span>
+                                    <span class="btn-custom-font" data-i18n-zh="同一列表内右对齐开关" data-i18n-en="Right-align switches within the same list">同一列表内右对齐开关</span>
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <span class="text-emerald-400 font-bold">•</span>
-                                    <span data-i18n-zh="确保开关在卡萨帝暗色微光背景下具备充足的文字与图标对比度。" data-i18n-en="Ensure switches have sufficient text and icon contrast against Casarte dark subtle-glow backgrounds.">确保开关在卡萨帝暗色微光背景下具备充足的文字与图标对比度。</span>
+                                    <span class="btn-custom-font" data-i18n-zh="确保开关在卡萨帝暗色微光背景下具备充足的文字与图标对比度。" data-i18n-en="Ensure switches have sufficient text and icon contrast against Casarte dark subtle-glow backgrounds.">确保开关在卡萨帝暗色微光背景下具备充足的文字与图标对比度。</span>
                                 </li>
                             </ul>
                         </div>
 
-                        <!-- 不应该 (Avoid) -->
-                        <div class="p-6 bg-rose-950/10 border border-rose-500/30 rounded-none space-y-4">
-                            <h4 class="text-base font-bold text-rose-400 flex items-center gap-2">
-                                <span>×</span>
-                                <span data-i18n-zh="不应该" data-i18n-en="Avoid">不应该</span>
-                            </h4>
-                            <ul class="space-y-3 text-sm text-gray-300 leading-relaxed">
+                        <div class="space-y-4">
+                            <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 不推荐" data-i18n-en="✕ Don't">✕ 不推荐</h3>
+                            <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
                                 <li class="flex items-start gap-2">
                                     <span class="text-rose-400 font-bold">•</span>
-                                    <span data-i18n-zh="使用方形或矩形开关形态" data-i18n-en="Use square or rectangular switch shapes">使用方形或矩形开关形态</span>
+                                    <span class="btn-custom-font" data-i18n-zh="在滑块或轨道内放置图标" data-i18n-en="Place icons inside the thumb or track">在滑块或轨道内放置图标</span>
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <span class="text-rose-400 font-bold">•</span>
-                                    <span data-i18n-zh="在滑块或轨道内放置图标" data-i18n-en="Place icons inside the thumb or track">在滑块或轨道内放置图标</span>
+                                    <span class="btn-custom-font" data-i18n-zh="用开关提交表单或启动任务" data-i18n-en="Use switches to submit forms or launch tasks">用开关提交表单或启动任务</span>
                                 </li>
                                 <li class="flex items-start gap-2">
                                     <span class="text-rose-400 font-bold">•</span>
-                                    <span data-i18n-zh="用开关提交表单或启动任务" data-i18n-en="Use switches to submit forms or launch tasks">用开关提交表单或启动任务</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <span class="text-rose-400 font-bold">•</span>
-                                    <span data-i18n-zh="以透明度或阴影作为唯一的状态提示。" data-i18n-en="Use opacity or shadows as the sole state indicator.">以透明度或阴影作为唯一的状态提示。</span>
+                                    <span class="btn-custom-font" data-i18n-zh="以透明度或阴影作为唯一的状态提示。" data-i18n-en="Use opacity or shadows as the sole state indicator.">以透明度或阴影作为唯一的状态提示。</span>
                                 </li>
                             </ul>
                         </div>

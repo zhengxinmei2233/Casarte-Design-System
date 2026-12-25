@@ -7,6 +7,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const styleEl = document.createElement('style');
         styleEl.id = 'casarte-checkbox-styles';
         styleEl.textContent = `
+            @font-face {
+                font-family: 'FZFangJHJW';
+                src: url('assets/fonts/FZFangJunHeiS-Medium.ttf') format('truetype'),
+                     url('assets/fonts/FZFangJHJW.ttf') format('truetype');
+                font-weight: 400;
+                font-style: normal;
+                font-display: swap;
+            }
+            .btn-custom-font {
+                font-family: 'FZFangJHJW', sans-serif;
+                font-weight: 400;
+                font-stretch: normal;
+                -webkit-font-smoothing: antialiased;
+            }
             .cs-cb-box {
                 width: 22px;
                 height: 22px;
@@ -387,32 +401,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <hr class="border-t border-gray-800">
 
-            <!-- ================= 06 使用与验收 ================= -->
+            <!-- ================= 06 注意事项 ================= -->
             <section id="module-best-practices" class="space-y-10">
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">06</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
-                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="规范设计交付与前端开发实现在卡萨帝 OS 智能屏上的核对准则。" data-i18n-en="Checklist guidelines for design delivery and frontend implementation.">规范设计交付与前端开发实现在卡萨帝 OS 智能屏上的核对准则。</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
+                        <p class="text-sm text-gray-400 mt-1" data-i18n-zh="规范设计交付与前端开发实现在卡萨帝 OS 智能屏上的核对准则。" data-i18n-en="Checklist guidelines for design delivery and frontend implementation.">规范设计交付与前端开发实现在卡萨帝 OS 智能屏上的核对准则。</p>
                     </div>
                 </div>
 
-                <div class="gallery-panel p-8 md:p-12 space-y-8">
+                <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                         <div class="space-y-4">
-                            <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="✓ 应该" data-i18n-en="✓ Recommended">✓ 应该</h3>
+                            <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="将可独立组合的功能作为选项" data-i18n-en="Use independently combinable functions as options">将可独立组合的功能作为选项</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="用半选状态表示组内部分选中" data-i18n-en="Use indeterminate state to indicate partial selection within a group">用半选状态表示组内部分选中</span></li>
-                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span data-i18n-zh="明确全选范围、数量限制与禁用原因" data-i18n-en="Clearly specify Select All scope, quantity limits, and reasons for disabled items">明确全选范围、数量限制与禁用原因</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="将可独立组合的功能作为选项" data-i18n-en="Use independently combinable functions as options">将可独立组合的功能作为选项</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="用半选状态表示组内部分选中" data-i18n-en="Use indeterminate state to indicate partial selection within a group">用半选状态表示组内部分选中</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="明确全选范围、数量限制与禁用原因" data-i18n-en="Clearly specify Select All scope, quantity limits, and reasons for disabled items">明确全选范围、数量限制与禁用原因</span></li>
                             </ul>
                         </div>
                         <div class="space-y-4">
-                            <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="✕ 不应该" data-i18n-en="✕ Avoid">✕ 不应该</h3>
+                            <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 不推荐" data-i18n-en="✕ Don't">✕ 不推荐</h3>
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="用复选框选择互斥程序" data-i18n-en="Use checkboxes to select mutually exclusive programs">用复选框选择互斥程序</span></li>
-                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="默认勾选高能耗附加功能" data-i18n-en="Check high-energy-consumption add-on features by default">默认勾选高能耗附加功能</span></li>
-                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span data-i18n-zh="用半选表示待执行，或通过全选修改禁用项" data-i18n-en="Use indeterminate state to represent pending execution, or modify disabled items via Select All">用半选表示待执行，或通过全选修改禁用项</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="用复选框选择互斥程序" data-i18n-en="Use checkboxes to select mutually exclusive programs">用复选框选择互斥程序</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="默认勾选高能耗附加功能" data-i18n-en="Check high-energy-consumption add-on features by default">默认勾选高能耗附加功能</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="用半选表示待执行，或通过全选修改禁用项" data-i18n-en="Use indeterminate state to represent pending execution, or modify disabled items via Select All">用半选表示待执行，或通过全选修改禁用项</span></li>
                             </ul>
                         </div>
                     </div>

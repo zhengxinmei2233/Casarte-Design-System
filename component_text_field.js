@@ -12,6 +12,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 font-style: normal;
                 font-display: swap;
             }
+            .btn-custom-font {
+                font-family: 'FZFangJHJW', sans-serif;
+                font-weight: 400;
+                font-stretch: normal;
+                -webkit-font-smoothing: antialiased;
+            }
             .text-field-font {
                 font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             }
@@ -295,10 +301,14 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </div>
                                 <span class="w-[1.5px] h-5 bg-[#E9BD85] ml-4 animate-pulse"></span>
                             </div>
-                            <!-- 隐藏眼睛图标（无眼珠子） -->
+                            <!-- 隐藏眼睛图标（闭眼弧线 + 睫毛） -->
                             <svg class="w-6 h-6 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                                <path d="M2.5 12C4.6 8.2 8 6.3 12 6.3C16 6.3 19.4 8.2 21.5 12C19.4 15.8 16 17.7 12 17.7C8 17.7 4.6 15.8 2.5 12Z"></path>
-                                <path d="M19.5 4.5L4.5 19.5"></path>
+                                <path d="M4 9.5 Q12 19 20 9.5"></path>
+                                <path d="M4 9.5 L3 12.5"></path>
+                                <path d="M8 13.06 L7 16.5"></path>
+                                <path d="M12 14.25 L12 18"></path>
+                                <path d="M16 13.06 L17 16.5"></path>
+                                <path d="M20 9.5 L21 12.5"></path>
                             </svg>
                         </div>
                     </div>
@@ -318,10 +328,14 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <span class="w-1 h-1 bg-[#FF3B30]"></span>
                                 <span class="w-1 h-1 bg-[#FF3B30]"></span>
                             </div>
-                            <!-- 隐藏眼睛图标（无眼珠子） -->
+                            <!-- 隐藏眼睛图标（闭眼弧线 + 睫毛） -->
                             <svg class="w-6 h-6 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                                <path d="M2.5 12C4.6 8.2 8 6.3 12 6.3C16 6.3 19.4 8.2 21.5 12C19.4 15.8 16 17.7 12 17.7C8 17.7 4.6 15.8 2.5 12Z"></path>
-                                <path d="M19.5 4.5L4.5 19.5"></path>
+                                <path d="M4 9.5 Q12 19 20 9.5"></path>
+                                <path d="M4 9.5 L3 12.5"></path>
+                                <path d="M8 13.06 L7 16.5"></path>
+                                <path d="M12 14.25 L12 18"></path>
+                                <path d="M16 13.06 L17 16.5"></path>
+                                <path d="M20 9.5 L21 12.5"></path>
                             </svg>
                         </div>
                     </div>
@@ -337,10 +351,10 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <span class="text-xl text-white tracking-wider font-medium" style="font-family: 'FZFangJHJW', sans-serif;">123456</span>
                                 <span class="w-[1.5px] h-5 bg-[#E9BD85] ml-4 animate-pulse"></span>
                             </div>
-                            <!-- 显示眼睛图标 -->
+                            <!-- 显示眼睛图标（睁眼 + 瞳孔） -->
                             <svg class="w-6 h-6 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                                 <path d="M2.5 12C4.6 8.2 8 6.3 12 6.3C16 6.3 19.4 8.2 21.5 12C19.4 15.8 16 17.7 12 17.7C8 17.7 4.6 15.8 2.5 12Z"></path>
-                                <circle cx="12" cy="12" r="3.2"></circle>
+                                <circle cx="12" cy="12" r="3.6"></circle>
                             </svg>
                         </div>
                     </div>
@@ -353,10 +367,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <div class="casarte-box-style h-14 px-6 flex items-center justify-between">
                             <span class="text-xl text-[#FF3B30] tracking-wider font-medium" style="font-family: 'FZFangJHJW', sans-serif;">123456</span>
-                            <!-- 显示眼睛图标 -->
+                            <!-- 显示眼睛图标（睁眼 + 瞳孔） -->
                             <svg class="w-6 h-6 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                                 <path d="M2.5 12C4.6 8.2 8 6.3 12 6.3C16 6.3 19.4 8.2 21.5 12C19.4 15.8 16 17.7 12 17.7C8 17.7 4.6 15.8 2.5 12Z"></path>
-                                <circle cx="12" cy="12" r="3.2"></circle>
+                                <circle cx="12" cy="12" r="3.6"></circle>
                             </svg>
                         </div>
                     </div>
@@ -365,32 +379,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
             <hr class="border-t border-gray-800">
 
-            <!-- ================= 06 使用与验收 ================= -->
+            <!-- ================= 06 注意事项 ================= -->
             <section id="module-best-practices" class="space-y-10">
                 <div class="flex items-baseline gap-4">
                     <span class="module-num text-3xl text-[#E9BD85]">06</span>
                     <div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="使用与验收" data-i18n-en="Usage & Acceptance">使用与验收</h2>
-                        <p class="text-sm text-gray-300 mt-1.5 leading-relaxed" data-i18n-zh="指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。" data-i18n-en="Key do's and don'ts for designers and developers during creation and QA.">指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。</p>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white" data-i18n-zh="注意事项" data-i18n-en="Notes">注意事项</h2>
+                        <p class="text-sm text-gray-400 mt-1" data-i18n-zh="指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。" data-i18n-en="Key do's and don'ts for designers and developers during creation and QA.">指导设计与开发团队在设计搭建与上线验收阶段恪守的规则。</p>
                     </div>
                 </div>
 
-                <div class="gallery-panel p-8 md:p-12 space-y-8">
+                <div class="gallery-panel p-8 md:p-12 space-y-8 rounded-none border border-white/5 bg-black/30">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                         <div class="space-y-4">
-                            <h3 class="text-base font-bold text-emerald-400 tracking-wider" data-i18n-zh="推荐" data-i18n-en="Recommended">推荐</h3>
+                            <h3 class="text-base font-bold text-emerald-400 tracking-wider btn-custom-font" data-i18n-zh="✓ 推荐" data-i18n-en="✓ Do">✓ 推荐</h3>
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="标签持续可见，单位与范围明确" data-i18n-en="Labels remain visible with clear units and ranges">标签持续可见，单位与范围明确</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="使用匹配内容的键盘和输入类型" data-i18n-en="Use keyboards and input types matching the content">使用匹配内容的键盘和输入类型</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span> <span data-i18n-zh="校验信息说明原因与修正路径" data-i18n-en="Validation info explains reasons and correction paths">校验信息说明原因与修正路径</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="标签持续可见，单位与范围明确" data-i18n-en="Labels remain visible with clear units and ranges">标签持续可见，单位与范围明确</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="使用匹配内容的键盘和输入类型" data-i18n-en="Use keyboards and input types matching the content">使用匹配内容的键盘和输入类型</span></li>
+                                <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="校验信息说明原因与修正路径" data-i18n-en="Validation info explains reasons and correction paths">校验信息说明原因与修正路径</span></li>
                             </ul>
                         </div>
                         <div class="space-y-4">
-                            <h3 class="text-base font-bold text-rose-400 tracking-wider" data-i18n-zh="避免" data-i18n-en="Avoid">避免</h3>
+                            <h3 class="text-base font-bold text-rose-400 tracking-wider btn-custom-font" data-i18n-zh="✕ 不推荐" data-i18n-en="✕ Don't">✕ 不推荐</h3>
                             <ul class="space-y-3 text-sm text-gray-200 leading-relaxed">
-                                <li class="flex items-start gap-2.5"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="用占位文字代替标签" data-i18n-en="Use placeholder text instead of labels">用占位文字代替标签</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="输入时强制格式化导致光标跳动" data-i18n-en="Forced formatting during input causes cursor jumping">输入时强制格式化导致光标跳动</span></li>
-                                <li class="flex items-start gap-2.5"><span class="text-rose-400 font-bold">✕</span> <span data-i18n-zh="仅用红色表达错误或自动覆盖设备值" data-i18n-en="Express errors only in red or automatically overwrite device values">仅用红色表达错误或自动覆盖设备值</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="用占位文字代替标签" data-i18n-en="Use placeholder text instead of labels">用占位文字代替标签</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="输入时强制格式化导致光标跳动" data-i18n-en="Forced formatting during input causes cursor jumping">输入时强制格式化导致光标跳动</span></li>
+                                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span> <span class="btn-custom-font" data-i18n-zh="仅用红色表达错误或自动覆盖设备值" data-i18n-en="Express errors only in red or automatically overwrite device values">仅用红色表达错误或自动覆盖设备值</span></li>
                             </ul>
                         </div>
                     </div>
